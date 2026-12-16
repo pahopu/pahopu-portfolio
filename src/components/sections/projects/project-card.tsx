@@ -19,6 +19,7 @@ import { ResponsiveModal } from "@/components/shared/responsive-modal";
 import { ProjectCaseStudy } from "./project-case-study";
 import { ProjectImage } from "./project-image";
 import { useTranslations } from "next-intl";
+import { useLocalizedProject } from "@/lib/localize-content";
 
 const MotionCard = motion(Card);
 
@@ -36,7 +37,8 @@ interface ProjectCardProps {
   index: number;
 }
 
-export const ProjectCard = ({ project, index }: ProjectCardProps) => {
+export const ProjectCard = ({ project: sourceProject, index }: ProjectCardProps) => {
+  const project = useLocalizedProject(sourceProject);
   const t = useTranslations("projects");
   const accent = CARD_ACCENTS[index % CARD_ACCENTS.length];
 

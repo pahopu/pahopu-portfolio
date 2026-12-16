@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Building2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { AlbumStar, StarDeco } from "@/components/shared/album-star";
+import { localizeHighlights, useContentMessages } from "@/lib/localize-content";
 
 // Rounded star icon
 const StarIcon = ({ size = 14, color }: { size?: number; color?: string }) => (
@@ -24,6 +25,7 @@ const TRACK_ACCENTS = [
 
 export const Experience = () => {
   const t = useTranslations("experience");
+  const contentMessages = useContentMessages();
 
   return (
     <section id="experience" className="relative w-full py-20 md:py-28 overflow-hidden">
@@ -107,7 +109,7 @@ export const Experience = () => {
 
                   {/* Highlights as tracklist entries */}
                   <ul className="space-y-2.5">
-                    {job.highlights.map((h, i) => (
+                    {localizeHighlights(contentMessages, job.company, job.highlights).map((h, i) => (
                       <li key={i} className="flex items-start gap-2.5 text-sm text-foreground/80 leading-relaxed">
                         <span className="mt-[3px] shrink-0"><StarIcon size={12} color={accent.star} /></span>
                         <span>{h}</span>
