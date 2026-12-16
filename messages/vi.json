@@ -108,23 +108,23 @@
       "title": "Uni-Voice — Cổng thông tin tiện ích bằng giọng nói cho người khiếm thị",
       "description": "Cổng web ưu tiên giọng nói nhúng trong ứng dụng di động, giúp người khiếm thị nghe mức sử dụng, thanh toán và thông báo. Xây dựng cho Spring Knowledge Global.",
       "achievements": [
-        "20 màn hình với đọc tự động, cầu nối JavaScript với app và xử lý focus cho screen reader trên iOS và Android.",
-        "Thiết kế quy trình đọc văn bản dài để thông báo 25.000 ký tự và điều khoản đọc được trong giới hạn của dịch vụ giọng nói (27 và khoảng 11 mảnh thay vì hàng nghìn và khoảng 107).",
+        "20 màn hình với đọc tự động, JavaScript bridge với app và xử lý focus cho screen reader trên iOS và Android.",
+        "Thiết kế quy trình đọc văn bản dài để thông báo 25.000 ký tự và điều khoản đọc được trong giới hạn của dịch vụ giọng nói (27 và khoảng 11 đoạn thay vì hàng nghìn và khoảng 107).",
         "Sửa lỗi riêng từng nền tảng (thứ tự vuốt VoiceOver, focus trên Android) và giao với hơn 800 test tự động trên dev và staging."
       ],
       "caseStudy": {
         "overview": {
           "challenge": "Người khiếm thị cần kiểm tra mức dùng nước, thanh toán và thông báo ngay trong ứng dụng họ đã quen dùng, không cần giao diện hình ảnh, trong khi dịch vụ giọng nói giới hạn lượng văn bản có thể đọc trong một lần.",
-          "solution": "Cổng Vue 3 chạy trong WebView, tạo văn bản đọc từ dữ liệu, giao tiếp với app qua một cầu nối tin nhắn nhỏ, quản lý focus của screen reader trên cả hai nền tảng và cắt văn bản dài thành các mảnh câu nằm trong giới hạn của dịch vụ.",
+          "solution": "Cổng Vue 3 chạy trong WebView, tạo văn bản đọc từ dữ liệu, giao tiếp với app qua một message bridge nhỏ, quản lý focus của screen reader trên cả hai nền tảng và cắt văn bản dài thành các đoạn câu nằm trong giới hạn của dịch vụ.",
           "impact": "Giao một cổng ưu tiên screen reader đã được kiểm thử qua dev và staging; nội dung dài trước đây báo lỗi đọc nay đã đọc được."
         },
         "diagram": {
-          "title": "Quy trình đọc tự động",
+          "title": "Quy trình đọc tự động (read-aloud)",
           "nodes": [
             "Dữ liệu trang",
             "Văn bản đọc",
-            "Tách và gộp mảnh",
-            "Cầu nối app",
+            "Tách và gộp đoạn",
+            "Bridge với app",
             "Dịch vụ giọng nói"
           ]
         },
@@ -139,7 +139,7 @@
                 "Điều khiển việc đọc: quy tắc dừng và tiếp tục gắn với trạng thái screen reader, để việc đọc vẫn tiếp tục khi screen reader tắt.",
                 "Form và lỗi: thông báo lỗi được đọc một lần, đúng thứ tự, con trỏ giữ nguyên trong ô nhập."
               ],
-              "result": "Sửa xong các lỗi thứ tự vuốt và focus làm dừng giọng đọc phát hiện khi test trên cả hai dòng điện thoại."
+              "result": "Đã sửa các lỗi thứ tự vuốt và lỗi focus làm dừng giọng đọc, phát hiện khi test trên cả iOS và Android."
             }
           },
           {
@@ -148,11 +148,11 @@
               "situation": "Thông báo dài và điều khoản pháp lý bị báo lỗi đọc vì một lần gọi chỉ chứa được số câu và số ký tự giới hạn.",
               "task": "Đọc ổn định mọi màn hình mà không làm thay đổi cách đọc của các màn hình ngắn.",
               "action": [
-                "Tách câu: xuống dòng không còn là điểm ngắt câu; các dòng ngắn được gộp thành mảnh khoảng 1.000 ký tự.",
-                "Gộp mảnh: trang có hơn 60 mảnh được gộp lại lần nữa, giữ nguyên thứ tự và nội dung.",
+                "Tách câu: xuống dòng không còn là điểm ngắt câu; các dòng ngắn được gộp thành đoạn khoảng 1.000 ký tự.",
+                "Gộp đoạn: trang có hơn 60 đoạn được gộp lại lần nữa, giữ nguyên thứ tự và nội dung.",
                 "Kiểm chứng: đo đạc mọi màn hình thực tế; bổ sung test cho các dạng văn bản dài."
               ],
-              "result": "Thông báo 25.500 ký tự từ lỗi đọc xuống còn 27 mảnh; toàn bộ điều khoản từ khoảng 107 mảnh xuống khoảng 11; màn hình ngắn không đổi."
+              "result": "Thông báo 25.500 ký tự từ lỗi đọc xuống còn 27 đoạn; toàn bộ điều khoản từ khoảng 107 đoạn xuống khoảng 11; màn hình ngắn không đổi."
             }
           },
           {
@@ -164,9 +164,317 @@
                 "Điểm vào WebView: tuỳ chọn trang và địa chỉ bên ngoài, có kiểm tra hợp lệ và thông báo rõ ràng.",
                 "Hiển thị theo từng app: ba công tắc (để trống nghĩa là bật, nên các mục cũ không đổi).",
                 "Từ điển: một bộ chọn dùng chung cho cả hai trang quản trị; danh sách trang thay cho danh sách dự án.",
-                "Portal sites: sửa lỗi crash form chỉnh sửa với các mục được import."
+                "Site cổng thông tin: sửa lỗi form chỉnh sửa bị crash với các mục đã nhập (import)."
               ],
               "result": "Người vận hành xuất bản và kiểm soát cổng từ các trang quản trị trên dev và staging."
+            }
+          }
+        ]
+      }
+    },
+    "carelink": {
+      "title": "CareLink — Nền tảng chăm sóc sức khoẻ",
+      "description": "Nền tảng y tế đa cổng gồm 3 ứng dụng Vue 3 (Admin, Doctor, Provider) để quản lý provider, bệnh nhân, lịch hẹn và dữ liệu lâm sàng. Xây dựng cho Spring Knowledge Global.",
+      "achievements": [
+        "Statistics Dashboard trên 3 cổng — KPI, biểu đồ xu hướng, tính hoa hồng và xuất PDF/Excel thông minh với tự động ngắt trang.",
+        "Quản lý Provider/Facility end-to-end với tích hợp Google Maps, tải file lên và phân quyền theo vai trò bằng CASL.",
+        "Module tài liệu bệnh nhân với PDF viewer, thumbnail, loại trùng và tìm kiếm; chia sẻ Indication slip bằng mã QR và geocoding."
+      ],
+      "caseStudy": {
+        "overview": {
+          "challenge": "Ba nhóm người dùng (Admin, Doctor, Provider) cần quy trình riêng nhưng dùng chung business logic — và giữa chừng dự án, nền tảng được đổi thương hiệu từ MedLink sang CareLink trên tất cả các cổng.",
+          "solution": "Kiến trúc dùng chung với Vuetify 3 + UnoCSS + Pinia cho cả 3 cổng, phân quyền bằng CASL theo từng loại người dùng. Dẫn dắt việc đổi thương hiệu — cập nhật tên component, chuỗi i18n, token dark mode và tài nguyên trên toàn bộ codebase.",
+          "impact": "Giao một sản phẩm đa cổng với UX nhất quán, phân quyền theo từng người dùng và Statistics Dashboard đầy đủ tính năng, là công cụ phân tích chính cho cả ba nhóm người dùng."
+        },
+        "diagram": {
+          "title": "Kiến trúc 3 cổng",
+          "nodes": [
+            "Cổng Admin",
+            "Cổng Doctor",
+            "Cổng Provider"
+          ]
+        },
+        "modules": [
+          {
+            "name": "Statistics Dashboard",
+            "star": {
+              "situation": "Cả ba cổng cần dashboard phân tích với KPI, doanh thu, lưu lượng bệnh nhân, TAT lịch hẹn và hiển thị hoa hồng.",
+              "task": "Xây dựng dashboard tương tác với biểu đồ trực quan và báo cáo có thể xuất cho từng cổng.",
+              "action": [
+                "KPI Cards & Trend Charts: biểu đồ Chart.js/ApexCharts cho doanh thu, retention và TAT, tuỳ biến theo từng cổng.",
+                "Smart PDF/Excel Export: pipeline tự động ngắt trang kèm nhúng font tuỳ chỉnh để tạo báo cáo độ chính xác cao.",
+                "Provider Dashboard (~10k dòng): xây dựng module Provider Statistics từ đầu trong một sprint tập trung."
+              ],
+              "result": "Mỗi cổng có một dashboard đầy đủ tính năng, sẵn sàng xuất báo cáo, là bề mặt phân tích chính."
+            }
+          },
+          {
+            "name": "Quản lý Provider & Bệnh nhân",
+            "star": {
+              "situation": "Admin cần quản lý việc onboard provider, xác minh cơ sở và hồ sơ bệnh nhân trong một mạng lưới ngày càng lớn.",
+              "task": "Xây dựng các luồng quản lý end-to-end với tích hợp bản đồ, xử lý file và các thao tác có phân quyền.",
+              "action": [
+                "Provider/Facility CRUD: tạo, duyệt, khôi phục và vô hiệu hoá provider với bộ chọn vị trí Google Maps và tải nhiều file.",
+                "Tài liệu bệnh nhân: viewer, dải thumbnail, logic loại trùng và tìm kiếm cho file đính kèm của bệnh nhân.",
+                "Indication Slips: xem trước PDF responsive với tạo mã QR và geocoding để chia sẻ."
+              ],
+              "result": "Admin và bác sĩ quản lý toàn bộ vòng đời provider/bệnh nhân từ một giao diện thống nhất."
+            }
+          }
+        ]
+      }
+    },
+    "uni-voice": {
+      "title": "Uni-Voice — Hệ thống quản trị bản đồ hiểm hoạ",
+      "description": "Hệ thống quản trị cho đơn vị vận hành ứng phó thiên tai của các địa phương Nhật Bản để quản lý bản đồ hiểm hoạ, vị trí nơi trú ẩn và dữ liệu sơ tán. Xây dựng cho Spring Knowledge Global.",
+      "achievements": [
+        "Bản đồ nơi trú ẩn tương tác với Leaflet + Google Maps, lớp polygon GeoJSON và clustering để quản lý dữ liệu cấp prefecture.",
+        "Hệ thống job tạo map tile — UI dạng stepper wizard, pipeline dựa trên S3, sắp xếp layer bằng kéo thả.",
+        "Pipeline dịch máy (Google Translate API) cho dữ liệu nơi trú ẩn đa ngôn ngữ; import/export CSV hàng loạt theo prefecture.",
+        "Làm chủ và duy trì hệ thống quản trị lâu dài: hơn 1.000 commit trong 7 tháng ở các mảng bản đồ, import, preview, dịch và quản lý tag."
+      ],
+      "caseStudy": {
+        "overview": {
+          "challenge": "Người vận hành tại các địa phương Nhật Bản cần quản lý các bộ dữ liệu địa không gian phức tạp — vị trí nơi trú ẩn, vùng hiểm hoạ, tuyến sơ tán — trên nhiều prefecture, với yêu cầu đầu ra đa ngôn ngữ.",
+          "solution": "Admin Vue 3 + Quasar chạy trên AWS S3/Cognito/Amplify, dùng Leaflet cho bản đồ tương tác, AG Grid để quản lý dữ liệu hàng loạt và tích hợp Google Translate để tự động tạo dữ liệu đa ngôn ngữ.",
+          "impact": "Giao một công cụ quản trị địa không gian đầy đủ tính năng, giúp người vận hành quản lý, dịch và xuất bản dữ liệu bản đồ hiểm hoạ mà không cần công cụ GIS thủ công."
+        },
+        "diagram": {
+          "title": "Pipeline tạo Map Tile",
+          "nodes": [
+            {
+              "label": "Đầu vào",
+              "sub": "Cấu hình layer"
+            },
+            {
+              "label": "Wizard",
+              "sub": "Stepper UI"
+            },
+            {
+              "label": "Tạo",
+              "sub": "Job S3"
+            },
+            {
+              "label": "Xuất bản",
+              "sub": "Tile đầu ra"
+            }
+          ]
+        },
+        "modules": [
+          {
+            "name": "Bản đồ nơi trú ẩn",
+            "star": {
+              "situation": "Người vận hành cần xem và chỉnh sửa hàng trăm vị trí nơi trú ẩn trên nhiều prefecture ngay trên bản đồ tương tác.",
+              "task": "Xây dựng UI quản lý địa không gian với clustering, hỗ trợ lớp GeoJSON và chỉnh sửa trực tiếp.",
+              "action": [
+                "Bản đồ tương tác: Leaflet + Google Maps với lớp polygon GeoJSON, marker clustering và nhấp để sửa chi tiết nơi trú ẩn.",
+                "Import/Export CSV hàng loạt: pipeline CSV theo prefecture để tải lên và tải xuống bộ dữ liệu nơi trú ẩn.",
+                "Pipeline dịch: tích hợp Google Translate API để tự động tạo tên và mô tả nơi trú ẩn đa ngôn ngữ.",
+                "Preview và sync: hộp thoại xem trước vị trí, đồng bộ dữ liệu và hỗ trợ mobile cho các màn hình nơi trú ẩn."
+              ],
+              "result": "Người vận hành quản lý toàn bộ dữ liệu nơi trú ẩn một cách trực quan và xuất dữ liệu sẵn sàng để dịch cho các ấn phẩm đa ngôn ngữ."
+            }
+          },
+          {
+            "name": "Tạo Map Tile",
+            "star": {
+              "situation": "Xuất bản bản đồ hiểm hoạ cập nhật cần một pipeline nhiều bước phức tạp — sắp xếp layer, tạo tile, upload lên S3 — mà chưa có UI nào.",
+              "task": "Xây dựng wizard hướng dẫn cho hệ thống job tạo tile, có theo dõi tiến độ và quản lý layer.",
+              "action": [
+                "Stepper Wizard: form nhiều bước hướng dẫn người vận hành chọn layer, sắp xếp (kéo thả) và gửi job.",
+                "Tích hợp pipeline S3: nối đầu ra của wizard với job tạo tile ở backend, có polling trạng thái theo thời gian thực.",
+                "Quản lý Tag: CRUD tag xuyên resource với mapping bằng AG Grid và loại trùng trên toàn hệ thống."
+              ],
+              "result": "Người vận hành xuất bản bản đồ hiểm hoạ cập nhật qua UI có hướng dẫn, không cần truy cập trực tiếp S3 hay CLI."
+            }
+          }
+        ]
+      }
+    },
+    "erp": {
+      "title": "DIVA ERP — Hệ thống doanh nghiệp quy mô lớn",
+      "description": "Hệ sinh thái Enterprise Resource Planning toàn diện gồm 3 site tích hợp: Admin, POS và CRM. Được thiết kế để vận hành cho 2.000+ nhân viên và phục vụ 10.000+ khách hàng mỗi ngày.",
+      "achievements": [
+        "HR/Payroll Engine với bảng lương động, import/export Excel, và Affiliate Hub với theo dõi hoa hồng và xác minh chi trả.",
+        "POS: gán hoa hồng linh hoạt theo từng sản phẩm/nhân viên, 360° Customer View và Smart Appointment Calendar được tối ưu hiệu năng.",
+        "Thư viện component dùng chung kiểu monorepo kèm code-splitting, giảm ~40% bundle size trên 3 site tích hợp."
+      ],
+      "caseStudy": {
+        "overview": {
+          "challenge": "Hệ thống cần phục vụ 3 nhóm người dùng khác nhau (Admin, Sales, Support) với logic dùng chung nhưng giao diện riêng. Bundle size ngày càng lớn, khiến lần tải đầu chậm.",
+          "solution": "Áp dụng **chiến lược kiểu Monorepo** để dùng chung UI component và business logic giữa 3 site. Triển khai **Code-splitting** để loại các module không dùng khỏi bundle của từng site.",
+          "impact": "Giảm bundle size **40%**, đảm bảo UI nhất quán và tăng tốc độ phát triển tính năng mới."
+        },
+        "diagram": {
+          "title": "Lõi dùng chung",
+          "nodes": [
+            "Admin",
+            "POS",
+            "CRM"
+          ]
+        },
+        "modules": [
+          {
+            "name": "Cổng Admin",
+            "star": {
+              "situation": "Quản lý lương, hoa hồng và tồn kho cho 2.000+ nhân viên bằng tay dễ sai sót và chậm.",
+              "task": "Số hoá toàn bộ quy trình HR và Affiliate Marketing với độ chính xác cao và minh bạch.",
+              "action": [
+                "**Payroll Engine:** Xây dựng bảng lương động hiển thị lương, bảo hiểm và thuế. Thêm import/export Excel để xử lý hàng loạt.",
+                "**Affiliate Hub:** Tạo quy trình phê duyệt toàn diện cho Collaborator, cho phép theo dõi hoa hồng tự động và xác minh chi trả.",
+                "**Gamification:** Phát triển hệ thống sự kiện 'Lucky Draw' có thể cấu hình với phần thưởng theo hạng để tăng tương tác khách hàng."
+              ],
+              "result": "Giảm **50%** thời gian xử lý lương và mở rộng mạng lưới affiliate với việc theo dõi minh bạch."
+            }
+          },
+          {
+            "name": "Hệ thống POS",
+            "star": {
+              "situation": "Quy trình bán hàng cứng nhắc, thiếu linh hoạt trong việc gán hoa hồng và thiếu thông tin chi tiết về khách hàng.",
+              "task": "Tạo hệ thống Order linh hoạt hỗ trợ các quy tắc hoa hồng phức tạp và cung cấp góc nhìn khách hàng 360 độ.",
+              "action": [
+                "**Flexible Commission:** Triển khai logic cấu hình hoa hồng theo từng sản phẩm hoặc từng lần thanh toán, gán cho nhân viên hoặc người giới thiệu cụ thể.",
+                "**360° Customer View:** Gom lịch sử đơn hàng, phần thưởng, lịch hẹn và tương tác vào một dashboard duy nhất cho nhân viên bán hàng.",
+                "**Smart Scheduling:** Tối ưu Appointment Calendar chỉ render dữ liệu cần thiết, khắc phục độ trễ vào những ngày lịch dày."
+              ],
+              "result": "Tăng hiệu quả bán hàng và độ chính xác khi tính hoa hồng; loại bỏ độ trễ UI ở chế độ xem lịch."
+            }
+          },
+          {
+            "name": "Công cụ CRM",
+            "star": {
+              "situation": "Nhân viên hỗ trợ gặp khó với giao diện ticket lộn xộn, dẫn đến phản hồi chậm.",
+              "task": "Tinh gọn quy trình quản lý ticket và giảm tải nhận thức cho nhân viên hỗ trợ.",
+              "action": [
+                "**Tabbed UI:** Thiết kế lại Ticket Details thành các tab rõ ràng (Notes, Details, History, Logs) để tổ chức thông tin tốt hơn.",
+                "**Workflow Optimization:** Đơn giản hoá luồng chuyển trạng thái và cải thiện mật độ bố cục để theo dõi tốt hơn."
+              ],
+              "result": "Cải thiện năng suất của nhân viên và việc theo dõi các vấn đề của khách hàng."
+            }
+          }
+        ]
+      }
+    },
+    "image-lens": {
+      "title": "Image Lens — Tìm kiếm ảnh bằng AI",
+      "description": "Hệ thống Content-Based Image Retrieval (CBIR) cho phép tìm các ảnh tương tự từ một ảnh truy vấn. Xây dựng bằng các mô hình deep learning để trích xuất đặc trưng.",
+      "achievements": [
+        "Xây dựng hệ thống CBIR hoàn chỉnh từ thu thập dữ liệu đến frontend.",
+        "Triển khai trích xuất đặc trưng bằng mô hình Xception & OpenCV.",
+        "Phát triển Flask API để trả về kết quả tìm kiếm đã xếp hạng."
+      ],
+      "caseStudy": {
+        "overview": {
+          "challenge": "Tìm kiếm dựa trên văn bản không hiệu quả khi người dùng muốn tìm ảnh giống nhau về mặt hình ảnh nhưng không có từ khoá cụ thể.",
+          "solution": "Phát triển hệ thống **Content-Based Image Retrieval (CBIR)** dùng **Transfer Learning (Xception)** để trích xuất vector đặc trưng của ảnh và tính cosine similarity.",
+          "impact": "Cho phép truy xuất chính xác các ảnh tương tự từ bộ dữ liệu Oxford/Paris với giao diện web thân thiện."
+        },
+        "diagram": {
+          "title": "Pipeline tìm kiếm",
+          "nodes": [
+            {
+              "label": "Đầu vào",
+              "sub": "Ảnh người dùng"
+            },
+            {
+              "label": "Trích xuất",
+              "sub": "Xception (CNN)"
+            },
+            {
+              "label": "Lập chỉ mục",
+              "sub": "Vector đặc trưng"
+            },
+            {
+              "label": "Xếp hạng",
+              "sub": "Cosine Sim."
+            }
+          ]
+        },
+        "modules": [
+          {
+            "name": "AI & Xử lý",
+            "star": {
+              "situation": "Ảnh thô là dữ liệu nhiều chiều, khiến việc so sánh trực tiếp tốn tài nguyên tính toán và thiếu chính xác.",
+              "task": "Trích xuất biểu diễn đặc trưng có ý nghĩa từ ảnh để so sánh hiệu quả.",
+              "action": [
+                "**Data Pipeline:** Tự động thu thập và tiền xử lý bộ dữ liệu Oxford/Paris.",
+                "**Feature Extraction:** Dùng mô hình **Keras Xception** (pre-trained trên ImageNet) để tạo các vector đặc trưng dày.",
+                "**Similarity Search:** Triển khai **OpenCV** và Numpy để tính các độ đo khoảng cách giữa ảnh truy vấn và ảnh trong cơ sở dữ liệu."
+              ],
+              "result": "Đạt độ chính xác cao khi truy xuất các địa danh và đối tượng giống nhau về hình ảnh."
+            }
+          },
+          {
+            "name": "Ứng dụng web",
+            "star": {
+              "situation": "Mô hình bên dưới rất mạnh nhưng chỉ truy cập được qua các script dòng lệnh.",
+              "task": "Tạo giao diện web trực quan để người dùng cuối tải ảnh lên và tìm kiếm.",
+              "action": [
+                "**Backend API:** Xây dựng server **Flask** để nhận ảnh tải lên, xử lý đặc trưng và trả về kết quả đã xếp hạng.",
+                "**Frontend UI:** Thiết kế giao diện responsive bằng HTML/CSS/JS với tải ảnh bằng kéo-thả và lưới hiển thị kết quả."
+              ],
+              "result": "Giao một sản phẩm hoàn chỉnh, dùng được, nối logic AI phức tạp với tương tác đơn giản của người dùng."
+            }
+          }
+        ]
+      }
+    },
+    "mario": {
+      "title": "Super Mario Bros 3 — Tái tạo game engine",
+      "description": "Tái tạo logic của tựa game NES kinh điển từ đầu bằng C++ và DirectX 10. Tập trung vào game loop cấp thấp, va chạm vật lý và quản lý scene.",
+      "achievements": [
+        "Xây dựng game engine tuỳ chỉnh bằng DirectX 10 & C++.",
+        "Triển khai phát hiện va chạm dựa trên grid (Swept AABB).",
+        "Render thành công Intro, Grass Land Map và World 1-1."
+      ],
+      "caseStudy": {
+        "overview": {
+          "challenge": "Xây dựng game mà không có engine thương mại đòi hỏi phải tự xử lý đồ hoạ cấp thấp, quản lý bộ nhớ và vật lý.",
+          "solution": "Xây dựng game engine 2D tuỳ chỉnh bằng **DirectX 10** và **C++**, áp dụng các design pattern như Singleton và kiến trúc Component-based.",
+          "impact": "Tái tạo thành công cảm giác chơi của tựa game gốc với 60FPS ổn định và vật lý chính xác."
+        },
+        "diagram": {
+          "title": "Kiến trúc Engine",
+          "nodes": [
+            {
+              "label": "Scene & Object",
+              "sub": "Intro, Map 1, World 1-1"
+            },
+            {
+              "label": "Hệ thống game",
+              "sub": "Physics, Animation, Camera"
+            },
+            {
+              "label": "Core / DirectX",
+              "sub": "Input, Sprites, Window"
+            }
+          ]
+        },
+        "modules": [
+          {
+            "name": "Game Engine",
+            "star": {
+              "situation": "DirectX cung cấp sức mạnh đồ hoạ thô nhưng thiếu các abstraction game cấp cao.",
+              "task": "Xây dựng lõi engine tái sử dụng để quản lý game loop, rendering và asset.",
+              "action": [
+                "**Sprite System:** Phát triển bộ xử lý sprite để nạp texture và quản lý các khung animation.",
+                "**Scene Management:** Triển khai hệ thống chuyển mượt giữa **Intro Sequence**, **Grass Land Map** và **World 1-1**.",
+                "**Camera Control:** Tạo camera cuộn ngang bám theo người chơi với chuyển động mượt."
+              ],
+              "result": "Tạo nền tảng vững chắc để dễ dàng thêm level và đối tượng mới."
+            }
+          },
+          {
+            "name": "Vật lý & Logic",
+            "star": {
+              "situation": "Game platformer cần phát hiện va chạm chính xác để tránh rơi xuyên sàn hoặc kẹt vào tường.",
+              "task": "Triển khai hệ thống vật lý mạnh mẽ giống bản NES gốc.",
+              "action": [
+                "**Collision Detection:** Triển khai **Swept AABB** (Axis-Aligned Bounding Box) để phát hiện va chạm liên tục chính xác.",
+                "**Grid Partitioning:** Tối ưu kiểm tra va chạm bằng spatial grid (giống Quadtree) để giảm chi phí tính toán.",
+                "**Entity Logic:** Lập trình state machine cho Mario (Small, Big, Raccoon) và kẻ địch (Goomba, Koopa) với hành vi riêng biệt."
+              ],
+              "result": "Đạt chuyển động và tương tác không lỗi, tái tạo cảm giác điều khiển 'chắc tay' của game gốc."
             }
           }
         ]
@@ -176,9 +484,18 @@
   "experience_content": {
     "spring-knowledge-global": {
       "highlights": {
+        "0": "Xây dựng CareLink — nền tảng chăm sóc sức khoẻ với 3 cổng Vue 3 (Admin, Doctor, Provider) gồm Statistics Dashboard, quản lý Provider và pipeline xuất PDF/Excel thông minh.",
         "1": "Xây dựng cổng thông tin tiện ích ưu tiên giọng nói và dễ tiếp cận (Vue 3, WebView bridge, Amazon Polly) cho người khiếm thị, với xử lý focus cho screen reader trên iOS và Android.",
         "2": "Thiết kế quy trình đọc văn bản dài giúp thông báo 25.000 ký tự và điều khoản pháp lý đọc được trong giới hạn của speech API.",
-        "3": "Mở rộng hai web app quản trị (điểm vào WebView, hiển thị theo từng app, từ điển) và duy trì hệ thống quản trị bản đồ hiểm hoạ (hơn 1.000 commit)."
+        "3": "Mở rộng hai web app quản trị (điểm vào WebView, hiển thị theo từng app, từ điển) và duy trì hệ thống quản trị bản đồ hiểm hoạ (hơn 1.000 commit).",
+        "4": "Dẫn dắt việc đổi thương hiệu MedLink → CareLink trên cả 3 cổng, bao gồm i18n, dark mode và cập nhật các component dùng chung."
+      }
+    },
+    "dva-group-holdings": {
+      "highlights": {
+        "0": "Xây dựng DIVA ERP — hệ thống doanh nghiệp quy mô lớn (Admin, POS, CRM) với thư viện component dùng chung và tối ưu code-splitting.",
+        "1": "Chịu trách nhiệm end-to-end 4 module cốt lõi: Payroll Engine, Affiliate Hub, 360° Customer View và Smart Appointment Calendar.",
+        "2": "Bàn giao hệ thống gamification Lucky Draw với phần thưởng theo hạng và sự kiện có thể cấu hình."
       }
     }
   }

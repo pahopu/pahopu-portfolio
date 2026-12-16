@@ -13,7 +13,7 @@ type ProjectOverride = {
   achievements?: string[];
   caseStudy?: {
     overview?: { challenge: string; solution: string; impact: string };
-    diagram?: { title?: string; nodes?: string[] };
+    diagram?: { title?: string; nodes?: (string | { label: string; sub?: string })[] };
     modules?: { name: string; star: StarOverride }[];
   };
 };
@@ -65,10 +65,13 @@ export const localizeProject = <T extends LocalizableProject>(
                 ? {
                     ...caseStudy.diagram,
                     title: caseOverride.diagram.title ?? caseStudy.diagram.title,
-                    nodes: caseStudy.diagram.nodes.map((node, i) => ({
-                      ...node,
-                      label: caseOverride.diagram?.nodes?.[i] ?? node.label,
-                    })),
+                    nodes: caseStudy.diagram.nodes.map((node, i) => {
+                      const nodeOverride = caseOverride.diagram?.nodes?.[i];
+                      if (nodeOverride === undefined) return node;
+                      return typeof nodeOverride === "string"
+                        ? { ...node, label: nodeOverride }
+                        : { ...node, ...nodeOverride };
+                    }),
                   }
                 : caseStudy.diagram,
             modules: caseStudy.modules.map((mod, i) => {
