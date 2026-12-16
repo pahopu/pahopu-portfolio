@@ -491,7 +491,7 @@
         "4": "Dẫn dắt việc đổi thương hiệu MedLink → CareLink trên cả 3 cổng, bao gồm i18n, dark mode và cập nhật các component dùng chung."
       }
     },
-    "dva-group-holdings": {
+    "dva-holdings": {
       "highlights": {
         "0": "Xây dựng DIVA ERP — hệ thống doanh nghiệp quy mô lớn (Admin, POS, CRM) với thư viện component dùng chung và tối ưu code-splitting.",
         "1": "Chịu trách nhiệm end-to-end 4 module cốt lõi: Payroll Engine, Affiliate Hub, 360° Customer View và Smart Appointment Calendar.",

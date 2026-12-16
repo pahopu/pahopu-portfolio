@@ -586,7 +586,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    company: "DVA Group Holdings",
+    company: "DVA Holdings",
     role: "Frontend Developer",
     period: "May 2024 – Feb 2026",
     current: false,

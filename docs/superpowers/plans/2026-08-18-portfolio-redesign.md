@@ -18,7 +18,7 @@
 - Tailwind v4 syntax: `@theme inline` block in globals.css, NOT tailwind.config.js
 - All oklch() values — Tailwind v4 uses oklch natively
 - No fabricated metrics in project descriptions (user count, adoption numbers, etc.)
-- DVA Group Holdings start date: leave as `"2023"` placeholder until user confirms
+- DVA Holdings start date: leave as `"2023"` placeholder until user confirms
 - `next-intl` version: `^3` (App Router compatible)
 - `canvas-confetti` version: `^1.9`
 - Each phase ends with `npm run build` passing before commit
@@ -250,7 +250,7 @@
       ],
     },
     {
-      company: "DVA Group Holdings",
+      company: "DVA Holdings",
       role: "Frontend Developer",
       period: "2023 – Feb 2026",
       current: false,

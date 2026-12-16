@@ -94,7 +94,7 @@ Current palette is a blue-gray monotone with no personality. CONGBDAY by CONGB �
    Mar 2026 – Present  
    Projects: CareLink (Vue 3 healthcare platform, 3 portals) + Uni-Voice (Vue 3 + Quasar disaster-response admin)
 
-2. **DVA Group Holdings** — Frontend Developer  
+2. **DVA Holdings** — Frontend Developer  
    [Start date TBD] – Feb 2026  
    Project: DIVA ERP (Vue 3 + Quasar, 3 integrated sites: Admin, POS, CRM)
 
@@ -209,7 +209,7 @@ Full Vietnamese translation of all strings in Phase 4.
 - No fabricated metrics (user count, adoption rate, scale numbers) — none exist in source repos
 - No blog section (out of scope)
 - No GitHub activity widget (out of scope)
-- DVA Group start date TBD — leave as "20XX" placeholder until user provides it
+- DVA Holdings start date TBD — leave as "20XX" placeholder until user provides it
 - `resume.pdf` update is a separate task, not part of this spec
 
 ---
