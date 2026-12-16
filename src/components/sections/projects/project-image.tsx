@@ -334,6 +334,53 @@ export const ProjectImage = ({ id, title, image }: ProjectImageProps) => {
     );
   }
 
+  /* --- CASE 6: UNI-VOICE PORTAL (SOUND WAVES / VOICE-FIRST) --- */
+  if (id === "uv-portal") {
+    return (
+      <div className="select-none absolute inset-0 flex items-center justify-center bg-[#1B2E6E] overflow-hidden group">
+        <div className="absolute inset-0 opacity-[0.08] bg-[linear-gradient(to_right,rgba(245,184,204,0.3)_1px,transparent_1px),linear-gradient(to_bottom,rgba(245,184,204,0.3)_1px,transparent_1px)] bg-size-[28px_28px]" />
+        <div className="absolute w-24 h-24 rounded-full bg-[#F5B8CC]/8 blur-2xl pointer-events-none" />
+
+        <svg
+          width="180" height="160" viewBox="0 0 180 160" fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="relative z-10 transition-transform duration-500 group-hover:scale-105"
+        >
+          {/* Microphone */}
+          <rect x="78" y="42" width="24" height="46" rx="12"
+            fill="#F5B8CC" fillOpacity="0.18" stroke="#F5B8CC" strokeWidth="1.5" />
+          <path d="M66 74 C66 92 78 102 90 102 C102 102 114 92 114 74"
+            stroke="#F5B8CC" strokeWidth="1.5" strokeLinecap="round" />
+          <line x1="90" y1="102" x2="90" y2="118" stroke="#F5B8CC" strokeWidth="1.5" strokeLinecap="round" />
+          <line x1="76" y1="118" x2="104" y2="118" stroke="#F5B8CC" strokeWidth="1.5" strokeLinecap="round" />
+
+          {/* Sound waves */}
+          <path d="M44 56 C36 68 36 84 44 96" stroke="#C8E645" strokeWidth="1.5"
+            strokeLinecap="round" strokeOpacity="0.6" className="animate-pulse" />
+          <path d="M30 44 C18 62 18 90 30 108" stroke="#C8E645" strokeWidth="1.5"
+            strokeLinecap="round" strokeOpacity="0.35" className="animate-pulse" style={{ animationDelay: "0.4s" }} />
+          <path d="M136 56 C144 68 144 84 136 96" stroke="#C8E645" strokeWidth="1.5"
+            strokeLinecap="round" strokeOpacity="0.6" className="animate-pulse" />
+          <path d="M150 44 C162 62 162 90 150 108" stroke="#C8E645" strokeWidth="1.5"
+            strokeLinecap="round" strokeOpacity="0.35" className="animate-pulse" style={{ animationDelay: "0.4s" }} />
+
+          {/* Signal dots */}
+          <circle cx="58" cy="36" r="2.5" fill="#FFE566" opacity="0.7"
+            className="animate-pulse" style={{ animationDelay: "0.8s" }} />
+          <circle cx="126" cy="132" r="2" fill="#FFE566" opacity="0.6"
+            className="animate-pulse" style={{ animationDelay: "1.2s" }} />
+        </svg>
+
+        <div className="absolute bottom-3 right-4 text-right z-10">
+          <div className="text-[10px] font-mono text-white/45 uppercase tracking-widest">Accessibility</div>
+          <div className="text-xs font-bold text-[#F5B8CC]/80 flex items-center gap-1.5 justify-end mt-0.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#F5B8CC]" />Voice-first
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   /* --- DEFAULT CASE --- */
   return (
     <div className="absolute inset-0 flex items-center justify-center bg-muted">

@@ -125,6 +125,7 @@ export const PROJECTS = [
       "Interactive shelter mapping with Leaflet + Google Maps, GeoJSON polygon layers, and clustering for prefecture-level data management.",
       "Map tile generation job system — stepper wizard UI, S3-backed pipeline, drag-and-drop layer ordering.",
       "Machine translation pipeline (Google Translate API) for multilingual shelter data; bulk CSV import/export by prefecture.",
+      "Sustained ownership of the admin system: 1,000+ commits over 7 months across mapping, import, preview, translation and tag management.",
     ],
     featured: false,
     caseStudy: {
@@ -159,6 +160,7 @@ export const PROJECTS = [
               "Interactive Map: Leaflet + Google Maps with GeoJSON polygon layers, marker clustering, and click-to-edit shelter details.",
               "Bulk CSV Import/Export: Prefecture-level CSV pipeline for uploading and downloading shelter datasets.",
               "Translation Pipeline: Google Translate API integration to auto-generate multilingual shelter names and descriptions.",
+              "Preview and sync: a location preview dialog, data sync and mobile support for the shelter screens.",
             ],
             result: "Operators can manage the full shelter dataset visually and export translation-ready data for multilingual publications.",
           },
@@ -176,6 +178,93 @@ export const PROJECTS = [
               "Tag Management: Cross-resource tag CRUD with AG Grid mapping and deduplication across the system.",
             ],
             result: "Operators can publish updated hazard maps through a guided UI without needing direct S3 or CLI access.",
+          },
+        },
+      ],
+    },
+  },
+
+  /* --- PROJECT 2B: UNI-VOICE PORTAL --- */
+  {
+    id: "uv-portal",
+    title: "Uni-Voice — Accessible Utility Portal for Blind Users",
+    description:
+      "A voice-first web portal embedded in a mobile app, letting blind and low-vision users hear their utility usage, payments and notices. Built for Spring Knowledge Global.",
+    image: "",
+    tags: ["Vue 3", "TypeScript", "Vite", "Pinia", "WebView bridge", "Amazon Polly", "VoiceOver / TalkBack", "Vitest", "AWS Amplify"],
+    links: { demo: null, github: null },
+    achievements: [
+      "Built a 20-screen portal with automatic read-aloud, a JavaScript bridge to the native app (speech, back, stay-logged-in) and screen-reader focus handling on iOS and Android.",
+      "Designed the read-aloud text pipeline: sentence splitting and piece merging so a 25,000-character notice and long legal texts fit the speech API limits (27 and about 11 pieces instead of thousands and about 107).",
+      "Fixed platform-specific accessibility bugs (VoiceOver swipe order, Android focus stopping speech) and shipped with 800+ automated tests across dev and staging.",
+    ],
+    featured: false,
+    caseStudy: {
+      type: "complex",
+      overview: {
+        challenge:
+          "Blind users needed to check water usage, payments and notices inside an app they already use, without a visual interface, while the speech service limits how much text can be read at once.",
+        solution:
+          "A Vue 3 portal in a WebView that builds the spoken text from the data, talks to the app through a small message bridge, manages screen-reader focus on both platforms, and cuts long texts into sentence pieces within the service limits.",
+        impact:
+          "Delivered a tested, screen-reader-first portal through dev and staging; long-form content that previously failed with a read error now reads.",
+      },
+      diagram: {
+        type: "pipeline" as const,
+        title: "Read-Aloud Pipeline",
+        nodes: [
+          { label: "Page data" },
+          { label: "Spoken text" },
+          { label: "Split and merge pieces" },
+          { label: "App bridge" },
+          { label: "Speech service" },
+        ],
+      },
+      modules: [
+        {
+          id: "a11y-ui",
+          name: "Screen-Reader-First UI",
+          icon: "Users",
+          star: {
+            situation: "Focus order, silent areas and overlapping voices behaved differently on iOS and Android, so users lost their place or heard two voices at once.",
+            task: "Make every screen usable by VoiceOver and TalkBack without a visual cue.",
+            action: [
+              "Focus control: a focus gate and refocus rules after page changes, forms and errors.",
+              "Reading control: stop and resume rules tied to screen-reader state, so reading continues when the screen reader is off.",
+              "Forms and errors: error messages read once, in order, with the cursor kept in the field.",
+            ],
+            result: "Fixed the swipe-order and focus-stop problems found in testing on both phones.",
+          },
+        },
+        {
+          id: "long-text",
+          name: "Long-Text Read-Aloud Pipeline",
+          icon: "Layers",
+          star: {
+            situation: "Long notices and legal terms failed with a read error because one call can carry only a limited number of sentences and characters.",
+            task: "Read any screen reliably without changing how short screens sound.",
+            action: [
+              "Splitting: a new line is no longer a sentence break; short lines merge into pieces of about 1,000 characters.",
+              "Merging: pages with more than 60 pieces merge again, keeping order and text.",
+              "Verification: measured every real screen; added tests for the long-text shapes.",
+            ],
+            result: "A 25,500-character notice went from a read error to 27 pieces; the full terms from about 107 pieces to about 11; short screens unchanged.",
+          },
+        },
+        {
+          id: "admin-tools",
+          name: "Admin Entry-Point Tooling",
+          icon: "LayoutDashboard",
+          star: {
+            situation: "Operators needed to publish the portal inside the app per municipality, control which apps show it, and set its reading dictionaries.",
+            task: "Add the settings to two admin web apps without breaking existing pages.",
+            action: [
+              "WebView entry: page option and external address with validation and clear messages.",
+              "Per-app visibility: three switches (empty means on, so old items stay unchanged).",
+              "Dictionaries: one picker in both consoles; the page list replaces the project list.",
+              "Portal sites: fixed the edit form crash for imported entries.",
+            ],
+            result: "Operators publish and control the portal from the admin consoles on dev and staging.",
           },
         },
       ],
@@ -490,7 +579,9 @@ export const EXPERIENCE = [
     current: true,
     highlights: [
       "Built CareLink — a healthcare platform with 3 Vue 3 portals (Admin, Doctor, Provider) featuring Statistics Dashboards, Provider management, and smart PDF/Excel export pipelines.",
-      "Built Uni-Voice — a disaster-response admin system for Japanese municipalities using Vue 3 + Quasar + AWS, with interactive shelter mapping (Leaflet/GeoJSON), bulk CSV import, and map tile generation.",
+      "Built an accessible, voice-first utility portal (Vue 3, WebView bridge, Amazon Polly) for blind users, with screen-reader focus handling on iOS and Android.",
+      "Designed a long-text read-aloud pipeline that made 25,000-character notices and legal texts readable within speech-API limits.",
+      "Extended two admin web apps (WebView entry points, per-app visibility, dictionaries) and maintained a hazard-map admin system (1,000+ commits).",
       "Led the MedLink → CareLink rebrand across all 3 portals including i18n, dark mode, and shared component updates.",
     ],
   },
