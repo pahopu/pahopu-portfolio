@@ -11,6 +11,7 @@ import {
   Rocket,
   Sparkles,
   UserRound,
+  Users,
 } from "lucide-react";
 import { SectionDecor } from "@/components/shared/section-decor";
 import { useTranslations } from "next-intl";
@@ -68,44 +69,15 @@ export const About = () => {
                 <p className="text-muted-foreground leading-relaxed">{t("bio_2")}</p>
               </div>
 
-              {/* Edu / Awards divider */}
-              <div className="flex items-center gap-3 mb-4">
-                <div className="h-px flex-1 bg-border" />
-                <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                  <GraduationCap className="h-3 w-3" />
-                  {t("edu_label")}
-                </span>
-                <div className="h-px flex-1 bg-border" />
-              </div>
-
-              {/* Edu / Awards */}
-              <div className="flex flex-col sm:flex-row gap-3 mb-5">
-                <div className="flex items-start gap-3 text-sm text-muted-foreground flex-1">
-                  <span className="p-1 rounded-md bg-[#5B8FE8]/10 text-[#5B8FE8] shrink-0 mt-0.5">
-                    <GraduationCap className="h-3.5 w-3.5" />
-                  </span>
-                  <span>{t("edu_line")}</span>
-                </div>
-                <div className="flex items-start gap-3 text-sm text-muted-foreground flex-1">
-                  <span className="p-1 rounded-md bg-[#FFE566]/20 text-[#B8930A] dark:text-primary-ink shrink-0 mt-0.5">
-                    <Award className="h-3.5 w-3.5" />
-                  </span>
-                  <span>{t("awards_line")}</span>
-                </div>
-              </div>
-
               {/* Stats strip */}
-              <div className="grid grid-cols-3 gap-4 pt-5 border-t border-border">
-                {/* GPA */}
+              <div className="grid grid-cols-3 gap-4 py-5 mb-5 border-y border-border">
+                {/* ERP reach */}
                 <div className="flex flex-col items-center text-center gap-2">
                   <span className="p-2 rounded-xl bg-primary/15 text-primary-ink">
-                    <GraduationCap className="h-5 w-5" />
+                    <Users className="h-5 w-5" />
                   </span>
-                  <div className="text-3xl font-extrabold text-primary-ink leading-none">{t("gpa")}</div>
-                  <div className="text-xs text-muted-foreground uppercase tracking-widest leading-tight">{t("gpa_label")}</div>
-                  <Badge variant="outline" className="rounded-full border-primary/40 text-primary-ink bg-primary/15 text-xs px-2 py-0.5">
-                    {t("gpa_badge")}
-                  </Badge>
+                  <div className="text-3xl font-extrabold text-primary-ink leading-none">{t("erp_number")}</div>
+                  <div className="text-xs text-muted-foreground uppercase tracking-widest leading-tight">{t("erp_label")}</div>
                 </div>
 
                 {/* Experience */}
@@ -124,6 +96,37 @@ export const About = () => {
                   </span>
                   <div className="text-3xl font-extrabold text-[#1B2E6E] dark:text-primary-ink leading-none">{t("projects_number")}</div>
                   <div className="text-xs text-muted-foreground uppercase tracking-widest leading-tight">{t("projects_label")}</div>
+                </div>
+              </div>
+
+              {/* Edu / Awards divider */}
+              <div className="flex items-center gap-3 mb-4">
+                <div className="h-px flex-1 bg-border" />
+                <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                  <GraduationCap className="h-3 w-3" />
+                  {t("edu_label")}
+                </span>
+                <div className="h-px flex-1 bg-border" />
+              </div>
+
+              {/* Edu / Awards */}
+              <div className="flex flex-col sm:flex-row gap-3">
+                <div className="flex items-start gap-3 text-sm text-muted-foreground flex-1">
+                  <span className="p-1 rounded-md bg-[#5B8FE8]/10 text-[#5B8FE8] shrink-0 mt-0.5">
+                    <GraduationCap className="h-3.5 w-3.5" />
+                  </span>
+                  <span>
+                    {t("edu_line")}{" "}
+                    <Badge variant="outline" className="ml-1 align-middle rounded-full border-primary/40 text-primary-ink bg-primary/15 text-xs px-2 py-0.5">
+                      {t("gpa_badge")}
+                    </Badge>
+                  </span>
+                </div>
+                <div className="flex items-start gap-3 text-sm text-muted-foreground flex-1">
+                  <span className="p-1 rounded-md bg-[#FFE566]/20 text-[#B8930A] dark:text-primary-ink shrink-0 mt-0.5">
+                    <Award className="h-3.5 w-3.5" />
+                  </span>
+                  <span>{t("awards_line")}</span>
                 </div>
               </div>
             </CardContent>

@@ -4,6 +4,7 @@ import { ThemeProvider } from "@/components/providers/theme-provider";
 import { Navbar } from "@/components/shared/navbar";
 import { ScrollProgress } from "@/components/shared/scroll-progress";
 import { routing } from "@/i18n/routing";
+import { buildStructuredData, fullName, SITE_URL, serializeJsonLd } from "@/lib/structured-data";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
@@ -27,7 +28,6 @@ const geistMono = localFont({
   display: "swap",
 });
 
-const SITE_URL = "https://pahopu-portfolio.vercel.app";
 const OG_LOCALE: Record<string, string> = { en: "en_US", vi: "vi_VN" };
 
 export async function generateMetadata({
@@ -62,8 +62,8 @@ export async function generateMetadata({
       "Phạm Hoàng Phúc",
       "pahopu",
     ],
-    authors: [{ name: "Pham Hoang Phuc", url: SITE_URL }],
-    creator: "Pham Hoang Phuc",
+    authors: [{ name: fullName(locale), url: SITE_URL }],
+    creator: fullName(locale),
 
     alternates: {
       canonical: `${SITE_URL}/${locale}`,
@@ -130,6 +130,8 @@ export default async function LocaleLayout({
   }
   setRequestLocale(locale);
   const messages = await getMessages();
+  const t = await getTranslations({ locale, namespace: "seo" });
+  const jsonLd = serializeJsonLd(buildStructuredData(locale, t("description")));
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -140,6 +142,7 @@ export default async function LocaleLayout({
           "font-sans antialiased bg-background text-foreground"
         )}
       >
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ThemeProvider
             attribute="class"

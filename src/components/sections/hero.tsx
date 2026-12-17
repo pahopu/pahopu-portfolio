@@ -134,7 +134,7 @@ export const Hero = () => {
               {t("headline")}
               <SparkleMark className="h-12 w-12 sm:h-16 sm:w-16 md:h-20 md:w-20 shrink-0 animate-float" />
             </span>
-            <span className="sr-only"> — Pham Hoang Phuc, </span>
+            <span className="sr-only"> — {t("full_name")}, </span>
             <br />
             <span className="hero-role-text block mt-3 pb-1 animate-gradient-text">
               {t("role")}

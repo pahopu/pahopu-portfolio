@@ -17,7 +17,7 @@ const CATEGORY_COLORS = [
 ];
 
 // Album-concept emoji for each category
-const CATEGORY_EMOJI = ["⚡", "🎨", "✦", "📦", "☁️"];
+const CATEGORY_EMOJI = ["⚡", "🎨", "🛠️", "♿", "🎓"];
 
 function getIcon(slug: string): string | null {
   const key = `si${slug.charAt(0).toUpperCase()}${slug.slice(1)}` as keyof typeof SimpleIcons;
@@ -51,62 +51,70 @@ export const Skills = () => {
           <p className="mt-3 text-muted-foreground max-w-md mx-auto">{t("subheading")}</p>
         </motion.div>
 
-        {/* Skills grid by category */}
+        {/* Skills grid by category — the core group spans the full width and gets larger chips */}
         <div className="grid gap-x-10 gap-y-6 md:gap-y-8 md:grid-cols-2">
           {SKILLS.map((group, groupIndex) => {
             const colors = CATEGORY_COLORS[groupIndex % CATEGORY_COLORS.length];
             const emoji = CATEGORY_EMOJI[groupIndex % CATEGORY_EMOJI.length];
+            const core = "core" in group && group.core;
             return (
               <motion.div
-                key={group.category}
+                key={group.id}
+                data-testid="skill-group"
+                data-group={group.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: groupIndex * 0.08 }}
+                className={cn(core && "md:col-span-2")}
               >
                 {/* Category label with emoji */}
                 <div className="flex items-center gap-3 mb-4">
                   <span className={cn("px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border flex items-center gap-1.5", colors.pill)}>
-                    <span>{emoji}</span>
-                    {group.category}
+                    <span aria-hidden="true">{emoji}</span>
+                    {t(`groups.${group.id}`)}
                   </span>
                   <div className="flex-1 h-px bg-border/40" />
                 </div>
 
-                {/* Skill bubbles — slightly larger */}
-                <div className="flex flex-wrap gap-2.5">
+                <ul className={cn("flex flex-wrap", core ? "gap-3.5" : "gap-2.5")}>
                   {group.items.map((skill, i) => {
-                    const iconPath = getIcon(skill.icon);
+                    const iconPath = skill.icon ? getIcon(skill.icon) : null;
+                    const label = "labelKey" in skill ? t(`items.${skill.labelKey}`) : skill.name;
                     return (
-                      <motion.div
+                      <motion.li
                         key={skill.name}
                         initial={{ opacity: 0, scale: 0.8 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
                         transition={{ delay: groupIndex * 0.05 + i * 0.04, duration: 0.3 }}
                         className={cn(
-                          "flex items-center gap-2.5 px-4 py-2.5 rounded-full border transition-all duration-200 hover:scale-110 hover:shadow-md cursor-default select-none",
+                          "flex items-center rounded-full border transition-all duration-200 hover:scale-110 hover:shadow-md cursor-default select-none",
+                          core
+                            ? "gap-3 px-6 py-3.5 border-2 shadow-sm"
+                            : "gap-2.5 px-4 py-2.5",
                           colors.bg
                         )}
                       >
                         {iconPath ? (
                           <svg
-                            role="img"
-                            aria-label={skill.name}
+                            aria-hidden="true"
                             viewBox="0 0 24 24"
-                            className={cn("h-4.5 w-4.5 shrink-0 transition-colors", colors.icon)}
-                            style={{ width: 18, height: 18 }}
+                            className={cn("shrink-0 transition-colors", colors.icon)}
+                            style={core ? { width: 24, height: 24 } : { width: 18, height: 18 }}
                           >
                             <path d={iconPath} />
                           </svg>
                         ) : (
-                          <span className="text-sm">✦</span>
+                          <span aria-hidden="true" className={core ? "text-base" : "text-sm"}>✦</span>
                         )}
-                        <span className="text-sm font-semibold text-foreground/80">{skill.name}</span>
-                      </motion.div>
+                        <span className={cn("font-semibold", core ? "text-base text-foreground" : "text-sm text-foreground/80")}>
+                          {label}
+                        </span>
+                      </motion.li>
                     );
                   })}
-                </div>
+                </ul>
               </motion.div>
             );
           })}

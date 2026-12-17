@@ -522,60 +522,60 @@ export const PROJECTS = [
 ];
 
 /* --- SECTION: SKILLS --- */
+// Mirrors the CV. `core` is rendered larger; `labelKey` (optional) points at skills.items.* for chips that need a translation.
 export const SKILLS = [
   {
-    category: "Frontend Frameworks",
+    id: "core",
+    core: true,
     items: [
       { name: "Vue 3", icon: "vuedotjs" },
-      { name: "React", icon: "react" },
-      { name: "Next.js", icon: "nextdotjs" },
-      { name: "Quasar", icon: "quasar" },
-    ],
-  },
-  {
-    category: "Languages & Styling",
-    items: [
       { name: "TypeScript", icon: "typescript" },
-      { name: "JavaScript", icon: "javascript" },
-      { name: "Tailwind CSS", icon: "tailwindcss" },
-      { name: "UnoCSS", icon: "unocss" },
+      { name: "React", icon: "react" },
+      { name: "Accessibility testing", labelKey: "a11y_testing", icon: null },
     ],
   },
   {
-    category: "UI & Components",
+    id: "frontend",
     items: [
-      { name: "Vuetify", icon: "vuetify" },
-      { name: "shadcn/ui", icon: "shadcnui" },
-      { name: "Framer Motion", icon: "framer" },
-      { name: "Leaflet", icon: "leaflet" },
-    ],
-  },
-  {
-    category: "State & Data",
-    items: [
+      { name: "JavaScript (ES6+)", icon: "javascript" },
       { name: "Pinia", icon: "pinia" },
-      { name: "Axios", icon: "axios" },
-      { name: "Firebase", icon: "firebase" },
-      { name: "Git", icon: "git" },
-    ],
-  },
-  {
-    category: "CS & Engineering",
-    items: [
-      { name: "C/C++", icon: "cplusplus" },
-      { name: "Python", icon: "python" },
-      { name: "Keras", icon: "keras" },
-      { name: "OpenCV", icon: "opencv" },
-      { name: "MS SQL Server", icon: "microsoftsqlserver" },
-    ],
-  },
-  {
-    category: "Tooling & Cloud",
-    items: [
+      { name: "Vuetify", icon: "vuetify" },
+      { name: "Quasar", icon: "quasar" },
+      { name: "Tailwind CSS / UnoCSS", icon: "tailwindcss" },
+      { name: "AG Grid", icon: null },
       { name: "Vite", icon: "vite" },
-      { name: "Vercel", icon: "vercel" },
-      { name: "GitHub", icon: "github" },
-      { name: "AWS", icon: "amazonaws" },
+      { name: "GraphQL", icon: "graphql" },
+    ],
+  },
+  {
+    id: "engineering",
+    items: [
+      { name: "CASL (RBAC)", icon: null },
+      { name: "socket.io", icon: "socketdotio" },
+      { name: "i18n", icon: "i18next" },
+      { name: "Code splitting", icon: null },
+      { name: "Git, GitHub, CI", icon: "github" },
+    ],
+  },
+  {
+    id: "a11y",
+    items: [
+      { name: "Android TalkBack", icon: "android" },
+      { name: "iPhone VoiceOver", icon: "apple" },
+      { name: "Amazon Polly read-aloud", icon: null },
+      { name: "Vitest", icon: "vitest" },
+      { name: "Playwright", icon: null },
+    ],
+  },
+  {
+    id: "cs",
+    items: [
+      { name: "Python", icon: "python" },
+      { name: "OpenCV", icon: "opencv" },
+      { name: "Keras", icon: "keras" },
+      { name: "C/C++", icon: "cplusplus" },
+      { name: "MS SQL Server", icon: null },
+      { name: "Figma", icon: "figma" },
     ],
   },
 ];

@@ -30,30 +30,41 @@
     "proof": "2+ years · Vue 3 / React · ERP, healthcare, accessibility",
     "cta_contact": "Contact Me",
     "cta_projects": "View Projects",
-    "cta_cv": "Download CV"
+    "cta_cv": "Download CV",
+    "full_name": "Pham Hoang Phuc"
   },
   "about": {
     "label": "About Me",
     "heading": "Engineering Profile",
-    "subheading": "CS graduate, 2+ years building complex frontends. I care about code that scales.",
+    "subheading": "Front-End developer for large business systems, healthcare software and accessibility-first work.",
     "mindset_label": "The Engineer Mindset",
-    "bio_1": "I am a Front-End Developer with 2+ years of experience building large-scale ERP systems and healthcare platforms.",
-    "bio_2": "With a strong Computer Science foundation (GPA 9.14 / 10.0), I specialize in the Vue 3 & React ecosystems, bridging complex backend logic with smooth user experiences.",
+    "bio_1": "I'm a Front-End developer who builds large business systems. At DVA I built DIVA ERP, which serves 2,700+ employees, and I now build CareLink, a healthcare SaaS.",
+    "bio_2": "I put accessibility first: for Uni-Voice, a portal for blind users, I checked screens with Android TalkBack and iPhone VoiceOver. I do this work in Vue 3, TypeScript and React.",
     "edu_label": "Education & Awards",
-    "edu_line": "Bachelor of Computer Science — University of Information Technology, 2020–2024",
+    "edu_line": "Bachelor of Computer Science — University of Information Technology, 2020–2024 · GPA 9.14 / 10.0",
     "awards_line": "Scholarship for Excellence (top 8% of students, 2020–2023); Certificate of Prize for Student of 5 Merits",
-    "gpa": "9.14",
-    "gpa_label": "GPA / 10.0",
     "gpa_badge": "Top 8% Excellence",
     "exp_number": "2+",
     "exp_label": "Years Exp.",
     "projects_number": "5+",
-    "projects_label": "Projects Shipped"
+    "projects_label": "Projects Shipped",
+    "erp_number": "2,700+",
+    "erp_label": "Employees using the ERP"
   },
   "skills": {
     "label": "Skills",
     "heading": "Tech Stack",
-    "subheading": "Technologies I use to build things"
+    "subheading": "Vue 3, TypeScript and React first, then how I test accessibility.",
+    "groups": {
+      "core": "Core",
+      "frontend": "Front-End",
+      "engineering": "Engineering",
+      "a11y": "Accessibility & Quality",
+      "cs": "CS & Other"
+    },
+    "items": {
+      "a11y_testing": "Accessibility testing"
+    }
   },
   "projects": {
     "label": "Selected Work",
@@ -91,7 +102,10 @@
     "message_placeholder": "Tell me about your project...",
     "error_msg": "Something went wrong. Please try again or email me directly.",
     "validation_msg": "Please fill in all required fields.",
-    "response_note": "I usually respond within 24 hours."
+    "response_note": "I usually respond within 24 hours.",
+    "download_cv": "Download CV",
+    "talk_line": "Happy to talk about Vue, accessibility and large front-end systems.",
+    "location": "Ho Chi Minh City (UTC+7)"
   },
   "player": {
     "picks": "♪ pahopu's picks",
@@ -108,7 +122,8 @@
     "built_with": "Built with Next.js & ❤️",
     "rights": "All rights reserved.",
     "caption_light": "Made with music and stars",
-    "caption_dark": "Under the moon, between sunflowers and stars"
+    "caption_dark": "Under the moon, between sunflowers and stars",
+    "full_name": "Pham Hoang Phuc"
   },
   "easter_egg": {
     "konami": "You found the secret!",

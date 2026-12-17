@@ -76,7 +76,7 @@ export const Footer = () => {
           {/* Copyright */}
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Copyright className="w-4 h-4" />
-            <span className="font-medium">{currentYear} Pham Hoang Phuc</span>
+            <span className="font-medium">{currentYear} {t("full_name")}</span>
             <span className="hidden sm:block h-4 w-px bg-border" aria-hidden />
             <span className="hidden sm:inline">{t("rights")}</span>
           </div>

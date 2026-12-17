@@ -23,37 +23,48 @@
     "theme_to_light": "Chuyển sang CONGBDAY (sáng)"
   },
   "hero": {
-    "headline": "Xin chào, tôi là Phuc",
+    "headline": "Xin chào, tôi là Phúc",
     "role": "Lập trình viên Front-End",
     "foundation": "Nền tảng Khoa học Máy tính vững chắc",
     "tagline": "Tôi xây dựng các ứng dụng web hiệu suất cao và có thể mở rộng. Dù chuyên sâu về hệ sinh thái React & Vue, tôi luôn sẵn sàng thích nghi với bất kỳ yêu cầu nào của dự án.",
     "proof": "2+ năm · Vue 3 / React · ERP, y tế, khả năng tiếp cận",
     "cta_contact": "Liên hệ ngay",
     "cta_projects": "Xem dự án",
-    "cta_cv": "Tải CV"
+    "cta_cv": "Tải CV",
+    "full_name": "Phạm Hoàng Phúc"
   },
   "about": {
     "label": "Về tôi",
     "heading": "Hồ sơ kỹ thuật",
-    "subheading": "Cử nhân KHMT, 2+ năm xây dựng frontend phức tạp. Tôi quan tâm đến code có khả năng mở rộng.",
+    "subheading": "Lập trình viên Front-End cho hệ thống nghiệp vụ lớn, phần mềm y tế và các sản phẩm ưu tiên khả năng tiếp cận.",
     "mindset_label": "Tư duy kỹ sư",
-    "bio_1": "Tôi là Lập trình viên Front-End với 2+ năm kinh nghiệm xây dựng hệ thống ERP quy mô lớn và nền tảng y tế.",
-    "bio_2": "Với nền tảng Khoa học Máy tính vững chắc (GPA 9.14 / 10.0), tôi chuyên về hệ sinh thái Vue 3 & React, kết nối logic backend phức tạp với trải nghiệm người dùng mượt mà.",
+    "bio_1": "Tôi là Lập trình viên Front-End chuyên xây dựng các hệ thống nghiệp vụ lớn. Tại DVA, tôi xây dựng DIVA ERP phục vụ 2.700+ nhân viên, và hiện đang xây dựng CareLink, một SaaS y tế.",
+    "bio_2": "Tôi đặt khả năng tiếp cận lên hàng đầu: với Uni-Voice, cổng thông tin dành cho người khiếm thị, tôi kiểm tra các màn hình bằng Android TalkBack và iPhone VoiceOver. Tôi làm việc này với Vue 3, TypeScript và React.",
     "edu_label": "Học vấn & Thành tích",
-    "edu_line": "Cử nhân Khoa học Máy tính — Đại học Công nghệ Thông tin, 2020–2024",
+    "edu_line": "Cử nhân Khoa học Máy tính — Đại học Công nghệ Thông tin, 2020–2024 · GPA 9.14 / 10.0",
     "awards_line": "Học bổng xuất sắc (top 8% sinh viên, 2020–2023); Giấy khen Sinh viên 5 tốt",
-    "gpa": "9.14",
-    "gpa_label": "GPA / 10.0",
     "gpa_badge": "Top 8% Xuất sắc",
     "exp_number": "2+",
     "exp_label": "Năm kinh nghiệm",
     "projects_number": "5+",
-    "projects_label": "Dự án đã hoàn thành"
+    "projects_label": "Dự án đã hoàn thành",
+    "erp_number": "2.700+",
+    "erp_label": "Nhân viên dùng hệ thống ERP"
   },
   "skills": {
     "label": "Kỹ năng",
     "heading": "Tech Stack",
-    "subheading": "Công nghệ tôi dùng để xây dựng sản phẩm"
+    "subheading": "Vue 3, TypeScript và React trước, rồi đến cách tôi kiểm thử khả năng tiếp cận.",
+    "groups": {
+      "core": "Cốt lõi",
+      "frontend": "Front-End",
+      "engineering": "Kỹ thuật",
+      "a11y": "Tiếp cận & Chất lượng",
+      "cs": "CS & Khác"
+    },
+    "items": {
+      "a11y_testing": "Kiểm thử khả năng tiếp cận"
+    }
   },
   "projects": {
     "label": "Công việc đã chọn",
@@ -91,7 +102,10 @@
     "message_placeholder": "Hãy kể về dự án của bạn...",
     "error_msg": "Có lỗi xảy ra. Vui lòng thử lại hoặc email trực tiếp.",
     "validation_msg": "Vui lòng điền đầy đủ các trường bắt buộc.",
-    "response_note": "Tôi thường phản hồi trong vòng 24 giờ."
+    "response_note": "Tôi thường phản hồi trong vòng 24 giờ.",
+    "download_cv": "Tải CV",
+    "talk_line": "Rất vui được trao đổi về Vue, khả năng tiếp cận và các hệ thống front-end lớn.",
+    "location": "TP. Hồ Chí Minh (UTC+7)"
   },
   "player": {
     "picks": "♪ nhạc của pahopu",
@@ -108,7 +122,8 @@
     "built_with": "Xây dựng với Next.js & ❤️",
     "rights": "Bản quyền được bảo lưu.",
     "caption_light": "Làm bằng âm nhạc và những vì sao",
-    "caption_dark": "Dưới ánh trăng, giữa hoa hướng dương và những vì sao"
+    "caption_dark": "Dưới ánh trăng, giữa hoa hướng dương và những vì sao",
+    "full_name": "Phạm Hoàng Phúc"
   },
   "project_content": {
     "uv-portal": {

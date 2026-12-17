@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -11,34 +11,46 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { CONTACT_EMAIL, HERO_ANIMATION } from "@/constants";
+import { getCv } from "@/lib/cv";
+import { cn } from "@/lib/utils";
 import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
   CheckCircle2,
+  Download,
   Github,
   Linkedin,
   Loader2,
   Mail,
+  MapPin,
   MessageSquare,
 } from "lucide-react";
 import { SectionDecor } from "@/components/shared/section-decor";
 import Link from "next/link";
 import { useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 type ContactFormInputs = {
   user_name: string;
   user_email: string;
   subject: string;
   message: string;
+  // Honeypot: real visitors never see or fill it.
+  website: string;
 };
+
+// Submissions sooner than this after the form rendered are treated as automated.
+const MIN_SUBMIT_MS = 3000;
+const isTooFast = (since: number) => Date.now() - since < MIN_SUBMIT_MS;
 
 const MotionCard = motion(Card);
 
 export const ContactSection = () => {
   const t = useTranslations("contact");
+  const cv = getCv(useLocale());
+  const [renderedAt] = useState(() => Date.now());
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
 
   const {
@@ -48,8 +60,20 @@ export const ContactSection = () => {
     formState: { errors, isSubmitting },
   } = useForm<ContactFormInputs>();
 
-  const onSubmit: SubmitHandler<ContactFormInputs> = async (data) => {
+  const onSubmit: SubmitHandler<ContactFormInputs> = async ({ website, ...data }) => {
     setStatus("idle");
+    // Honeypot filled: drop silently and look successful so bots learn nothing.
+    if (website) {
+      setStatus("success");
+      reset();
+      setTimeout(() => setStatus("idle"), 5000);
+      return;
+    }
+    // Too fast to be a person typing a message: ask to retry, send nothing.
+    if (isTooFast(renderedAt)) {
+      setStatus("error");
+      return;
+    }
     try {
       await emailjs.send(
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
@@ -132,6 +156,25 @@ export const ContactSection = () => {
                   <span>LinkedIn</span>
                 </Link>
               </div>
+
+              <a
+                href={cv.href}
+                download={cv.fileName}
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                  "select-none w-full gap-2 rounded-xl font-semibold border-primary/30 hover:bg-primary/5"
+                )}
+              >
+                {t("download_cv")} <Download className="h-4 w-4" />
+              </a>
+
+              <div className="space-y-1.5 pt-1 text-sm font-normal text-muted-foreground">
+                <p>{t("talk_line")}</p>
+                <p className="flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  {t("location")}
+                </p>
+              </div>
             </motion.div>
           </div>
 
@@ -148,6 +191,16 @@ export const ContactSection = () => {
 
               <CardContent>
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+                  {/* Honeypot: visually hidden, unreachable by keyboard and screen readers. */}
+                  <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                    <input
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      data-testid="contact-website"
+                      {...register("website")}
+                    />
+                  </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <label className="text-xs font-bold uppercase text-muted-foreground tracking-wider">
