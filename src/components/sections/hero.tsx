@@ -4,6 +4,7 @@ import { HeroNightSky, NightMoon } from "@/components/sections/hero-night-sky";
 import { HeroDaySky } from "@/components/sections/hero-day-sky";
 import { buttonVariants } from "@/components/ui/button";
 import { HERO_ANIMATION, HERO_SOCIALS } from "@/constants";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Briefcase, Cpu, Download } from "lucide-react";
@@ -47,10 +48,14 @@ export const Hero = () => {
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   const isDark = mounted && resolvedTheme === "dark";
   const skyRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
 
   /* Gyroscope parallax — tilting the phone drifts the sky layer. We never ask for sensor permission:
-     browsers that gate it (iOS) never fire `deviceorientation` here, so the hero just stays static. */
+     browsers that gate it (iOS) never fire `deviceorientation` here, so the hero just stays static.
+     With prefers-reduced-motion the sky holds still, and it re-centres if the setting turns on. */
   useEffect(() => {
+    if (reduceMotion) return;
+    const sky = skyRef.current;
     const handler = (e: DeviceOrientationEvent) => {
       if (!skyRef.current) return;
       const x = Math.max(-20, Math.min(20, (e.gamma ?? 0) * 0.18));
@@ -58,8 +63,11 @@ export const Hero = () => {
       skyRef.current.style.transform = `translate(${x}px, ${y}px)`;
     };
     window.addEventListener("deviceorientation", handler);
-    return () => window.removeEventListener("deviceorientation", handler);
-  }, []);
+    return () => {
+      window.removeEventListener("deviceorientation", handler);
+      if (sky) sky.style.transform = "";
+    };
+  }, [reduceMotion]);
 
   return (
     <section
