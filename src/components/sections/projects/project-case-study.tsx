@@ -121,10 +121,10 @@ const DiagramRenderer = ({ data }: { data: ArchitectureDiagram }) => {
 
           {/* Center Core */}
           <div className="p-3 bg-background border rounded-lg shadow-sm text-center min-w-[100px]">
-            <span className="text-xs font-bold text-primary block">
+            <span className="text-xs font-bold text-primary-ink block">
               {data.title}
             </span>
-            <span className="text-[10px] text-muted-foreground">
+            <span className="text-xs text-muted-foreground">
               Core Logic
             </span>
           </div>
@@ -148,7 +148,7 @@ const DiagramRenderer = ({ data }: { data: ArchitectureDiagram }) => {
             >
               {/* Node Card */}
               <div className="flex flex-col items-center gap-1 bg-background border p-3 rounded-lg shadow-xs min-w-[100px]">
-                <div className="p-1.5 rounded-full bg-primary/10 text-primary">
+                <div className="p-1.5 rounded-full bg-primary/10 text-primary-ink">
                   {i === 0 ? (
                     <Search size={16} />
                   ) : i === 1 ? (
@@ -160,7 +160,7 @@ const DiagramRenderer = ({ data }: { data: ArchitectureDiagram }) => {
                   )}
                 </div>
                 <span className="text-xs font-bold">{node.label}</span>
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-xs text-muted-foreground">
                   {node.sub}
                 </span>
               </div>
@@ -175,7 +175,7 @@ const DiagramRenderer = ({ data }: { data: ArchitectureDiagram }) => {
             </div>
           ))}
         </div>
-        <p className="text-[10px] text-muted-foreground mt-4 font-mono uppercase tracking-widest">
+        <p className="text-xs text-muted-foreground mt-4 font-mono uppercase tracking-widest">
           {data.title}
         </p>
       </div>
@@ -200,14 +200,14 @@ const DiagramRenderer = ({ data }: { data: ArchitectureDiagram }) => {
               {i === 2 && <Cpu className="w-4 h-4 text-green-500" />}
               <div>
                 <div className="text-xs font-bold">{node.label}</div>
-                <div className="text-[10px] text-muted-foreground">
+                <div className="text-xs text-muted-foreground">
                   {node.sub}
                 </div>
               </div>
             </div>
           ))}
         </div>
-        <p className="text-[10px] text-muted-foreground mt-4 font-mono uppercase tracking-widest">
+        <p className="text-xs text-muted-foreground mt-4 font-mono uppercase tracking-widest">
           {data.title}
         </p>
       </div>
@@ -253,7 +253,7 @@ export const ProjectCaseStudy = ({ data }: CaseStudyProps) => {
           <TabsContent value="overview" className="space-y-6 m-0">
             {/* 1. Challenge Block */}
             <div className="p-4 rounded-lg border border-primary/20 bg-primary/5">
-              <h4 className="font-semibold flex items-center gap-2 mb-2 text-primary">
+              <h4 className="font-semibold flex items-center gap-2 mb-2 text-primary-ink">
                 <Target className="h-4 w-4" /> The Challenge
               </h4>
               <p className="text-sm text-muted-foreground leading-relaxed">
@@ -300,7 +300,7 @@ export const ProjectCaseStudy = ({ data }: CaseStudyProps) => {
               className="space-y-6 animate-in fade-in slide-in-from-bottom-2 m-0"
             >
               {/* Module Header */}
-              <div className="flex items-center gap-2 text-primary font-semibold text-lg border-b pb-2">
+              <div className="flex items-center gap-2 text-primary-ink font-semibold text-lg border-b pb-2">
                 {getIcon(mod.icon)} {mod.name}
               </div>
 
@@ -325,7 +325,7 @@ export const ProjectCaseStudy = ({ data }: CaseStudyProps) => {
                       key={i}
                       className="flex items-start gap-3 bg-card p-3 rounded-lg border text-sm text-muted-foreground shadow-sm"
                     >
-                      <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                      <ArrowRight className="h-4 w-4 text-primary-ink shrink-0 mt-0.5" />
                       <span
                         dangerouslySetInnerHTML={{
                           __html: formatText(item),

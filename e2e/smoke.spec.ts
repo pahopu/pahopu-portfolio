@@ -26,6 +26,30 @@ test.describe("smoke", () => {
     }
   });
 
+  test("projects grid keeps the intended order and at most 2 highlights per card", async ({ page }) => {
+    await page.goto("/en");
+    const cards = page.getByTestId("project-card");
+    await expect(cards).toHaveCount(6);
+    await expect(cards.evaluateAll((els) => els.map((el) => el.getAttribute("data-project-id")))).resolves.toEqual([
+      "erp",
+      "carelink",
+      "uv-portal",
+      "uni-voice",
+      "image-lens",
+      "mario",
+    ]);
+    await expect(cards.nth(2)).toContainText("Uni-Voice — Water Portal for Blind Users");
+    for (const card of await cards.all()) {
+      expect(await card.locator("ul > li").count()).toBeLessThanOrEqual(2);
+    }
+  });
+
+  test("hero keeps a visible View Projects action on mobile", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/en");
+    await expect(page.locator("#home").getByRole("link", { name: "View Projects" })).toBeVisible();
+  });
+
   test("sitemap and robots are served", async ({ page }) => {
     const sitemap = await page.request.get("/sitemap.xml");
     expect(sitemap.ok()).toBeTruthy();

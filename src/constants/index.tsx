@@ -47,7 +47,102 @@ export const HERO_SOCIALS = [
 
 /* --- SECTION: PROJECTS DATA --- */
 export const PROJECTS = [
-  /* --- PROJECT 1: CARELINK --- */
+  /* --- PROJECT 1: DIVA ERP --- */
+  {
+    id: "erp",
+    title: "DIVA ERP - Large-scale Enterprise System",
+    description:
+      "A comprehensive Enterprise Resource Planning ecosystem comprising 3 integrated sites: Admin, POS, and CRM. Designed to manage operations for 2,700+ employees and the data of 19,000+ customers.",
+    image: "/images/erp-placeholder.png",
+    tags: [
+      "Vue 3",
+      "TypeScript",
+      "Quasar",
+      "Pinia",
+      "System Architecture",
+      "Large-scale",
+    ],
+    links: {
+      demo: null,
+      github: null,
+    },
+    achievements: [
+      "HR/Payroll Engine with dynamic salary tables, Excel import/export, and Affiliate Hub with commission tracking and payout verification.",
+      "Monorepo-style shared component library with code-splitting that reduced bundle size and improved load times for key modules across 3 integrated sites.",
+      "POS: Flexible per-item/per-staff commission assignment, 360° Customer View, and Smart Appointment Calendar with performance optimization.",
+    ],
+    featured: true,
+    caseStudy: {
+      type: "complex",
+      overview: {
+        challenge:
+          "The system needed to support 3 different user groups (Admin, Sales, Support) with shared logic but distinct interfaces. The bundle size was becoming too large, causing slow initial loads.",
+        solution:
+          "Adopted a **Monorepo-like strategy** to share UI components and business logic across 3 sites. Implemented **Code-splitting** to exclude unused modules from specific site bundles.",
+        impact:
+          "Reduced bundle size and improved load times for key modules, ensured UI consistency, and accelerated development speed for new features.",
+      },
+      diagram: {
+        type: "hub-spoke" as const,
+        title: "Shared Core",
+        nodes: [{ label: "Admin" }, { label: "POS" }, { label: "CRM" }],
+      },
+      modules: [
+        {
+          id: "admin",
+          name: "Admin Portal",
+          icon: "LayoutDashboard",
+          star: {
+            situation:
+              "Managing payroll, commissions, and inventory for 2,700+ employees manually was error-prone and slow.",
+            task: "Digitize the entire HR and Affiliate Marketing workflow with high precision and transparency.",
+            action: [
+              "**Payroll Engine:** Built a dynamic payroll table visualizing salary, insurance, and taxes. Added Excel import/export for bulk processing.",
+              "**Affiliate Hub:** Created a comprehensive approval workflow for Collaborators, enabling automated commission tracking and payout verification.",
+              "**Gamification:** Developed a configurable 'Lucky Draw' event system with tier-based rewards to boost customer engagement.",
+            ],
+            result:
+              "Streamlined payroll processing and expanded the affiliate network with transparent tracking.",
+          },
+        },
+        {
+          id: "pos",
+          name: "POS System",
+          icon: "ShoppingCart",
+          star: {
+            situation:
+              "The sales process was rigid, lacking flexibility in commission assignment and customer insights.",
+            task: "Create a flexible Order system that supports complex commission rules and provides a 360-degree customer view.",
+            action: [
+              "**Flexible Commission:** Implemented logic to configure commission per item or per payment, assigned to specific staff or referrers.",
+              "**360° Customer View:** Consolidated order history, rewards, appointments, and interactions into a single dashboard for sales staff.",
+              "**Smart Scheduling:** Optimized the Appointment Calendar to render only essential data, solving performance lag on heavy schedule days.",
+            ],
+            result:
+              "Increased sales efficiency and accuracy in commission calculation; eliminated UI lag in the calendar view.",
+          },
+        },
+        {
+          id: "crm",
+          name: "CRM Tool",
+          icon: "Users",
+          star: {
+            situation:
+              "Customer support staff struggled with cluttered ticket interfaces, leading to slow response times.",
+            task: "Streamline the ticket management process and reduce cognitive load for support agents.",
+            action: [
+              "**Tabbed UI:** Redesigned Ticket Details into clear tabs (Notes, Details, History, Logs) for better information organization.",
+              "**Workflow Optimization:** Simplified the status transition flow and improved layout density for better tracking.",
+            ],
+            result:
+              "Improved agent productivity and tracking of customer issues.",
+          },
+        },
+      ],
+    },
+  },
+
+  /* --- PROJECT 2: CARELINK --- */
   {
     id: "carelink",
     title: "CareLink — Healthcare Platform",
@@ -112,82 +207,10 @@ export const PROJECTS = [
     },
   },
 
-  /* --- PROJECT 2: UNI-VOICE --- */
-  {
-    id: "uni-voice",
-    title: "Uni-Voice — Hazard Map Admin System",
-    description:
-      "An admin system for Japanese municipal disaster-response operators to manage hazard maps, shelter locations, and evacuation data. Built for Spring Knowledge Global.",
-    image: "",
-    tags: ["Vue 3", "Quasar", "TypeScript", "AWS S3", "AWS Amplify", "Leaflet", "GeoJSON", "AG Grid"],
-    links: { demo: null, github: null },
-    achievements: [
-      "Interactive shelter mapping with Leaflet + Google Maps, GeoJSON polygon layers, and clustering for prefecture-level data management.",
-      "Map tile generation job system — stepper wizard UI, S3-backed pipeline, drag-and-drop layer ordering.",
-      "Machine translation pipeline (Google Translate API) for multilingual shelter data; bulk CSV import/export by prefecture.",
-      "Sustained ownership of the admin system across mapping, import, preview, translation and tag management.",
-    ],
-    featured: false,
-    caseStudy: {
-      type: "complex",
-      overview: {
-        challenge:
-          "Japanese municipal operators needed to manage complex geospatial datasets — shelter locations, hazard zones, evacuation routes — across multiple prefectures, with multilingual output requirements.",
-        solution:
-          "Vue 3 + Quasar admin backed by AWS S3/Cognito/Amplify, with Leaflet for interactive mapping, AG Grid for bulk data management, and a Google Translate integration for automated multilingual data generation.",
-        impact:
-          "Delivered a full-featured geospatial admin tool enabling operators to manage, translate, and publish hazard map data without manual GIS tooling.",
-      },
-      diagram: {
-        type: "pipeline" as const,
-        title: "Map Tile Pipeline",
-        nodes: [
-          { label: "Input", sub: "Layer Config" },
-          { label: "Wizard", sub: "Stepper UI" },
-          { label: "Generate", sub: "S3 Job" },
-          { label: "Publish", sub: "Tile Output" },
-        ],
-      },
-      modules: [
-        {
-          id: "mapping",
-          name: "Shelter Mapping",
-          icon: "MapPin",
-          star: {
-            situation: "Operators needed to view and edit hundreds of shelter locations across multiple prefectures on an interactive map.",
-            task: "Build a geospatial management UI with clustering, GeoJSON layer support, and inline editing.",
-            action: [
-              "Interactive Map: Leaflet + Google Maps with GeoJSON polygon layers, marker clustering, and click-to-edit shelter details.",
-              "Bulk CSV Import/Export: Prefecture-level CSV pipeline for uploading and downloading shelter datasets.",
-              "Translation Pipeline: Google Translate API integration to auto-generate multilingual shelter names and descriptions.",
-              "Preview and sync: a location preview dialog, data sync and mobile support for the shelter screens.",
-            ],
-            result: "Operators can manage the full shelter dataset visually and export translation-ready data for multilingual publications.",
-          },
-        },
-        {
-          id: "tile-gen",
-          name: "Map Tile Generation",
-          icon: "Layers",
-          star: {
-            situation: "Publishing updated hazard maps required a complex multi-step pipeline — layer ordering, tile generation, S3 upload — with no existing UI.",
-            task: "Build a guided wizard UI for the tile generation job system with progress tracking and layer management.",
-            action: [
-              "Stepper Wizard: Multi-step form guiding operators through layer selection, ordering (drag-and-drop), and job submission.",
-              "S3 Pipeline Integration: Connected wizard output to the backend tile generation job with real-time status polling.",
-              "Tag Management: Cross-resource tag CRUD with AG Grid mapping and deduplication across the system.",
-            ],
-            result: "Operators can publish updated hazard maps through a guided UI without needing direct S3 or CLI access.",
-          },
-        },
-      ],
-    },
-  },
-
-  /* --- PROJECT 2B: UNI-VOICE PORTAL --- */
+  /* --- PROJECT 3: UNI-VOICE WATER PORTAL --- */
   {
     id: "uv-portal",
-    title: "Uni-Voice — Accessible Utility Portal for Blind Users",
+    title: "Uni-Voice — Water Portal for Blind Users",
     description:
       "A voice-first web portal inside a blind-user mobile app (WebView) for a water-utility partner: users hear their water usage, payments and notices. Tested with screen readers; not yet released. Built for Spring Knowledge Global.",
     image: "",
@@ -271,102 +294,79 @@ export const PROJECTS = [
     },
   },
 
-  /* --- PROJECT 3: ERP SYSTEM --- */
+  /* --- PROJECT 4: UNI-VOICE HAZARD MAP --- */
   {
-    id: "erp",
-    title: "DIVA ERP - Large-scale Enterprise System",
+    id: "uni-voice",
+    title: "Uni-Voice — Hazard Map Admin System",
     description:
-      "A comprehensive Enterprise Resource Planning ecosystem comprising 3 integrated sites: Admin, POS, and CRM. Designed to manage operations for 2,700+ employees and the data of 19,000+ customers.",
-    image: "/images/erp-placeholder.png",
-    tags: [
-      "Vue 3",
-      "TypeScript",
-      "Quasar",
-      "Pinia",
-      "System Architecture",
-      "Large-scale",
-    ],
-    links: {
-      demo: null,
-      github: null,
-    },
+      "An admin system for Japanese municipal disaster-response operators to manage hazard maps, shelter locations, and evacuation data. Built for Spring Knowledge Global.",
+    image: "",
+    tags: ["Vue 3", "Quasar", "TypeScript", "AWS S3", "AWS Amplify", "Leaflet", "GeoJSON", "AG Grid"],
+    links: { demo: null, github: null },
     achievements: [
-      "HR/Payroll Engine with dynamic salary tables, Excel import/export, and Affiliate Hub with commission tracking and payout verification.",
-      "POS: Flexible per-item/per-staff commission assignment, 360° Customer View, and Smart Appointment Calendar with performance optimization.",
-      "Monorepo-style shared component library with code-splitting that reduced bundle size and improved load times for key modules across 3 integrated sites.",
+      "Interactive shelter mapping with Leaflet + Google Maps, GeoJSON polygon layers, and clustering for prefecture-level data management.",
+      "Map tile generation job system — stepper wizard UI, S3-backed pipeline, drag-and-drop layer ordering.",
+      "Machine translation pipeline (Google Translate API) for multilingual shelter data; bulk CSV import/export by prefecture.",
+      "Sustained ownership of the admin system across mapping, import, preview, translation and tag management.",
     ],
-    featured: true,
+    featured: false,
     caseStudy: {
       type: "complex",
       overview: {
         challenge:
-          "The system needed to support 3 different user groups (Admin, Sales, Support) with shared logic but distinct interfaces. The bundle size was becoming too large, causing slow initial loads.",
+          "Japanese municipal operators needed to manage complex geospatial datasets — shelter locations, hazard zones, evacuation routes — across multiple prefectures, with multilingual output requirements.",
         solution:
-          "Adopted a **Monorepo-like strategy** to share UI components and business logic across 3 sites. Implemented **Code-splitting** to exclude unused modules from specific site bundles.",
+          "Vue 3 + Quasar admin backed by AWS S3/Cognito/Amplify, with Leaflet for interactive mapping, AG Grid for bulk data management, and a Google Translate integration for automated multilingual data generation.",
         impact:
-          "Reduced bundle size and improved load times for key modules, ensured UI consistency, and accelerated development speed for new features.",
+          "Delivered a full-featured geospatial admin tool enabling operators to manage, translate, and publish hazard map data without manual GIS tooling.",
       },
       diagram: {
-        type: "hub-spoke" as const,
-        title: "Shared Core",
-        nodes: [{ label: "Admin" }, { label: "POS" }, { label: "CRM" }],
+        type: "pipeline" as const,
+        title: "Map Tile Pipeline",
+        nodes: [
+          { label: "Input", sub: "Layer Config" },
+          { label: "Wizard", sub: "Stepper UI" },
+          { label: "Generate", sub: "S3 Job" },
+          { label: "Publish", sub: "Tile Output" },
+        ],
       },
       modules: [
         {
-          id: "admin",
-          name: "Admin Portal",
-          icon: "LayoutDashboard",
+          id: "mapping",
+          name: "Shelter Mapping",
+          icon: "MapPin",
           star: {
-            situation:
-              "Managing payroll, commissions, and inventory for 2,700+ employees manually was error-prone and slow.",
-            task: "Digitize the entire HR and Affiliate Marketing workflow with high precision and transparency.",
+            situation: "Operators needed to view and edit hundreds of shelter locations across multiple prefectures on an interactive map.",
+            task: "Build a geospatial management UI with clustering, GeoJSON layer support, and inline editing.",
             action: [
-              "**Payroll Engine:** Built a dynamic payroll table visualizing salary, insurance, and taxes. Added Excel import/export for bulk processing.",
-              "**Affiliate Hub:** Created a comprehensive approval workflow for Collaborators, enabling automated commission tracking and payout verification.",
-              "**Gamification:** Developed a configurable 'Lucky Draw' event system with tier-based rewards to boost customer engagement.",
+              "Interactive Map: Leaflet + Google Maps with GeoJSON polygon layers, marker clustering, and click-to-edit shelter details.",
+              "Bulk CSV Import/Export: Prefecture-level CSV pipeline for uploading and downloading shelter datasets.",
+              "Translation Pipeline: Google Translate API integration to auto-generate multilingual shelter names and descriptions.",
+              "Preview and sync: a location preview dialog, data sync and mobile support for the shelter screens.",
             ],
-            result:
-              "Streamlined payroll processing and expanded the affiliate network with transparent tracking.",
+            result: "Operators can manage the full shelter dataset visually and export translation-ready data for multilingual publications.",
           },
         },
         {
-          id: "pos",
-          name: "POS System",
-          icon: "ShoppingCart",
+          id: "tile-gen",
+          name: "Map Tile Generation",
+          icon: "Layers",
           star: {
-            situation:
-              "The sales process was rigid, lacking flexibility in commission assignment and customer insights.",
-            task: "Create a flexible Order system that supports complex commission rules and provides a 360-degree customer view.",
+            situation: "Publishing updated hazard maps required a complex multi-step pipeline — layer ordering, tile generation, S3 upload — with no existing UI.",
+            task: "Build a guided wizard UI for the tile generation job system with progress tracking and layer management.",
             action: [
-              "**Flexible Commission:** Implemented logic to configure commission per item or per payment, assigned to specific staff or referrers.",
-              "**360° Customer View:** Consolidated order history, rewards, appointments, and interactions into a single dashboard for sales staff.",
-              "**Smart Scheduling:** Optimized the Appointment Calendar to render only essential data, solving performance lag on heavy schedule days.",
+              "Stepper Wizard: Multi-step form guiding operators through layer selection, ordering (drag-and-drop), and job submission.",
+              "S3 Pipeline Integration: Connected wizard output to the backend tile generation job with real-time status polling.",
+              "Tag Management: Cross-resource tag CRUD with AG Grid mapping and deduplication across the system.",
             ],
-            result:
-              "Increased sales efficiency and accuracy in commission calculation; eliminated UI lag in the calendar view.",
-          },
-        },
-        {
-          id: "crm",
-          name: "CRM Tool",
-          icon: "Users",
-          star: {
-            situation:
-              "Customer support staff struggled with cluttered ticket interfaces, leading to slow response times.",
-            task: "Streamline the ticket management process and reduce cognitive load for support agents.",
-            action: [
-              "**Tabbed UI:** Redesigned Ticket Details into clear tabs (Notes, Details, History, Logs) for better information organization.",
-              "**Workflow Optimization:** Simplified the status transition flow and improved layout density for better tracking.",
-            ],
-            result:
-              "Improved agent productivity and tracking of customer issues.",
+            result: "Operators can publish updated hazard maps through a guided UI without needing direct S3 or CLI access.",
           },
         },
       ],
     },
   },
 
-  /* --- PROJECT 4: IMAGE LENS --- */
+  /* --- PROJECT 5: IMAGE LENS --- */
   {
     id: "image-lens",
     title: "Image Lens - AI Visual Search",
@@ -443,7 +443,7 @@ export const PROJECTS = [
     },
   },
 
-  /* --- PROJECT 5: MARIO CLONE --- */
+  /* --- PROJECT 6: MARIO CLONE --- */
   {
     id: "mario",
     title: "Super Mario Bros 3 - Engine Recreation",
@@ -557,6 +557,16 @@ export const SKILLS = [
       { name: "Axios", icon: "axios" },
       { name: "Firebase", icon: "firebase" },
       { name: "Git", icon: "git" },
+    ],
+  },
+  {
+    category: "CS & Engineering",
+    items: [
+      { name: "C/C++", icon: "cplusplus" },
+      { name: "Python", icon: "python" },
+      { name: "Keras", icon: "keras" },
+      { name: "OpenCV", icon: "opencv" },
+      { name: "MS SQL Server", icon: "microsoftsqlserver" },
     ],
   },
   {

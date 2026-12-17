@@ -9,11 +9,11 @@ import { useTranslations } from "next-intl";
 import { AlbumStar } from "@/components/shared/album-star";
 
 const CATEGORY_COLORS = [
-  { bg: "bg-[#5B8FE8]/10 border-[#5B8FE8]/25", icon: "fill-[#5B8FE8]", pill: "bg-[#5B8FE8]/15 text-[#5B8FE8] border-[#5B8FE8]/30" },
-  { bg: "bg-primary/10 border-primary/25", icon: "fill-primary", pill: "bg-primary/15 text-[#1B2E6E] dark:text-primary border-primary/30" },
+  { bg: "bg-[#5B8FE8]/10 border-[#5B8FE8]/25", icon: "fill-blue-ink", pill: "bg-[#5B8FE8]/15 text-blue-ink border-[#5B8FE8]/30" },
+  { bg: "bg-primary/10 border-primary/25", icon: "fill-primary-ink", pill: "bg-primary/15 text-[#1B2E6E] dark:text-primary border-primary/30" },
   { bg: "bg-[#FFE566]/20 border-[#FFE566]/35", icon: "fill-[#1B2E6E] dark:fill-[#FFE566]", pill: "bg-[#FFE566]/20 text-[#1B2E6E] dark:text-[#FFE566] border-[#FFE566]/35" },
-  { bg: "bg-[#F5B8CC]/20 border-[#F5B8CC]/35", icon: "fill-[#C44D72] dark:fill-[#F5B8CC]", pill: "bg-[#F5B8CC]/20 text-[#C44D72] dark:text-[#F5B8CC] border-[#F5B8CC]/35" },
-  { bg: "bg-[#FF8C42]/10 border-[#FF8C42]/25", icon: "fill-[#CC6A1E] dark:fill-[#FF8C42]", pill: "bg-[#FF8C42]/15 text-[#CC6A1E] dark:text-[#FF8C42] border-[#FF8C42]/30" },
+  { bg: "bg-[#F5B8CC]/20 border-[#F5B8CC]/35", icon: "fill-pink-ink", pill: "bg-[#F5B8CC]/20 text-pink-ink border-[#F5B8CC]/35" },
+  { bg: "bg-[#FF8C42]/10 border-[#FF8C42]/25", icon: "fill-orange-ink", pill: "bg-[#FF8C42]/15 text-orange-ink border-[#FF8C42]/30" },
 ];
 
 // Album-concept emoji for each category
@@ -29,7 +29,7 @@ export const Skills = () => {
   const t = useTranslations("skills");
 
   return (
-    <section id="skills" className="relative w-full py-20 md:py-28 overflow-hidden">
+    <section id="skills" className="relative w-full py-14 md:py-20 overflow-hidden">
       <div className="absolute inset-0 bg-[#F8FBFF]/60 dark:bg-[#0F1B40]/20" />
       <div className="absolute top-0 right-0 w-[500px] h-[400px] bg-primary/6 rounded-full blur-[120px] -z-10" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[300px] bg-[#5B8FE8]/6 rounded-full blur-[100px] -z-10" />
@@ -53,9 +53,9 @@ export const Skills = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-14"
+          className="text-center mb-10"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#5B8FE8]/15 border border-[#5B8FE8]/25 text-[#5B8FE8] font-semibold text-sm mb-4">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#5B8FE8]/15 border border-[#5B8FE8]/25 text-blue-ink font-semibold text-sm mb-4">
             <Layers className="h-3.5 w-3.5" /> {t("label")}
           </div>
           <h2 className="text-4xl font-bold sm:text-5xl">{t("heading")}</h2>
@@ -63,7 +63,7 @@ export const Skills = () => {
         </motion.div>
 
         {/* Skills grid by category */}
-        <div className="space-y-10">
+        <div className="grid gap-x-10 gap-y-6 md:gap-y-8 md:grid-cols-2">
           {SKILLS.map((group, groupIndex) => {
             const colors = CATEGORY_COLORS[groupIndex % CATEGORY_COLORS.length];
             const emoji = CATEGORY_EMOJI[groupIndex % CATEGORY_EMOJI.length];
@@ -76,7 +76,7 @@ export const Skills = () => {
                 transition={{ duration: 0.4, delay: groupIndex * 0.08 }}
               >
                 {/* Category label with emoji */}
-                <div className="flex items-center gap-3 mb-5">
+                <div className="flex items-center gap-3 mb-4">
                   <span className={cn("px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border flex items-center gap-1.5", colors.pill)}>
                     <span>{emoji}</span>
                     {group.category}
@@ -85,7 +85,7 @@ export const Skills = () => {
                 </div>
 
                 {/* Skill bubbles — slightly larger */}
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap gap-2.5">
                   {group.items.map((skill, i) => {
                     const iconPath = getIcon(skill.icon);
                     return (

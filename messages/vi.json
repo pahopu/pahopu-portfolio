@@ -16,10 +16,11 @@
     "switch_locale": "Chuyển sang Tiếng Anh (EN)"
   },
   "hero": {
-    "headline": "Xin chào, tôi là Phuc Pham",
+    "headline": "Xin chào, tôi là Phuc",
     "role": "Lập trình viên Front-End",
     "foundation": "Nền tảng Khoa học Máy tính vững chắc",
     "tagline": "Tôi xây dựng các ứng dụng web hiệu suất cao và có thể mở rộng. Dù chuyên sâu về hệ sinh thái React & Vue, tôi luôn sẵn sàng thích nghi với bất kỳ yêu cầu nào của dự án.",
+    "proof": "2+ năm · Vue 3 / React · ERP, y tế, khả năng tiếp cận",
     "cta_contact": "Liên hệ ngay",
     "cta_projects": "Xem dự án",
     "cta_cv": "Tải CV"
@@ -40,10 +41,7 @@
     "exp_number": "2+",
     "exp_label": "Năm kinh nghiệm",
     "projects_number": "5+",
-    "projects_label": "Dự án đã hoàn thành",
-    "stack_label": "Kho vũ khí kỹ thuật",
-    "core_label": "Core & Hệ sinh thái",
-    "cs_label": "KHMT & Kỹ thuật"
+    "projects_label": "Dự án đã hoàn thành"
   },
   "skills": {
     "label": "Kỹ năng",
@@ -105,7 +103,7 @@
   },
   "project_content": {
     "uv-portal": {
-      "title": "Uni-Voice — Cổng thông tin tiện ích bằng giọng nói cho người khiếm thị",
+      "title": "Uni-Voice — Cổng thông tin nước cho người khiếm thị",
       "description": "Cổng web ưu tiên giọng nói nhúng trong ứng dụng di động cho người khiếm thị (WebView), dành cho đối tác ngành nước: người dùng nghe mức sử dụng nước, thanh toán và thông báo. Đã kiểm thử bằng screen reader; chưa phát hành. Xây dựng cho Spring Knowledge Global.",
       "achievements": [
         "Cổng ưu tiên giọng nói với đọc tự động, JavaScript bridge với app và xử lý focus cho screen reader trên iOS và Android; đã kiểm tra 20 màn hình với dữ liệu thật của đối tác.",
@@ -296,8 +294,8 @@
       "description": "Hệ sinh thái Enterprise Resource Planning toàn diện gồm 3 site tích hợp: Admin, POS và CRM. Được thiết kế để vận hành cho 2.700+ nhân viên và quản lý dữ liệu của 19.000+ khách hàng.",
       "achievements": [
         "HR/Payroll Engine với bảng lương động, import/export Excel, và Affiliate Hub với theo dõi hoa hồng và xác minh chi trả.",
-        "POS: gán hoa hồng linh hoạt theo từng sản phẩm/nhân viên, 360° Customer View và Smart Appointment Calendar được tối ưu hiệu năng.",
-        "Thư viện component dùng chung kiểu monorepo kèm code-splitting, giảm bundle size và cải thiện thời gian tải cho các module chính trên 3 site tích hợp."
+        "Thư viện component dùng chung kiểu monorepo kèm code-splitting, giảm bundle size và cải thiện thời gian tải cho các module chính trên 3 site tích hợp.",
+        "POS: gán hoa hồng linh hoạt theo từng sản phẩm/nhân viên, 360° Customer View và Smart Appointment Calendar được tối ưu hiệu năng."
       ],
       "caseStudy": {
         "overview": {

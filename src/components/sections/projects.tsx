@@ -7,11 +7,25 @@ import { ProjectCard } from "./projects/project-card";
 import { useTranslations } from "next-intl";
 import { AlbumStar } from "@/components/shared/album-star";
 
+/**
+ * Grid placement keeps every row full: 2 columns on tablets, 6 on wide screens.
+ * Featured project spans the full row, the next three are thirds, and the last two
+ * (the academic projects) are halves. An odd trailing card spans both tablet columns.
+ */
+const THIRDS = 3;
+const getPlacement = (project: (typeof PROJECTS)[number], index: number, total: number) => {
+  if (project.featured) return "md:col-span-2 lg:col-span-6";
+  const position = index - 1; // featured card sits first
+  const isLast = index === total - 1;
+  const tabletSpan = isLast && position % 2 === 0 ? "md:col-span-2" : "";
+  return `${tabletSpan} ${position < THIRDS ? "lg:col-span-2" : "lg:col-span-3"}`.trim();
+};
+
 export const Projects = () => {
   const t = useTranslations("projects");
 
   return (
-    <section id="projects" className="relative w-full py-20 overflow-hidden">
+    <section id="projects" className="relative w-full py-14 md:py-20 overflow-hidden">
       {/* --- BACKGROUND --- */}
       <div className="absolute inset-0 -z-10 bg-background" />
       <div className="absolute -top-32 -right-32 -z-10 w-[600px] h-[600px] bg-[#5B8FE8]/12 blur-[120px] rounded-full pointer-events-none" />
@@ -32,15 +46,15 @@ export const Projects = () => {
       <AlbumStar dim size={18} className="bottom-[30%] right-[8%]" style={{ animationDuration: "3.8s", animationDelay: "2.1s" }} />
 
       {/* --- CONTAINER --- */}
-      <div className="container mx-auto px-4 md:px-6 max-w-6xl">
+      <div className="container mx-auto px-4 md:px-6 max-w-6xl relative z-10">
         {/* --- HEADER --- */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-14 text-center"
+          className="mb-10 text-center"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/15 border border-primary/25 text-primary font-semibold text-sm mb-4">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/15 border border-primary/25 text-primary-ink font-semibold text-sm mb-4">
             <FolderOpen className="h-3.5 w-3.5" /> {t("label")}
           </div>
           <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
@@ -52,9 +66,14 @@ export const Projects = () => {
         </motion.div>
 
         {/* --- GRID --- */}
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="grid gap-6 md:gap-8 md:grid-cols-2 lg:grid-cols-6" data-testid="projects-grid">
           {PROJECTS.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              index={index}
+              placement={getPlacement(project, index, PROJECTS.length)}
+            />
           ))}
         </div>
       </div>

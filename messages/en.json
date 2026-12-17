@@ -16,10 +16,11 @@
     "switch_locale": "Switch to Vietnamese (VI)"
   },
   "hero": {
-    "headline": "Hi, I'm Phuc Pham",
+    "headline": "Hi, I'm Phuc",
     "role": "Front-End Developer",
     "foundation": "Solid Computer Science Foundation",
     "tagline": "I build scalable, high-performance web applications. While I specialize in the React & Vue ecosystems, I stay adaptable to whatever the project demands.",
+    "proof": "2+ years · Vue 3 / React · ERP, healthcare, accessibility",
     "cta_contact": "Contact Me",
     "cta_projects": "View Projects",
     "cta_cv": "Download CV"
@@ -40,10 +41,7 @@
     "exp_number": "2+",
     "exp_label": "Years Exp.",
     "projects_number": "5+",
-    "projects_label": "Projects Shipped",
-    "stack_label": "Technical Arsenal",
-    "core_label": "Core & Ecosystem",
-    "cs_label": "CS & Engineering"
+    "projects_label": "Projects Shipped"
   },
   "skills": {
     "label": "Skills",

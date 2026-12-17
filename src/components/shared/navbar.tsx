@@ -261,7 +261,7 @@ export const Navbar = () => {
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         {/* Logo — click to scroll to top + star burst */}
         <div className="relative">
-          <button onClick={handleLogoClick} className="select-none outline-none focus-visible:ring-ring/50 focus-visible:ring-[3px] rounded-full cursor-pointer" aria-label="Home">
+          <button onClick={handleLogoClick} className="select-none outline-none focus-visible:ring-ring/50 focus-visible:ring-[3px] rounded-full cursor-pointer min-h-11 flex items-center" aria-label="Home">
             {logoEl}
           </button>
         </div>
@@ -277,8 +277,8 @@ export const Navbar = () => {
                 "after:absolute after:-bottom-0.5 after:left-0 after:h-0.5 after:rounded-full after:bg-primary",
                 "after:transition-transform after:duration-300 after:origin-left",
                 activeSection === link.href
-                  ? "text-primary after:scale-x-100"
-                  : "text-foreground/70 hover:text-primary after:scale-x-0 group-hover:after:scale-x-100"
+                  ? "text-primary-ink after:scale-x-100"
+                  : "text-foreground/70 hover:text-primary-ink after:scale-x-0 group-hover:after:scale-x-100"
               )}
             >
               {t(link.key as "about" | "skills" | "projects" | "experience" | "contact")}
@@ -288,7 +288,7 @@ export const Navbar = () => {
           <div className="flex items-center gap-4">
             <button
               onClick={switchLocale}
-              className="select-none text-xs font-bold px-2.5 py-1 rounded-full border border-border hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-all cursor-pointer outline-none focus-visible:ring-ring/50 focus-visible:ring-[3px]"
+              className="select-none text-xs font-bold px-2.5 py-1 rounded-full border border-border hover:bg-primary/10 hover:border-primary/30 hover:text-primary-ink transition-all cursor-pointer outline-none focus-visible:ring-ring/50 focus-visible:ring-[3px]"
               aria-label="Switch language"
             >
               {locale === "en" ? "VI" : "EN"}
@@ -332,8 +332,8 @@ export const Navbar = () => {
                     href={link.href}
                     onClick={() => setIsOpen(false)}
                     className={cn(
-                      "select-none block py-4 px-6 text-lg font-medium hover:text-primary hover:bg-accent/50 hover:pl-8 transition-all border-b border-border/40 last:border-0",
-                      activeSection === link.href ? "text-primary" : "text-foreground/80"
+                      "select-none block py-4 px-6 text-lg font-medium hover:text-primary-ink hover:bg-accent/50 hover:pl-8 transition-all border-b border-border/40 last:border-0",
+                      activeSection === link.href ? "text-primary-ink" : "text-foreground/80"
                     )}
                   >
                     {t(link.key as "about" | "skills" | "projects" | "experience" | "contact")}
@@ -344,7 +344,7 @@ export const Navbar = () => {
               <div className="mt-auto p-6 border-t flex flex-col gap-3">
                 <button
                   onClick={switchLocale}
-                  className="select-none w-full text-sm font-bold py-2.5 rounded-full border border-border hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-all cursor-pointer outline-none focus-visible:ring-ring/50 focus-visible:ring-[3px]"
+                  className="select-none w-full text-sm font-bold py-3 rounded-full border border-border hover:bg-primary/10 hover:border-primary/30 hover:text-primary-ink transition-all cursor-pointer outline-none focus-visible:ring-ring/50 focus-visible:ring-[3px]"
                   aria-label="Switch language"
                 >
                   {t("switch_locale")}

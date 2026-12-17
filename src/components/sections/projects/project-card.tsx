@@ -32,12 +32,16 @@ const CARD_ACCENTS = [
   "hover:border-[#FF8C42]/50 hover:shadow-[#FF8C42]/15",
 ];
 
+/** Cards show only the strongest highlights; the rest lives in the case study. */
+const MAX_CARD_HIGHLIGHTS = 2;
+
 interface ProjectCardProps {
   project: (typeof PROJECTS)[0];
   index: number;
+  placement?: string;
 }
 
-export const ProjectCard = ({ project: sourceProject, index }: ProjectCardProps) => {
+export const ProjectCard = ({ project: sourceProject, index, placement }: ProjectCardProps) => {
   const project = useLocalizedProject(sourceProject);
   const t = useTranslations("projects");
   const accent = CARD_ACCENTS[index % CARD_ACCENTS.length];
@@ -56,16 +60,19 @@ export const ProjectCard = ({ project: sourceProject, index }: ProjectCardProps)
         ease: "easeOut",
       }}
       style={{ willChange: "opacity, transform" }}
+      data-testid="project-card"
+      data-project-id={project.id}
       className={cn(
         "flex flex-col h-full overflow-hidden p-0 gap-0 transition-all duration-300 border bg-card hover:shadow-lg",
         accent,
-        project.featured ? "md:col-span-2 lg:grid lg:grid-cols-2 lg:gap-0" : ""
+        placement,
+        project.featured ? "lg:grid lg:grid-cols-2 lg:gap-0" : ""
       )}
     >
       {/* --- SECTION: IMAGE --- */}
       <div
         className={cn(
-          "relative h-64 w-full overflow-hidden bg-muted border-b",
+          "relative h-48 md:h-64 w-full overflow-hidden bg-muted border-b",
           project.featured ? "lg:h-full lg:border-b-0 lg:border-r" : ""
         )}
       >
@@ -79,9 +86,9 @@ export const ProjectCard = ({ project: sourceProject, index }: ProjectCardProps)
       {/* --- SECTION: DETAILS --- */}
       <div className="flex flex-col flex-1">
         {/* Header */}
-        <CardHeader className="pb-2 pt-6">
+        <CardHeader className="pb-2 pt-5 md:pt-6">
           <div className="flex items-start justify-between gap-2">
-            <CardTitle className="text-xl group-hover:text-primary transition-colors">
+            <CardTitle className="text-xl group-hover:text-primary-ink transition-colors">
               {project.title}
             </CardTitle>
             {"academic" in project && project.academic && (
@@ -95,18 +102,18 @@ export const ProjectCard = ({ project: sourceProject, index }: ProjectCardProps)
               </Badge>
             )}
           </div>
-          <CardDescription className="line-clamp-3">
+          <CardDescription>
             {project.description}
           </CardDescription>
         </CardHeader>
 
         {/* Content */}
-        <CardContent className="pb-4">
+        <CardContent className="pb-3 md:pb-4">
           {project.achievements && (
             <ul className="mb-4 space-y-1.5 text-sm text-muted-foreground/90">
-              {project.achievements.map((item, i) => (
+              {project.achievements.slice(0, MAX_CARD_HIGHLIGHTS).map((item, i) => (
                 <li key={i} className="flex items-start gap-2">
-                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
+                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary-ink shrink-0" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -127,23 +134,23 @@ export const ProjectCard = ({ project: sourceProject, index }: ProjectCardProps)
         </CardContent>
 
         {/* Footer Actions */}
-        <CardFooter className="pt-0 mt-auto pb-6">
+        <CardFooter className="pt-0 mt-auto pb-5 md:pb-6">
           <div className="flex flex-wrap gap-3 w-full pt-4 border-t">
             {/* GitHub */}
             {project.links.github && (
-              <Link href={project.links.github} target="_blank" rel="noopener noreferrer">
-                <Button variant="outline" size="sm" className="gap-2">
+              <Button asChild variant="outline" size="sm" className="gap-2">
+                <Link href={project.links.github} target="_blank" rel="noopener noreferrer">
                   <Github className="h-4 w-4" /> {t("code")}
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             )}
 
             {project.links.demo && (
-              <Link href={project.links.demo} target="_blank">
-                <Button size="sm" className="gap-2">
+              <Button asChild size="sm" className="gap-2">
+                <Link href={project.links.demo} target="_blank" rel="noopener noreferrer">
                   <ExternalLink className="h-4 w-4" /> {t("live_demo")}
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             )}
 
             {project.caseStudy ? (

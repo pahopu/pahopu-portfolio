@@ -67,7 +67,7 @@ export const ProjectImage = ({ id, title, image }: ProjectImageProps) => {
         </svg>
 
         <div className="absolute bottom-3 right-4 text-right z-10">
-          <div className="text-[10px] font-mono text-[#C5D8F5]/55 uppercase tracking-widest">Computer Vision</div>
+          <div className="text-xs font-mono text-[#C5D8F5]/55 uppercase tracking-widest">Computer Vision</div>
           <div className="text-xs font-bold text-white/65 flex items-center gap-1.5 justify-end mt-0.5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#C8E645] animate-pulse" />
             Xception Model
@@ -129,7 +129,7 @@ export const ProjectImage = ({ id, title, image }: ProjectImageProps) => {
         </svg>
 
         <div className="absolute bottom-3 right-4 text-right z-10">
-          <div className="text-[10px] font-mono text-[#C5D8F5]/55 uppercase tracking-widest">System Architecture</div>
+          <div className="text-xs font-mono text-[#C5D8F5]/55 uppercase tracking-widest">System Architecture</div>
           <div className="text-xs font-bold text-[#C5D8F5]/75 flex items-center gap-1.5 justify-end mt-0.5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#C8E645]" />Monorepo Design
           </div>
@@ -203,7 +203,7 @@ export const ProjectImage = ({ id, title, image }: ProjectImageProps) => {
         </svg>
 
         <div className="absolute bottom-3 right-4 text-right z-10">
-          <div className="text-[10px] font-mono text-white/50 uppercase tracking-widest">Game Engine</div>
+          <div className="text-xs font-mono text-white/50 uppercase tracking-widest">Game Engine</div>
           <div className="text-xs font-bold text-white/70 flex items-center gap-1.5 justify-end mt-0.5">
             <span className="w-2 h-2 rounded-full bg-[#FF8C42] animate-pulse" />DirectX 10
           </div>
@@ -265,7 +265,7 @@ export const ProjectImage = ({ id, title, image }: ProjectImageProps) => {
         </svg>
 
         <div className="absolute bottom-3 right-4 text-right z-10">
-          <div className="text-[10px] font-mono text-white/50 uppercase tracking-widest">Healthcare</div>
+          <div className="text-xs font-mono text-white/50 uppercase tracking-widest">Healthcare</div>
           <div className="text-xs font-bold text-white/70 flex items-center gap-1.5 justify-end mt-0.5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#F5B8CC] animate-pulse" />Vue 3
           </div>
@@ -325,7 +325,7 @@ export const ProjectImage = ({ id, title, image }: ProjectImageProps) => {
         </svg>
 
         <div className="absolute bottom-3 right-4 text-right z-10">
-          <div className="text-[10px] font-mono text-white/45 uppercase tracking-widest">Disaster Response</div>
+          <div className="text-xs font-mono text-white/45 uppercase tracking-widest">Disaster Response</div>
           <div className="text-xs font-bold text-[#C8E645]/70 flex items-center gap-1.5 justify-end mt-0.5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#C8E645]" />AWS
           </div>
@@ -372,7 +372,7 @@ export const ProjectImage = ({ id, title, image }: ProjectImageProps) => {
         </svg>
 
         <div className="absolute bottom-3 right-4 text-right z-10">
-          <div className="text-[10px] font-mono text-white/45 uppercase tracking-widest">Accessibility</div>
+          <div className="text-xs font-mono text-white/45 uppercase tracking-widest">Accessibility</div>
           <div className="text-xs font-bold text-[#F5B8CC]/80 flex items-center gap-1.5 justify-end mt-0.5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#F5B8CC]" />Voice-first
           </div>

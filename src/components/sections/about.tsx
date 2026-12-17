@@ -7,10 +7,7 @@ import { motion } from "framer-motion";
 import {
   Award,
   Briefcase,
-  Code2,
-  Cpu,
   GraduationCap,
-  Layers,
   Rocket,
   Sparkles,
   UserRound,
@@ -24,7 +21,7 @@ export const About = () => {
   const t = useTranslations("about");
 
   return (
-    <section id="about" className="relative w-full py-24 overflow-hidden">
+    <section id="about" className="relative w-full py-16 md:py-20 overflow-hidden">
       <div className="absolute inset-0 bg-[#F0F6FF]/60 dark:bg-[#0F1B40]/30" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] bg-[#5B8FE8]/8 rounded-full blur-[150px] -z-10" />
       <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/6 rounded-full blur-[100px] -z-10" />
@@ -44,8 +41,8 @@ export const About = () => {
 
       <div className="container px-4 md:px-6 mx-auto max-w-6xl relative z-10">
         {/* Section header */}
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/15 border border-primary/25 text-primary font-semibold text-sm mb-3">
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/15 border border-primary/25 text-primary-ink font-semibold text-sm mb-3">
             <UserRound className="h-3.5 w-3.5" /> {t("label")}
           </div>
           <h2 className="text-4xl font-bold sm:text-5xl">{t("heading")}</h2>
@@ -67,11 +64,11 @@ export const About = () => {
             <StarDeco className="absolute -top-4 -right-4 w-28 h-28 text-primary/5 rotate-12 pointer-events-none" />
             <StarDeco className="absolute -bottom-6 -left-6 w-36 h-36 text-[#5B8FE8]/5 -rotate-12 pointer-events-none" />
 
-            <CardContent className="p-6 md:p-8">
+            <CardContent className="relative z-10 p-5 md:p-7">
               {/* Decorative label divider */}
-              <div className="flex items-center gap-3 mb-5">
+              <div className="flex items-center gap-3 mb-4">
                 <div className="h-px flex-1 bg-border" />
-                <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-primary/80">
+                <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-primary-ink">
                   <Sparkles className="h-3 w-3" />
                   {t("mindset_label")}
                 </span>
@@ -79,7 +76,7 @@ export const About = () => {
               </div>
 
               {/* Bio text — 2-col on md+ */}
-              <div className="grid md:grid-cols-2 gap-4 mb-5">
+              <div className="grid md:grid-cols-2 gap-4 mb-4">
                 <p className="text-muted-foreground leading-relaxed">{t("bio_1")}</p>
                 <p className="text-muted-foreground leading-relaxed">{t("bio_2")}</p>
               </div>
@@ -95,7 +92,7 @@ export const About = () => {
               </div>
 
               {/* Edu / Awards */}
-              <div className="flex flex-col sm:flex-row gap-3 mb-6">
+              <div className="flex flex-col sm:flex-row gap-3 mb-5">
                 <div className="flex items-start gap-3 text-sm text-muted-foreground flex-1">
                   <span className="p-1 rounded-md bg-[#5B8FE8]/10 text-[#5B8FE8] shrink-0 mt-0.5">
                     <GraduationCap className="h-3.5 w-3.5" />
@@ -114,12 +111,12 @@ export const About = () => {
               <div className="grid grid-cols-3 gap-4 pt-5 border-t border-border">
                 {/* GPA */}
                 <div className="flex flex-col items-center text-center gap-2">
-                  <span className="p-2 rounded-xl bg-primary/15 text-primary">
+                  <span className="p-2 rounded-xl bg-primary/15 text-primary-ink">
                     <GraduationCap className="h-5 w-5" />
                   </span>
-                  <div className="text-3xl font-extrabold text-primary leading-none">{t("gpa")}</div>
+                  <div className="text-3xl font-extrabold text-primary-ink leading-none">{t("gpa")}</div>
                   <div className="text-xs text-muted-foreground uppercase tracking-widest leading-tight">{t("gpa_label")}</div>
-                  <Badge variant="outline" className="rounded-full border-primary/40 text-primary bg-primary/15 text-xs px-2 py-0.5">
+                  <Badge variant="outline" className="rounded-full border-primary/40 text-primary-ink bg-primary/15 text-xs px-2 py-0.5">
                     {t("gpa_badge")}
                   </Badge>
                 </div>
@@ -140,57 +137,6 @@ export const About = () => {
                   </span>
                   <div className="text-3xl font-extrabold text-[#1B2E6E] dark:text-[#FFE566] leading-none">{t("projects_number")}</div>
                   <div className="text-xs text-muted-foreground uppercase tracking-widest leading-tight">{t("projects_label")}</div>
-                </div>
-              </div>
-            </CardContent>
-          </MotionCard>
-
-          {/* ── Technical Arsenal ── */}
-          <MotionCard
-            variants={HERO_ANIMATION.item}
-            className="rounded-3xl border-[#FF8C42]/20 bg-linear-to-br from-[#FF8C42]/5 via-card to-card relative overflow-hidden"
-          >
-            <StarDeco className="absolute -top-5 -right-5 w-28 h-28 text-[#FFE566]/8 dark:text-[#FFF0B0]/6 rotate-12" />
-            <StarDeco className="absolute -bottom-6 -left-6 w-24 h-24 text-[#FF8C42]/8 -rotate-6" />
-            <CardContent className="p-5 md:p-6">
-              <div className="flex items-center justify-between mb-5">
-                <div className="flex items-center gap-2.5 text-[#FF8C42] font-semibold">
-                  <span className="p-1.5 rounded-lg bg-[#FF8C42]/15">
-                    <Code2 className="h-4 w-4" />
-                  </span>
-                  {t("stack_label")}
-                </div>
-                <div className="flex gap-1.5 opacity-40">
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#FF8C42]/60" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#FFE566]/60" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-primary/60" />
-                </div>
-              </div>
-
-              <div className="grid sm:grid-cols-2 gap-6">
-                <div className="space-y-3">
-                  <h4 className="text-xs font-bold uppercase text-muted-foreground tracking-wider flex items-center gap-1.5">
-                    <Layers className="h-3.5 w-3.5" /> {t("core_label")}
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {["JavaScript (ES6+)", "TypeScript", "Vue 3", "React", "Next.js", "Quasar", "Tailwind CSS"].map((tech) => (
-                      <Badge key={tech} variant="secondary" className="rounded-full bg-[#FF8C42]/5 hover:bg-[#FF8C42]/10 text-[#CC6A1E] dark:text-[#FF8C42] border-transparent transition-colors">
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-                <div className="space-y-3">
-                  <h4 className="text-xs font-bold uppercase text-muted-foreground tracking-wider flex items-center gap-1.5">
-                    <Cpu className="h-3.5 w-3.5" /> {t("cs_label")}
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {["C/C++", "Python", "Keras", "OpenCV", "MS SQL Server", "Git/GitHub"].map((tech) => (
-                      <Badge key={tech} variant="outline" className="rounded-full border-dashed border-[#FF8C42]/30">
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
                 </div>
               </div>
             </CardContent>

@@ -344,7 +344,7 @@ export const FloatingMusicPlayer = () => {
           >
             {/* Header */}
             <div className="flex items-center justify-between px-4 pt-3.5 pb-0">
-              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-primary/70">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary-ink">
                 {isPlaying ? (
                   <><EqBars /><span>{t("now_playing")}</span></>
                 ) : (
@@ -494,7 +494,7 @@ export const FloatingMusicPlayer = () => {
                   style={{ left: `clamp(0px, calc(${progress}% - 6px), calc(100% - 12px))` }}
                 />
               </div>
-              <div className="flex justify-between text-[10px] text-muted-foreground/60 mt-1.5 tabular-nums">
+              <div className="flex justify-between text-xs text-muted-foreground/60 mt-1.5 tabular-nums">
                 <span>{formatTime(currentTime)}</span>
                 <span>{formatTime(duration)}</span>
               </div>
@@ -544,7 +544,7 @@ export const FloatingMusicPlayer = () => {
         whileHover={{ scale: 1.03 }}
         whileTap={{ scale: 0.97 }}
         className={cn(
-          "select-none flex items-center gap-2 pl-3 pr-3 h-9 rounded-full min-w-0 cursor-grab active:cursor-grabbing",
+          "select-none flex items-center gap-2 pl-3 pr-3 h-9 max-md:h-11 rounded-full min-w-0 cursor-grab active:cursor-grabbing",
           "bg-card/95 backdrop-blur-xl border shadow-lg transition-all duration-300",
           isExpanded || isPlaying
             ? "border-primary/35 shadow-primary/10"

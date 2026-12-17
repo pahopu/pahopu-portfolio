@@ -55,7 +55,7 @@ export const Footer = () => {
             </span>
             <StarDeco className="w-4 h-4 text-[#FFE566] dark:text-[#FFF0B0] opacity-90" />
           </div>
-          <p className="text-xs text-muted-foreground/60">{t("tagline")}</p>
+          <p className="text-xs text-muted-foreground">{t("tagline")}</p>
         </div>
 
         {/* ── Konami code hint ── */}
@@ -66,13 +66,13 @@ export const Footer = () => {
               className={cn(
                 "w-6 h-6 flex items-center justify-center rounded-md border transition-all duration-200",
                 i < step
-                  ? "text-primary bg-primary/15 border-primary/30 shadow-sm shadow-primary/20"
+                  ? "text-primary-ink bg-primary/15 border-primary/30 shadow-sm shadow-primary/20"
                   : "text-muted-foreground/20 border-muted-foreground/10"
               )}
             >
               {"icon" in key
                 ? <key.icon className="w-3 h-3" />
-                : <span className="text-[10px] font-bold">{key.char}</span>
+                : <span className="text-xs font-bold">{key.char}</span>
               }
             </span>
           ))}
@@ -90,7 +90,7 @@ export const Footer = () => {
 
           {/* Built-with badge */}
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-card border border-primary/20 shadow-sm backdrop-blur-sm transition-all hover:border-primary/40">
-            <Code2 className="w-3.5 h-3.5 text-primary" />
+            <Code2 className="w-3.5 h-3.5 text-primary-ink" />
             <span className="text-xs font-medium text-foreground/70">
               {t("built_with")}
             </span>
@@ -104,7 +104,7 @@ export const Footer = () => {
                 href={social.href}
                 target="_blank"
                 aria-label={social.label}
-                className="select-none p-2 rounded-full hover:bg-primary/10 text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110"
+                className="select-none flex size-11 items-center justify-center rounded-full hover:bg-primary/10 text-muted-foreground hover:text-primary-ink transition-all duration-300 hover:scale-110"
               >
                 <social.icon className="w-5 h-5" />
               </Link>

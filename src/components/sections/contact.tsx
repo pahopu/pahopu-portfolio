@@ -67,7 +67,7 @@ export const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="relative w-full py-24 overflow-hidden">
+    <section id="contact" className="relative w-full py-16 md:py-20 overflow-hidden">
       <div className="absolute inset-0 bg-[#F0F8FF]/40 dark:bg-[#0F1B40]/20" />
       <div className="absolute bottom-0 right-0 w-[600px] h-[400px] bg-[#C8E645]/12 rounded-full blur-[100px] -z-10" />
       <div className="absolute top-0 left-0 w-[500px] h-[400px] bg-[#5B8FE8]/12 rounded-full blur-[100px] -z-10" />
@@ -96,12 +96,12 @@ export const ContactSection = () => {
           {/* Left column */}
           <div className="space-y-8">
             <motion.div variants={HERO_ANIMATION.item} className="space-y-4">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/15 border border-primary/25 text-primary font-semibold text-sm">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/15 border border-primary/25 text-primary-ink font-semibold text-sm">
                 <Mail className="h-3.5 w-3.5" /> {t("label")}
               </div>
               <h2 className="text-4xl font-bold tracking-tighter sm:text-5xl">
                 {t("heading")} <br />
-                <span className="text-primary">{t("accent")}</span>
+                <span className="text-primary-ink">{t("accent")}</span>
               </h2>
               <p className="text-muted-foreground text-lg leading-relaxed max-w-md">
                 {t("subheading")}
@@ -118,7 +118,7 @@ export const ContactSection = () => {
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">{t("email_prompt")}</p>
-                  <p className="font-semibold text-foreground group-hover:text-primary transition-colors">
+                  <p className="font-semibold text-foreground group-hover:text-primary-ink transition-colors">
                     {CONTACT_EMAIL}
                   </p>
                 </div>
@@ -137,7 +137,7 @@ export const ContactSection = () => {
                 <Link
                   href="https://www.linkedin.com/in/pahopu"
                   target="_blank"
-                  className="select-none flex-1 flex items-center justify-center gap-2 p-3 rounded-xl border bg-card/50 hover:bg-[#5B8FE8]/10 hover:border-[#5B8FE8]/30 hover:text-[#5B8FE8] transition-all"
+                  className="select-none flex-1 flex items-center justify-center gap-2 p-3 rounded-xl border bg-card/50 hover:bg-[#5B8FE8]/10 hover:border-[#5B8FE8]/30 hover:text-blue-ink transition-all"
                 >
                   <Linkedin className="w-5 h-5" />
                   <span>LinkedIn</span>

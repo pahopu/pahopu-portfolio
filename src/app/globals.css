@@ -109,6 +109,11 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-blue-ink: var(--blue-ink);
+  --color-pink-ink: var(--pink-ink);
+  --color-orange-ink: var(--orange-ink);
+  --color-hero-sky: var(--hero-sky);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -130,6 +135,14 @@
   --popover-foreground: oklch(0.20 0.12 260);
   --primary: oklch(0.87 0.20 128);
   --primary-foreground: oklch(0.20 0.12 260);
+  /* Lime as readable INK (text, icons, thin strokes) — same hue, darkened for AA on light surfaces.
+     --primary stays the bright lime for fills and decorative shapes. */
+  --primary-ink: #4f6b00;
+  --blue-ink: #2d5bb8;
+  --pink-ink: #b03e63;
+  --orange-ink: #a04e0e;
+  --hero-sky: #3260c0;
+  --hero-role-gradient: linear-gradient(to right, #c8e645, #ffe566, #ffc9a3, #dce8fb, #fad0df, #c8e645);
   --secondary: oklch(0.81 0.07 245);
   --secondary-foreground: oklch(0.20 0.12 260);
   --muted: oklch(0.95 0.03 250);
@@ -164,8 +177,14 @@
   --popover-foreground: oklch(0.95 0.02 250);
   --primary: oklch(0.87 0.20 128);
   --primary-foreground: oklch(0.14 0.10 265);
+  --primary-ink: oklch(0.87 0.20 128);
+  --blue-ink: #7fa9f0;
+  --pink-ink: #f5b8cc;
+  --orange-ink: #ff8c42;
+  --hero-sky: #040d21;
+  --hero-role-gradient: linear-gradient(to right, #c8e645, #ffe566, #ff8c42, #c5d8f5, #f5b8cc, #c8e645);
   --secondary: oklch(0.63 0.15 255);
-  --secondary-foreground: oklch(0.95 0.02 250);
+  --secondary-foreground: oklch(0.14 0.10 265);
   --muted: oklch(0.25 0.10 262);
   --muted-foreground: oklch(0.70 0.05 250);
   --accent: oklch(0.93 0.14 96);
@@ -252,6 +271,10 @@
     -webkit-text-fill-color: transparent;
     color: transparent;
     animation: gradient-move 2.5s linear infinite;
+  }
+
+  .hero-role-text {
+    background-image: var(--hero-role-gradient);
   }
 
   .animate-wave {
