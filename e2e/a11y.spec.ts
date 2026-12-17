@@ -48,6 +48,18 @@ for (const scheme of ["light", "dark"] as const) {
       });
     }
 
+    test("player loading skeleton and timeout fallback have no violations", async ({ page }) => {
+      await page.clock.install();
+      await page.route("https://open.spotify.com/**", () => { /* never answers */ });
+      await page.goto("/en");
+      await page.getByRole("button", { name: /pahopu's picks/ }).click();
+      await expect(page.getByTestId("player-skeleton")).toBeVisible();
+      await audit(page);
+      await page.clock.runFor(8500);
+      await expect(page.getByTestId("player-fallback")).toBeVisible();
+      await audit(page);
+    });
+
     test("themed 404 has no violations", async ({ page }) => {
       const res = await page.goto("/en/does-not-exist");
       expect(res?.status()).toBe(404);

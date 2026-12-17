@@ -133,12 +133,12 @@ test.describe("Spotify embed loading state", () => {
     await expect(panel.locator("[aria-busy=true]")).toHaveCount(1);
     await expect(panel.locator("[aria-live=polite]")).toHaveCount(1);
     // the placeholder reserves the embed's exact height, so nothing shifts when it goes away
-    const before = (await panel.boundingBox())!;
+    const before = await panel.evaluate((el) => (el as HTMLElement).offsetHeight); // layout height (ignores the open zoom animation)
 
     release();
     await expect(skeleton).toBeHidden();
     await expect(panel.locator("[aria-busy=true]")).toHaveCount(0);
-    expect((await panel.boundingBox())!.height).toBe(before.height);
+    expect(await panel.evaluate((el) => (el as HTMLElement).offsetHeight)).toBe(before);
   });
 
   test("falls back to an 'Open in Spotify' link when the embed never loads", async ({ page }) => {
