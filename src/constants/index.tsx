@@ -46,10 +46,25 @@ export const HERO_SOCIALS = [
 ];
 
 /* --- SECTION: PROJECTS DATA --- */
+
+/** Facts shown in the case-study dialog (info strip + subtitle). Text is translated in messages/*.json. */
+export interface ProjectMeta {
+  /** Work role (company projects). Academic projects show the team instead. */
+  role?: "frontend";
+  /** Known team size: a number, or "solo". */
+  team?: number | "solo";
+  /** "YYYY-MM" or "YYYY"; no `end` means ongoing. */
+  period: { start: string; end?: string };
+  status: "private" | "unreleased" | "academic";
+  /** Main stack, in display order. */
+  stack: string[];
+}
+
 export const PROJECTS = [
   /* --- PROJECT 1: DIVA ERP --- */
   {
     id: "erp",
+    meta: { role: "frontend", period: { start: "2024-05", end: "2026-02" }, status: "private", stack: ["Vue 3", "Quasar", "TypeScript"] } as ProjectMeta,
     title: "DIVA ERP - Large-scale Enterprise System",
     description:
       "A comprehensive Enterprise Resource Planning ecosystem comprising 3 integrated sites: Admin, POS, and CRM. Designed to manage operations for 2,700+ employees and the data of 19,000+ customers.",
@@ -145,6 +160,7 @@ export const PROJECTS = [
   /* --- PROJECT 2: CARELINK --- */
   {
     id: "carelink",
+    meta: { role: "frontend", period: { start: "2026-03" }, status: "private", stack: ["Vue 3", "TypeScript", "Vuetify 3"] } as ProjectMeta,
     title: "CareLink — Healthcare Platform",
     description:
       "Staff-facing B2B healthcare SaaS: 3 Vue 3 portals (Admin, Provider, Doctor) for providers, appointments and clinical data.",
@@ -210,6 +226,7 @@ export const PROJECTS = [
   /* --- PROJECT 3: UNI-VOICE WATER PORTAL --- */
   {
     id: "uv-portal",
+    meta: { role: "frontend", period: { start: "2026-03" }, status: "unreleased", stack: ["Vue 3", "TypeScript", "WebView bridge"] } as ProjectMeta,
     title: "Uni-Voice — Water Portal for Blind Users",
     description:
       "Voice-first portal inside a blind-user mobile app for a water utility: usage, payments and notices read aloud. Not yet released.",
@@ -297,6 +314,7 @@ export const PROJECTS = [
   /* --- PROJECT 4: UNI-VOICE HAZARD MAP --- */
   {
     id: "uni-voice",
+    meta: { role: "frontend", period: { start: "2026-03" }, status: "private", stack: ["Vue 3", "TypeScript", "Quasar"] } as ProjectMeta,
     title: "Uni-Voice — Hazard Map Admin System",
     description:
       "Admin system for Japanese municipal disaster-response operators to manage hazard maps, shelter locations and evacuation data.",
@@ -369,6 +387,7 @@ export const PROJECTS = [
   /* --- PROJECT 5: IMAGE LENS --- */
   {
     id: "image-lens",
+    meta: { team: 4, period: { start: "2023" }, status: "academic", stack: ["Python", "Flask", "OpenCV"] } as ProjectMeta,
     title: "Image Lens - AI Visual Search",
     description:
       "Content-based image retrieval (CBIR): search for similar images from a query photo, with deep-learning feature extraction.",
@@ -446,6 +465,7 @@ export const PROJECTS = [
   /* --- PROJECT 6: MARIO CLONE --- */
   {
     id: "mario",
+    meta: { team: "solo", period: { start: "2023" }, status: "academic", stack: ["C++", "DirectX 10", "Game Engine"] } as ProjectMeta,
     title: "Super Mario Bros 3 - Engine Recreation",
     description:
       "A classic NES game rebuilt from scratch in C++ and DirectX 10: game loop, collision physics and scene management.",

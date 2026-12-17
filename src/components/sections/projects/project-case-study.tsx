@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
@@ -41,7 +42,7 @@ interface CaseStudyModule {
     situation: string;
     task: string;
     action: string[];
-    result: string;
+    result?: string;
   };
 }
 
@@ -219,130 +220,169 @@ const DiagramRenderer = ({ data }: { data: ArchitectureDiagram }) => {
 
 /* --- COMPONENT: MAIN CASE STUDY --- */
 
+const FADE_PX = 28;
+
+/** Tab strip that scrolls sideways on narrow screens: snaps to tabs and fades the edge that has more. */
+const useScrollEdges = (deps: unknown[]) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState({ start: false, end: false });
+
+  const update = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    const start = el.scrollLeft > 2;
+    const end = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
+    setEdges((prev) => (prev.start === start && prev.end === end ? prev : { start, end }));
+  }, []);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [update, ...deps]);
+
+  return { ref, edges, update };
+};
+
 export const ProjectCaseStudy = ({ data }: CaseStudyProps) => {
+  const t = useTranslations("projects");
   const [activeTab, setActiveTab] = useState("overview");
-  const tabsListRef = useRef<HTMLDivElement>(null);
+  const { ref: tabsListRef, edges, update } = useScrollEdges([data.modules.length]);
 
   useEffect(() => {
     const list = tabsListRef.current;
     if (!list) return;
     const active = list.querySelector('[data-state="active"]') as HTMLElement | null;
-    active?.scrollIntoView({ inline: "nearest", behavior: "smooth" });
-  }, [activeTab]);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    active?.scrollIntoView({ inline: "nearest", block: "nearest", behavior: reduce ? "auto" : "smooth" });
+  }, [activeTab, tabsListRef]);
+
+  const fade = (on: boolean) => (on ? `${FADE_PX}px` : "0px");
+  const mask =
+    edges.start || edges.end
+      ? `linear-gradient(to right, transparent 0, #000 ${fade(edges.start)}, #000 calc(100% - ${fade(edges.end)}), transparent 100%)`
+      : undefined;
 
   return (
-    <div className="w-full h-full flex flex-col">
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full flex flex-col h-full">
-        {/* --- SECTION: TABS NAVIGATION --- */}
-        <div className="sticky top-0 z-10 bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60 mt-4 pb-4 border-b">
-          <TabsList ref={tabsListRef} className="flex w-full h-auto overflow-x-auto p-1 gap-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <TabsTrigger value="overview" className="py-2 shrink-0">
-              Overview
+    <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full flex flex-col flex-1 min-h-0">
+      {/* --- SECTION: TABS NAVIGATION --- */}
+      <div className="shrink-0 py-3">
+        <TabsList
+          ref={tabsListRef}
+          aria-label={t("dialog_sections")}
+          onScroll={update}
+          style={{ maskImage: mask, WebkitMaskImage: mask }}
+          className="flex w-full h-auto justify-start overflow-x-auto snap-x snap-mandatory scroll-px-8 p-1 gap-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <TabsTrigger value="overview" className="py-2 min-h-11 md:min-h-9 shrink-0 snap-start">
+            {t("dialog_overview")}
+          </TabsTrigger>
+          {data.modules?.map((mod) => (
+            <TabsTrigger key={mod.id} value={mod.id} className="py-2 min-h-11 md:min-h-9 shrink-0 snap-start">
+              {mod.name}
             </TabsTrigger>
-            {data.modules?.map((mod) => (
-              <TabsTrigger key={mod.id} value={mod.id} className="py-2 shrink-0">
-                {mod.name}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </div>
+          ))}
+        </TabsList>
+      </div>
 
-        {/* --- SECTION: SCROLLABLE CONTENT --- */}
-        <div className="flex-1 overflow-y-auto pt-4 pb-4 md:pb-6">
-          {/* --- TAB CONTENT: OVERVIEW --- */}
-          <TabsContent value="overview" className="space-y-6 m-0">
-            {/* 1. Challenge Block */}
-            <div className="p-4 rounded-lg border border-primary/20 bg-primary/5">
-              <h4 className="font-semibold flex items-center gap-2 mb-2 text-primary-ink">
-                <Target className="h-4 w-4" /> The Challenge
+      {/* --- SECTION: SCROLLABLE CONTENT --- */}
+      <div className="flex-1 min-h-0 overflow-y-auto pb-4 md:pb-5">
+        {/* --- TAB CONTENT: OVERVIEW --- */}
+        <TabsContent value="overview" className="space-y-6 m-0">
+          {/* 1. Challenge Block */}
+          <div className="p-4 rounded-lg border border-primary/20 bg-primary/5">
+            <h3 className="font-semibold flex items-center gap-2 mb-2 text-primary-ink">
+              <Target className="h-4 w-4" /> {t("dialog_challenge")}
+            </h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {data.overview.challenge}
+            </p>
+          </div>
+
+          {/* 2. Solution & Impact Grid */}
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="p-4 rounded-lg border bg-card">
+              <h3 className="font-semibold mb-2 text-sm flex items-center gap-2">
+                <Lightbulb className="h-4 w-4 text-yellow-500" /> {t("dialog_solution")}
+              </h3>
+              <p
+                className="text-sm text-muted-foreground"
+                dangerouslySetInnerHTML={{
+                  __html: formatText(data.overview.solution),
+                }}
+              />
+            </div>
+            <div className="p-4 rounded-lg border bg-card">
+              <h3 className="font-semibold mb-2 text-sm flex items-center gap-2">
+                <Zap className="h-4 w-4 text-[#5B8FE8]" /> {t("dialog_impact")}
+              </h3>
+              <p
+                className="text-sm text-muted-foreground"
+                dangerouslySetInnerHTML={{
+                  __html: formatText(data.overview.impact),
+                }}
+              />
+            </div>
+          </div>
+
+          {/* 3. Architecture Diagram (Conditional Render) */}
+          {data.diagram && <DiagramRenderer data={data.diagram} />}
+        </TabsContent>
+
+        {/* --- TAB CONTENT: DYNAMIC MODULES --- */}
+        {data.modules?.map((mod) => (
+          <TabsContent
+            key={mod.id}
+            value={mod.id}
+            className="space-y-5 animate-in fade-in slide-in-from-bottom-2 motion-reduce:animate-none m-0"
+          >
+            {/* Module Header */}
+            <h3 className="flex items-center gap-2 text-primary-ink font-semibold text-lg border-b pb-2">
+              {getIcon(mod.icon)} {mod.name}
+            </h3>
+
+            {/* Context / Situation */}
+            <div className="bg-muted/40 p-4 rounded-lg border border-border">
+              <h4 className="text-sm font-semibold mb-1 flex items-center gap-2">
+                <Layers className="h-4 w-4" /> {t("dialog_context")}
               </h4>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {data.overview.challenge}
+              <p className="text-sm text-muted-foreground">
+                {mod.star.situation} {mod.star.task}
               </p>
             </div>
 
-            {/* 2. Solution & Impact Grid */}
-            <div className="grid sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-lg border bg-card">
-                <h4 className="font-semibold mb-2 text-sm flex items-center gap-2">
-                  <Lightbulb className="h-4 w-4 text-yellow-500" /> Technical
-                  Solution
-                </h4>
-                <p
-                  className="text-sm text-muted-foreground"
-                  dangerouslySetInnerHTML={{
-                    __html: formatText(data.overview.solution),
-                  }}
-                />
-              </div>
-              <div className="p-4 rounded-lg border bg-card">
-                <h4 className="font-semibold mb-2 text-sm flex items-center gap-2">
-                  <Zap className="h-4 w-4 text-[#5B8FE8]" /> Key Impact
-                </h4>
-                <p
-                  className="text-sm text-muted-foreground"
-                  dangerouslySetInnerHTML={{
-                    __html: formatText(data.overview.impact),
-                  }}
-                />
-              </div>
+            {/* Key Implementations / Actions */}
+            <div>
+              <h4 className="text-sm font-semibold mb-3">{t("dialog_did")}</h4>
+              <ul className="space-y-3">
+                {mod.star.action.map((item, i) => (
+                  <li
+                    key={i}
+                    className="flex items-start gap-3 bg-card p-3 rounded-lg border text-sm text-muted-foreground shadow-sm"
+                  >
+                    <ArrowRight className="h-4 w-4 text-primary-ink shrink-0 mt-0.5" />
+                    <span
+                      dangerouslySetInnerHTML={{
+                        __html: formatText(item),
+                      }}
+                    />
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            {/* 3. Architecture Diagram (Conditional Render) */}
-            {data.diagram && <DiagramRenderer data={data.diagram} />}
-          </TabsContent>
-
-          {/* --- TAB CONTENT: DYNAMIC MODULES --- */}
-          {data.modules?.map((mod) => (
-            <TabsContent
-              key={mod.id}
-              value={mod.id}
-              className="space-y-6 animate-in fade-in slide-in-from-bottom-2 m-0"
-            >
-              {/* Module Header */}
-              <div className="flex items-center gap-2 text-primary-ink font-semibold text-lg border-b pb-2">
-                {getIcon(mod.icon)} {mod.name}
-              </div>
-
-              {/* Context / Situation */}
-              <div className="bg-muted/40 p-4 rounded-lg border border-border">
-                <h5 className="text-sm font-semibold mb-1 flex items-center gap-2">
-                  <Layers className="h-4 w-4" /> Context:
-                </h5>
-                <p className="text-sm text-muted-foreground italic">
-                  &quot;{mod.star.situation} {mod.star.task}&quot;
-                </p>
-              </div>
-
-              {/* Key Implementations / Actions */}
-              <div>
-                <h5 className="text-sm font-semibold mb-3">
-                  Key Implementations:
-                </h5>
-                <ul className="space-y-3">
-                  {mod.star.action.map((item, i) => (
-                    <li
-                      key={i}
-                      className="flex items-start gap-3 bg-card p-3 rounded-lg border text-sm text-muted-foreground shadow-sm"
-                    >
-                      <ArrowRight className="h-4 w-4 text-primary-ink shrink-0 mt-0.5" />
-                      <span
-                        dangerouslySetInnerHTML={{
-                          __html: formatText(item),
-                        }}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Outcome / Result */}
+            {/* Outcome / Result: only when the data has one */}
+            {mod.star.result && (
               <div className="flex items-start gap-3 bg-green-500/10 p-4 rounded-lg border border-green-500/20">
-                <CheckCircle2 className="h-5 w-5 text-green-600 shrink-0 mt-0.5" />
+                <CheckCircle2 className="h-5 w-5 text-green-800 dark:text-green-300 shrink-0 mt-0.5" />
                 <div>
-                  <h5 className="text-sm font-bold text-green-700 dark:text-green-400 mb-1">
-                    Outcome:
-                  </h5>
+                  <h4 className="text-sm font-bold text-green-800 dark:text-green-300 mb-1">
+                    {t("dialog_result")}
+                  </h4>
                   <p
                     className="text-sm text-muted-foreground"
                     dangerouslySetInnerHTML={{
@@ -351,10 +391,10 @@ export const ProjectCaseStudy = ({ data }: CaseStudyProps) => {
                   />
                 </div>
               </div>
-            </TabsContent>
-          ))}
-        </div>
-      </Tabs>
-    </div>
+            )}
+          </TabsContent>
+        ))}
+      </div>
+    </Tabs>
   );
 };

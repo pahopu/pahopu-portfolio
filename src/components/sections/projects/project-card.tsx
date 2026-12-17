@@ -15,8 +15,7 @@ import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { ExternalLink, Eye, Github, GraduationCap, Lock } from "lucide-react";
 import Link from "next/link";
-import { ResponsiveModal } from "@/components/shared/responsive-modal";
-import { ProjectCaseStudy } from "./project-case-study";
+import { ProjectCaseStudyModal } from "./project-case-study-modal";
 import { ProjectImage } from "./project-image";
 import { useTranslations } from "next-intl";
 import { useLocalizedProject } from "@/lib/localize-content";
@@ -169,15 +168,11 @@ export const ProjectCard = ({ project: sourceProject, index, placement }: Projec
             )}
 
             {project.caseStudy ? (
-              <ResponsiveModal
-                title={project.title}
-                description={t("case_study_desc")}
-                content={<ProjectCaseStudy data={project.caseStudy} />}
-              >
+              <ProjectCaseStudyModal project={sourceProject}>
                 <Button variant="default" size="sm" className="gap-2">
                   <Eye className="h-4 w-4" /> {t("case_study")}
                 </Button>
-              </ResponsiveModal>
+              </ProjectCaseStudyModal>
             ) : (
               project.links.demo === null &&
               project.links.github === null && (
