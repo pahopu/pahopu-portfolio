@@ -147,14 +147,14 @@ export const PROJECTS = [
     id: "carelink",
     title: "CareLink — Healthcare Platform",
     description:
-      "A B2B healthcare SaaS with 3 Vue 3 portals (Admin, Provider, Doctor) for managing providers, appointments, and clinical data. Staff-facing only; there is no patient app. Built for Spring Knowledge Global.",
+      "Staff-facing B2B healthcare SaaS: 3 Vue 3 portals (Admin, Provider, Doctor) for providers, appointments and clinical data.",
     image: "",
-    tags: ["Vue 3", "TypeScript", "Vuetify 3", "UnoCSS", "Pinia", "AG Grid", "Firebase", "CASL"],
+    tags: ["Vue 3", "TypeScript", "Vuetify 3", "AG Grid", "CASL", "Pinia", "UnoCSS", "Firebase"],
     links: { demo: null, github: null },
     achievements: [
-      "Statistics Dashboards across 3 portals — KPIs, trend charts, commission calculations, and smart PDF/Excel export with auto page-break slicing.",
-      "End-to-end Provider/Facility management with Google Maps integration, file uploads, and CASL role-based access control.",
-      "Patient document module with PDF viewer, thumbnails, deduplication, and search; Indication slip sharing with QR code and geocoding.",
+      "Statistics dashboards across 3 portals: KPIs, trend charts, PDF/Excel export.",
+      "Provider/Facility management with Google Maps and CASL role-based access.",
+      "Patient documents with PDF viewer and search; QR-code slip sharing.",
     ],
     featured: false,
     caseStudy: {
@@ -212,14 +212,14 @@ export const PROJECTS = [
     id: "uv-portal",
     title: "Uni-Voice — Water Portal for Blind Users",
     description:
-      "A voice-first web portal inside a blind-user mobile app (WebView) for a water-utility partner: users hear their water usage, payments and notices. Tested with screen readers; not yet released. Built for Spring Knowledge Global.",
+      "Voice-first portal inside a blind-user mobile app for a water utility: usage, payments and notices read aloud. Not yet released.",
     image: "",
-    tags: ["Vue 3", "TypeScript", "Vite", "Pinia", "WebView bridge", "Amazon Polly", "VoiceOver / TalkBack", "Vitest", "AWS Amplify"],
+    tags: ["Vue 3", "TypeScript", "WebView bridge", "VoiceOver / TalkBack", "Amazon Polly", "Vite", "Pinia", "Vitest", "AWS Amplify"],
     links: { demo: null, github: null },
     achievements: [
-      "Built a voice-first portal with automatic read-aloud, a JavaScript bridge to the native app (speech, back, stay-logged-in) and screen-reader focus handling on iOS and Android; checked 20 screens against real partner data.",
-      "Designed the read-aloud text pipeline: sentence splitting and piece merging so a 25,000-character notice and long legal texts fit the speech API limits (27 and about 11 pieces instead of thousands and about 107).",
-      "Fixed platform-specific accessibility bugs (VoiceOver swipe order, Android focus stopping speech) found while testing on Android TalkBack and iPhone VoiceOver, with 770+ automated tests.",
+      "Read-aloud portal with a native-app bridge; 20 screens checked on real data.",
+      "Text pipeline: a 25,000-character notice fits the speech limits in 27 pieces.",
+      "Fixed VoiceOver and TalkBack bugs; 770+ automated tests.",
     ],
     featured: false,
     caseStudy: {
@@ -299,15 +299,15 @@ export const PROJECTS = [
     id: "uni-voice",
     title: "Uni-Voice — Hazard Map Admin System",
     description:
-      "An admin system for Japanese municipal disaster-response operators to manage hazard maps, shelter locations, and evacuation data. Built for Spring Knowledge Global.",
+      "Admin system for Japanese municipal disaster-response operators to manage hazard maps, shelter locations and evacuation data.",
     image: "",
-    tags: ["Vue 3", "Quasar", "TypeScript", "AWS S3", "AWS Amplify", "Leaflet", "GeoJSON", "AG Grid"],
+    tags: ["Vue 3", "TypeScript", "Quasar", "Leaflet", "GeoJSON", "AWS S3", "AWS Amplify", "AG Grid"],
     links: { demo: null, github: null },
     achievements: [
-      "Interactive shelter mapping with Leaflet + Google Maps, GeoJSON polygon layers, and clustering for prefecture-level data management.",
-      "Map tile generation job system — stepper wizard UI, S3-backed pipeline, drag-and-drop layer ordering.",
-      "Machine translation pipeline (Google Translate API) for multilingual shelter data; bulk CSV import/export by prefecture.",
-      "Sustained ownership of the admin system across mapping, import, preview, translation and tag management.",
+      "Interactive shelter mapping with Leaflet, Google Maps and GeoJSON layers.",
+      "Map tile generation jobs with a stepper wizard and an S3-backed pipeline.",
+      "Google Translate pipeline for multilingual shelter data; CSV import/export.",
+      "Long-term ownership of the admin system across mapping, import and translation.",
     ],
     featured: false,
     caseStudy: {
@@ -371,7 +371,7 @@ export const PROJECTS = [
     id: "image-lens",
     title: "Image Lens - AI Visual Search",
     description:
-      "A Content-Based Image Retrieval (CBIR) system allowing users to search for similar images using a query photo. Built with deep learning models for feature extraction.",
+      "Content-based image retrieval (CBIR): search for similar images from a query photo, with deep-learning feature extraction.",
     image: "/images/image-lens-logo.png",
     tags: ["Python", "Flask", "OpenCV", "Keras (Xception)", "Full-stack"],
     links: {
@@ -448,7 +448,7 @@ export const PROJECTS = [
     id: "mario",
     title: "Super Mario Bros 3 - Engine Recreation",
     description:
-      "A recreation of the classic NES game logic built from scratch using C++ and DirectX 10. Focused on low-level game loop, physics collision, and scene management.",
+      "A classic NES game rebuilt from scratch in C++ and DirectX 10: game loop, collision physics and scene management.",
     image: "/images/mario-placeholder.png",
     tags: ["C++", "DirectX 10", "Game Engine", "OOP", "Physics"],
     links: {

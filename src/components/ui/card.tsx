@@ -8,6 +8,8 @@ function Card({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="card"
       className={cn(
         "bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm",
+        /* CONGB812: hairline glow border + faint starlit sheen (CONGBDAY gets a corner sparkle from globals.css) */
+        "dark:border-[#5797cf]/40 dark:bg-[linear-gradient(160deg,rgb(210_228_249/0.07),transparent_42%)] dark:shadow-[inset_0_1px_0_rgb(210_228_249/0.14),0_0_0_1px_rgb(87_151_207/0.1),0_14px_34px_-18px_rgb(87_151_207/0.55)]",
         className
       )}
       {...props}

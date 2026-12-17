@@ -1,6 +1,7 @@
 "use client";
 
-import { AlbumStar, StarDeco } from "@/components/shared/album-star";
+import { StarDeco } from "@/components/shared/album-star";
+import { SectionDecor } from "@/components/shared/section-decor";
 import { HERO_SOCIALS } from "@/constants";
 import { useKonamiCode } from "@/hooks/use-konami-code";
 import { cn } from "@/lib/utils";
@@ -27,19 +28,10 @@ export const Footer = () => {
       {/* Top edge gradient */}
       <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-primary/40 to-transparent" />
 
-      {/* Background blobs */}
-      <div className="absolute top-0 left-1/4 w-64 h-64 bg-[#5B8FE8]/8 rounded-full blur-[80px] -z-10" />
-      <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-primary/8 rounded-full blur-[80px] -z-10" />
-
-      {/* Album stars — left cluster */}
-      <AlbumStar size={32} className="top-2 left-[3%]"  style={{ animationDuration: "5.5s" }} />
-      <AlbumStar size={18} className="bottom-3 left-[7%]" style={{ animationDuration: "4.2s", animationDelay: "1.0s" }} />
-      <AlbumStar dim size={16} className="top-5 left-[13%]" style={{ animationDuration: "6.0s", animationDelay: "0.5s" }} />
-
-      {/* Album stars — right cluster */}
-      <AlbumStar size={28} className="top-2 right-[3%]"  style={{ animationDuration: "4.8s", animationDelay: "0.8s" }} />
-      <AlbumStar size={20} className="bottom-3 right-[7%]" style={{ animationDuration: "5.2s", animationDelay: "1.6s" }} />
-      <AlbumStar dim size={14} className="top-4 right-[13%]" style={{ animationDuration: "3.9s", animationDelay: "2.0s" }} />
+      {/* Background blobs (day only; night gets stardust + moon-glow instead) */}
+      <div className="dark:hidden absolute top-0 left-1/4 w-64 h-64 bg-[#5B8FE8]/8 rounded-full blur-[80px] -z-10" />
+      <div className="dark:hidden absolute bottom-0 right-1/4 w-64 h-64 bg-primary/8 rounded-full blur-[80px] -z-10" />
+      <SectionDecor seed={6} stars={2} constellation={false} sparkles={false} />
 
       <div className="container px-4 md:px-6 mx-auto relative z-10">
 

@@ -93,11 +93,34 @@
   50%      { opacity: var(--twinkle-max, 0.9); }
 }
 
+@keyframes plane-drift {
+  0%   { transform: translate(0, 0) rotate(-3deg); }
+  50%  { transform: translate(12px, -14px) rotate(1.5deg); }
+  100% { transform: translate(22px, 4px) rotate(-1deg); }
+}
+
+@keyframes balloon-sway {
+  0%, 100% { transform: translateY(0) rotate(-2.5deg); }
+  50%      { transform: translateY(-9px) rotate(2.5deg); }
+}
+
+@keyframes sun-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes skeleton-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
 .boat-drift   { animation: boat-drift 16s ease-in-out infinite alternate; will-change: transform; }
+.plane-drift  { animation: plane-drift 18s ease-in-out infinite alternate; will-change: transform; }
+.balloon-sway { animation: balloon-sway 7s ease-in-out infinite; transform-origin: 50% 100%; }
+.sun-spin     { animation: sun-spin 140s linear infinite; transform-origin: 50% 50%; transform-box: fill-box; }
 .star-twinkle { animation: star-twinkle var(--twinkle-duration, 3.5s) ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .boat-drift, .star-twinkle, .cloud-near, .cloud-far, .mist-drift,
+  .boat-drift, .plane-drift, .balloon-sway, .sun-spin, .skeleton, .star-twinkle, .cloud-near, .cloud-far, .mist-drift,
   .ill-float, .ill-dash, .ill-draw, .ill-wave, .ill-ripple { animation: none; }
   .ill-dash { stroke-dasharray: 3 5; }
   .ill-hover, .group:hover .ill-hover { transform: none; }
@@ -193,7 +216,13 @@
   --blue-ink: #2d5bb8;
   --pink-ink: #b03e63;
   --orange-ink: #a04e0e;
-  --hero-bg: #3260c0;
+  /* CONGBDAY day sky: deeper blue overhead, lighter and warmer toward the horizon. The stops behind
+     the text stay at or darker than the old flat blue so white copy keeps AA contrast. */
+  --hero-bg:
+    radial-gradient(ellipse 34% 42% at 0% 100%, rgb(255 206 150 / 0.55), transparent 72%),
+    radial-gradient(ellipse 34% 42% at 100% 100%, rgb(255 206 150 / 0.55), transparent 72%),
+    linear-gradient(0deg, rgb(255 214 160 / 0.28) 0%, transparent 14%),
+    linear-gradient(180deg, #2a4fa8 0%, #3260c0 42%, #3866c8 68%, #5688e0 90%, #7fa8ec 100%);
   --hero-accent: #c8e645;
   --hero-pill: rgb(15 31 85 / 0.75);
   --cta: #c8e645;
@@ -374,7 +403,56 @@
   }
 }
 
+@layer components {
+  /* Night sections: two tiled layers of tiny dots (different tile sizes so the pattern never reads as a grid) */
+  .stardust {
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, rgb(210 228 249 / 0.7) 50%, transparent 52%),
+      radial-gradient(1.4px 1.4px at 46% 62%, rgb(210 228 249 / 0.55) 50%, transparent 52%),
+      radial-gradient(1px 1px at 78% 30%, rgb(242 193 78 / 0.6) 50%, transparent 52%),
+      radial-gradient(1px 1px at 30% 88%, rgb(210 228 249 / 0.5) 50%, transparent 52%),
+      radial-gradient(1.2px 1.2px at 90% 74%, rgb(210 228 249 / 0.6) 50%, transparent 52%),
+      radial-gradient(1px 1px at 62% 8%, rgb(180 208 245 / 0.6) 50%, transparent 52%),
+      radial-gradient(1px 1px at 6% 54%, rgb(210 228 249 / 0.45) 50%, transparent 52%),
+      radial-gradient(1.2px 1.2px at 21% 36%, rgb(210 228 249 / 0.4) 50%, transparent 52%);
+    background-size: 437px 389px;
+  }
+
+  /* Cards — CONGBDAY: a tiny sparkle in the top-right corner (inside the card's own padding or over
+     its artwork, never on text). CONGB812: hairline glow border and a faint starlit sheen. */
+  [data-slot="card"], .corner-sparkle { position: relative; }
+
+  :root:not(.dark) [data-slot="card"]::after,
+  :root:not(.dark) .corner-sparkle::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    background: var(--corner-sparkle, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1C12.6 8 16 11.4 23 12C16 12.6 12.6 16 12 23C11.4 16 8 12.6 1 12C8 11.4 11.4 8 12 1Z' fill='%23FFE566' stroke='%23FFE566' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E")) center / contain no-repeat;
+    filter: drop-shadow(0 1px 1.5px rgb(18 48 127 / 0.28));
+    z-index: 1;
+  }
+  :root:not(.dark) [data-slot="card"]:nth-child(3n+2)::after,
+  :root:not(.dark) .corner-sparkle:nth-child(3n+2)::after {
+    --corner-sparkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1C12.6 8 16 11.4 23 12C16 12.6 12.6 16 12 23C11.4 16 8 12.6 1 12C8 11.4 11.4 8 12 1Z' fill='%23F5B8CC' stroke='%23F5B8CC' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  :root:not(.dark) [data-slot="card"]:nth-child(3n+3)::after,
+  :root:not(.dark) .corner-sparkle:nth-child(3n+3)::after {
+    --corner-sparkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1C12.6 8 16 11.4 23 12C16 12.6 12.6 16 12 23C11.4 16 8 12.6 1 12C8 11.4 11.4 8 12 1Z' fill='%23C8E645' stroke='%23C8E645' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+}
+
 @layer utilities {
+  .skeleton {
+    background-color: var(--muted);
+    background-image: linear-gradient(90deg, transparent 0%, color-mix(in oklab, var(--foreground) 10%, transparent) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.6s ease-in-out infinite;
+  }
+
   .animate-gradient-text {
     background-size: 200% auto;
     -webkit-background-clip: text;

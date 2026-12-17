@@ -12,7 +12,7 @@ import {
   Sparkles,
   UserRound,
 } from "lucide-react";
-import { AlbumStar, StarDeco } from "@/components/shared/album-star";
+import { SectionDecor } from "@/components/shared/section-decor";
 import { useTranslations } from "next-intl";
 
 const MotionCard = motion(Card);
@@ -23,21 +23,10 @@ export const About = () => {
   return (
     <section id="about" className="relative w-full py-16 md:py-20 overflow-hidden">
       <div className="absolute inset-0 bg-[#F0F6FF]/60 dark:bg-section-deep/30" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] bg-[#5B8FE8]/8 rounded-full blur-[150px] -z-10" />
-      <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/6 rounded-full blur-[100px] -z-10" />
-      <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[#F5B8CC]/8 rounded-full blur-[80px] -z-10" />
-      <AlbumStar size={68} className="top-[4%] right-[3%]"     style={{ animationDuration: "5.2s" }} />
-      <AlbumStar size={28} className="top-[18%] right-[7%]"    style={{ animationDuration: "4.0s", animationDelay: "1.8s" }} />
-      <AlbumStar size={44} className="top-[44%] right-[1%]"    style={{ animationDuration: "6.8s", animationDelay: "0.7s" }} />
-      <AlbumStar size={18} className="top-[62%] right-[5%]"    style={{ animationDuration: "5.8s", animationDelay: "2.3s" }} />
-      <AlbumStar size={52} className="bottom-[8%] right-[4%]"  style={{ animationDuration: "4.5s", animationDelay: "0.3s" }} />
-      <AlbumStar size={40} className="top-[5%] left-[3%]"      style={{ animationDuration: "6.1s", animationDelay: "1.0s" }} />
-      <AlbumStar size={20} className="top-[30%] left-[1%]"     style={{ animationDuration: "5.6s", animationDelay: "2.0s" }} />
-      <AlbumStar size={56} className="bottom-[6%] left-[2%]"   style={{ animationDuration: "7.1s", animationDelay: "1.2s" }} />
-      <AlbumStar size={16} className="bottom-[22%] left-[6%]"  style={{ animationDuration: "4.3s", animationDelay: "0.9s" }} />
-      <AlbumStar dim size={22} className="top-[25%] right-[9%]"   style={{ animationDuration: "3.8s", animationDelay: "1.1s" }} />
-      <AlbumStar dim size={14} className="bottom-[40%] left-[9%]" style={{ animationDuration: "4.6s", animationDelay: "2.5s" }} />
-      <AlbumStar dim size={18} className="top-[70%] right-[8%]"   style={{ animationDuration: "5.2s", animationDelay: "0.4s" }} />
+      <div className="dark:hidden absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] bg-[#5B8FE8]/8 rounded-full blur-[150px] -z-10" />
+      <div className="dark:hidden absolute top-0 right-0 w-[400px] h-[400px] bg-primary/6 rounded-full blur-[100px] -z-10" />
+      <div className="dark:hidden absolute bottom-0 left-0 w-[300px] h-[300px] bg-[#F5B8CC]/8 rounded-full blur-[80px] -z-10" />
+      <SectionDecor seed={1} />
 
       <div className="container px-4 md:px-6 mx-auto max-w-6xl relative z-10">
         {/* Section header */}
@@ -61,8 +50,6 @@ export const About = () => {
             variants={HERO_ANIMATION.item}
             className="rounded-3xl relative overflow-hidden border-primary/20 bg-linear-to-br from-primary/5 via-card to-card"
           >
-            <StarDeco className="absolute -top-4 -right-4 w-28 h-28 text-primary/5 rotate-12 pointer-events-none" />
-            <StarDeco className="absolute -bottom-6 -left-6 w-36 h-36 text-[#5B8FE8]/5 -rotate-12 pointer-events-none" />
 
             <CardContent className="relative z-10 p-5 md:p-7">
               {/* Decorative label divider */}

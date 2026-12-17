@@ -95,7 +95,10 @@
     "panel_label": "pahopu's picks — music player",
     "iframe_title": "Spotify player: {track}",
     "credit": "Listen on Spotify",
-    "credit_track": "{track} · {artist}"
+    "credit_track": "{track} · {artist}",
+    "loading": "Loading player",
+    "timeout": "The player is taking too long to load.",
+    "open_spotify": "Open in Spotify"
   },
   "footer": {
     "built_with": "Built with Next.js & ❤️",

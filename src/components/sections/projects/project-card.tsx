@@ -32,8 +32,9 @@ const CARD_ACCENTS = [
   "hover:border-[#FF8C42]/50 hover:shadow-[#FF8C42]/15",
 ];
 
-/** Cards show only the strongest highlights; the rest lives in the case study. */
-const MAX_CARD_HIGHLIGHTS = 2;
+/** Cards stay compact: the strongest highlights and tags only; the rest lives in the case study. */
+const MAX_TAGS = { compact: 4, regular: 5 } as const;
+const MAX_HIGHLIGHTS = { compact: 1, regular: 2 } as const;
 
 interface ProjectCardProps {
   project: (typeof PROJECTS)[0];
@@ -45,6 +46,11 @@ export const ProjectCard = ({ project: sourceProject, index, placement }: Projec
   const project = useLocalizedProject(sourceProject);
   const t = useTranslations("projects");
   const accent = CARD_ACCENTS[index % CARD_ACCENTS.length];
+  const isAcademic = "academic" in project && project.academic;
+  // The row of three (neither the featured card nor the academic pair) is the tightest
+  const size = !project.featured && !isAcademic ? "compact" : "regular";
+  const tags = project.tags.slice(0, MAX_TAGS[size]);
+  const hiddenTags = project.tags.length - tags.length;
 
   return (
     <MotionCard
@@ -72,8 +78,12 @@ export const ProjectCard = ({ project: sourceProject, index, placement }: Projec
       {/* --- SECTION: IMAGE --- */}
       <div
         className={cn(
-          "relative h-48 md:h-64 w-full overflow-hidden bg-muted border-b",
-          project.featured ? "lg:h-full lg:border-b-0 lg:border-r" : ""
+          "relative w-full overflow-hidden bg-muted border-b",
+          project.featured
+            ? "h-48 md:h-64 lg:h-full lg:border-b-0 lg:border-r"
+            : isAcademic
+              ? "aspect-video lg:aspect-auto lg:h-48"
+              : "aspect-video"
         )}
       >
         <ProjectImage
@@ -86,12 +96,12 @@ export const ProjectCard = ({ project: sourceProject, index, placement }: Projec
       {/* --- SECTION: DETAILS --- */}
       <div className="flex flex-col flex-1">
         {/* Header */}
-        <CardHeader className="pb-2 pt-5 md:pt-6">
+        <CardHeader className="pb-2 pt-4 md:pt-5">
           <div className="flex items-start justify-between gap-2">
             <CardTitle className="text-xl group-hover:text-primary-ink transition-colors">
               {project.title}
             </CardTitle>
-            {"academic" in project && project.academic && (
+            {isAcademic && (
               <Badge variant="secondary" className="gap-1 shrink-0 bg-blue-500/10 text-blue-ink border-blue-500/20">
                 <GraduationCap className="h-3 w-3" /> {t("academic_badge")}
               </Badge>
@@ -102,40 +112,45 @@ export const ProjectCard = ({ project: sourceProject, index, placement }: Projec
               </Badge>
             )}
           </div>
-          <CardDescription>
+          <CardDescription className={cn(!project.featured && "line-clamp-3")}>
             {project.description}
           </CardDescription>
         </CardHeader>
 
         {/* Content */}
-        <CardContent className="pb-3 md:pb-4">
+        <CardContent className="flex flex-1 flex-col pb-3 md:pb-4">
           {project.achievements && (
-            <ul className="mb-4 space-y-1.5 text-sm text-muted-foreground">
-              {project.achievements.slice(0, MAX_CARD_HIGHLIGHTS).map((item, i) => (
+            <ul className="mb-3 space-y-1.5 text-sm text-muted-foreground">
+              {project.achievements.slice(0, MAX_HIGHLIGHTS[size]).map((item, i) => (
                 <li key={i} className="flex items-start gap-2">
                   <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary-ink shrink-0" />
-                  <span>{item}</span>
+                  <span className={cn(!project.featured && "line-clamp-2")}>{item}</span>
                 </li>
               ))}
             </ul>
           )}
 
-          <div className="flex flex-wrap gap-2 mt-auto">
-            {project.tags.map((tag) => (
+          <div className="flex flex-wrap gap-1.5 mt-auto">
+            {tags.map((tag) => (
               <Badge
                 key={tag}
                 variant="outline"
-                className="bg-primary/5 border-primary/20 rounded-full"
+                className="bg-primary/5 border-primary/20 rounded-full px-2"
               >
                 {tag}
               </Badge>
             ))}
+            {hiddenTags > 0 && (
+              <Badge variant="outline" className="rounded-full border-dashed px-2 text-muted-foreground" title={project.tags.slice(tags.length).join(", ")}>
+                +{hiddenTags}
+              </Badge>
+            )}
           </div>
         </CardContent>
 
         {/* Footer Actions */}
-        <CardFooter className="pt-0 mt-auto pb-5 md:pb-6">
-          <div className="flex flex-wrap gap-3 w-full pt-4 border-t">
+        <CardFooter className="pt-0 mt-auto pb-4 md:pb-5">
+          <div className="flex flex-wrap gap-3 w-full pt-3 border-t">
             {/* GitHub */}
             {project.links.github && (
               <Button asChild variant="outline" size="sm" className="gap-2">

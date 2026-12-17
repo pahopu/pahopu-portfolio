@@ -53,7 +53,8 @@ Personal portfolio of **Pham Hoang Phuc**, built with **Next.js 16**, **TypeScri
 ├── .github/workflows/      # CI (lint, test, build) on push/PR to main
 ├── messages/                # i18n translations (en.json, vi.json)
 ├── public/
-│   ├── files/resume.pdf
+│   ├── files/resume.pdf      # English CV (photo-free)
+│   ├── files/resume-vi.pdf   # Vietnamese CV (photo-free)
 │   └── images/               # Project assets
 ├── src/
 │   ├── app/

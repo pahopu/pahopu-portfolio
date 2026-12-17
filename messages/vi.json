@@ -95,7 +95,10 @@
     "panel_label": "nhạc của pahopu — trình phát nhạc",
     "iframe_title": "Trình phát Spotify: {track}",
     "credit": "Nghe trên Spotify",
-    "credit_track": "{track} · {artist}"
+    "credit_track": "{track} · {artist}",
+    "loading": "Đang tải trình phát",
+    "timeout": "Trình phát tải quá lâu.",
+    "open_spotify": "Mở trong Spotify"
   },
   "footer": {
     "built_with": "Xây dựng với Next.js & ❤️",
@@ -106,11 +109,11 @@
   "project_content": {
     "uv-portal": {
       "title": "Uni-Voice — Cổng thông tin nước cho người khiếm thị",
-      "description": "Cổng web ưu tiên giọng nói nhúng trong ứng dụng di động cho người khiếm thị (WebView), dành cho đối tác ngành nước: người dùng nghe mức sử dụng nước, thanh toán và thông báo. Đã kiểm thử bằng screen reader; chưa phát hành. Xây dựng cho Spring Knowledge Global.",
+      "description": "Cổng giọng nói trong app cho người khiếm thị của đơn vị ngành nước: đọc to mức dùng, thanh toán, thông báo. Chưa phát hành.",
       "achievements": [
-        "Cổng ưu tiên giọng nói với đọc tự động, JavaScript bridge với app và xử lý focus cho screen reader trên iOS và Android; đã kiểm tra 20 màn hình với dữ liệu thật của đối tác.",
-        "Thiết kế quy trình đọc văn bản dài để thông báo 25.000 ký tự và điều khoản đọc được trong giới hạn của dịch vụ giọng nói (27 và khoảng 11 đoạn thay vì hàng nghìn và khoảng 107).",
-        "Sửa lỗi riêng từng nền tảng (thứ tự vuốt VoiceOver, focus trên Android) phát hiện khi test trên Android TalkBack và iPhone VoiceOver, kèm hơn 770 test tự động."
+        "Cổng đọc tự động với bridge tới app; 20 màn hình kiểm tra bằng dữ liệu thật.",
+        "Pipeline văn bản: thông báo 25.000 ký tự vừa giới hạn giọng nói với 27 đoạn.",
+        "Sửa lỗi VoiceOver và TalkBack; hơn 770 test tự động."
       ],
       "caseStudy": {
         "overview": {
@@ -174,11 +177,11 @@
     },
     "carelink": {
       "title": "CareLink — Nền tảng chăm sóc sức khoẻ",
-      "description": "SaaS y tế B2B với 3 cổng Vue 3 (Admin, Provider, Doctor) để quản lý provider, lịch hẹn và dữ liệu lâm sàng. Chỉ dành cho nhân sự, không có ứng dụng cho bệnh nhân. Xây dựng cho Spring Knowledge Global.",
+      "description": "SaaS y tế B2B với 3 cổng Vue 3 (Admin, Provider, Doctor) quản lý provider, lịch hẹn và dữ liệu lâm sàng. Chỉ dành cho nhân sự.",
       "achievements": [
-        "Statistics Dashboard trên 3 cổng — KPI, biểu đồ xu hướng, tính hoa hồng và xuất PDF/Excel thông minh với tự động ngắt trang.",
-        "Quản lý Provider/Facility end-to-end với tích hợp Google Maps, tải file lên và phân quyền theo vai trò bằng CASL.",
-        "Module tài liệu bệnh nhân với PDF viewer, thumbnail, loại trùng và tìm kiếm; chia sẻ Indication slip bằng mã QR và geocoding."
+        "Statistics dashboard trên 3 cổng: KPI, biểu đồ xu hướng, xuất PDF/Excel.",
+        "Quản lý Provider/Facility với Google Maps và phân quyền theo vai trò bằng CASL.",
+        "Tài liệu bệnh nhân với PDF viewer và tìm kiếm; chia sẻ phiếu bằng mã QR."
       ],
       "caseStudy": {
         "overview": {
@@ -226,12 +229,12 @@
     },
     "uni-voice": {
       "title": "Uni-Voice — Hệ thống quản trị bản đồ hiểm hoạ",
-      "description": "Hệ thống quản trị cho đơn vị vận hành ứng phó thiên tai của các địa phương Nhật Bản để quản lý bản đồ hiểm hoạ, vị trí nơi trú ẩn và dữ liệu sơ tán. Xây dựng cho Spring Knowledge Global.",
+      "description": "Hệ thống quản trị cho đơn vị ứng phó thiên tai của các địa phương Nhật Bản: quản lý bản đồ hiểm hoạ, nơi trú ẩn và dữ liệu sơ tán.",
       "achievements": [
-        "Bản đồ nơi trú ẩn tương tác với Leaflet + Google Maps, lớp polygon GeoJSON và clustering để quản lý dữ liệu cấp prefecture.",
-        "Hệ thống job tạo map tile — UI dạng stepper wizard, pipeline dựa trên S3, sắp xếp layer bằng kéo thả.",
-        "Pipeline dịch máy (Google Translate API) cho dữ liệu nơi trú ẩn đa ngôn ngữ; import/export CSV hàng loạt theo prefecture.",
-        "Làm chủ và duy trì hệ thống quản trị lâu dài ở các mảng bản đồ, import, preview, dịch và quản lý tag."
+        "Bản đồ nơi trú ẩn tương tác với Leaflet, Google Maps và lớp GeoJSON.",
+        "Job tạo map tile với stepper wizard và pipeline dựa trên S3.",
+        "Pipeline Google Translate cho dữ liệu đa ngôn ngữ; import/export CSV.",
+        "Làm chủ lâu dài hệ thống quản trị: bản đồ, import và dịch."
       ],
       "caseStudy": {
         "overview": {
@@ -357,7 +360,7 @@
     },
     "image-lens": {
       "title": "Image Lens — Tìm kiếm ảnh bằng AI",
-      "description": "Hệ thống Content-Based Image Retrieval (CBIR) cho phép tìm các ảnh tương tự từ một ảnh truy vấn. Xây dựng bằng các mô hình deep learning để trích xuất đặc trưng.",
+      "description": "Truy xuất ảnh theo nội dung (CBIR): tìm ảnh tương tự từ một ảnh truy vấn, trích xuất đặc trưng bằng deep learning.",
       "achievements": [
         "Xây dựng hệ thống CBIR hoàn chỉnh từ thu thập dữ liệu đến frontend.",
         "Triển khai trích xuất đặc trưng bằng mô hình Xception & OpenCV.",
@@ -421,7 +424,7 @@
     },
     "mario": {
       "title": "Super Mario Bros 3 — Tái tạo game engine",
-      "description": "Tái tạo logic của tựa game NES kinh điển từ đầu bằng C++ và DirectX 10. Tập trung vào game loop cấp thấp, va chạm vật lý và quản lý scene.",
+      "description": "Tái tạo game NES kinh điển từ đầu bằng C++ và DirectX 10: game loop, va chạm vật lý và quản lý scene.",
       "achievements": [
         "Xây dựng game engine tuỳ chỉnh bằng DirectX 10 & C++.",
         "Triển khai phát hiện va chạm dựa trên grid (Swept AABB).",

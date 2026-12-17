@@ -22,7 +22,7 @@ import {
   Mail,
   MessageSquare,
 } from "lucide-react";
-import { AlbumStar, StarDeco } from "@/components/shared/album-star";
+import { SectionDecor } from "@/components/shared/section-decor";
 import Link from "next/link";
 import { useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
@@ -69,21 +69,10 @@ export const ContactSection = () => {
   return (
     <section id="contact" className="relative w-full py-16 md:py-20 overflow-hidden">
       <div className="absolute inset-0 bg-[#F0F8FF]/40 dark:bg-section-deep/20" />
-      <div className="absolute bottom-0 right-0 w-[600px] h-[400px] bg-[#C8E645]/12 rounded-full blur-[100px] -z-10" />
-      <div className="absolute top-0 left-0 w-[500px] h-[400px] bg-[#5B8FE8]/12 rounded-full blur-[100px] -z-10" />
+      <div className="dark:hidden absolute bottom-0 right-0 w-[600px] h-[400px] bg-[#C8E645]/12 rounded-full blur-[100px] -z-10" />
+      <div className="dark:hidden absolute top-0 left-0 w-[500px] h-[400px] bg-[#5B8FE8]/12 rounded-full blur-[100px] -z-10" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,var(--background)_90%)]" />
-      <AlbumStar size={64} className="top-[4%] right-[2%]"     style={{ animationDuration: "5.4s" }} />
-      <AlbumStar size={24} className="top-[18%] right-[7%]"    style={{ animationDuration: "4.1s", animationDelay: "1.6s" }} />
-      <AlbumStar size={40} className="top-[46%] right-[1%]"    style={{ animationDuration: "6.7s", animationDelay: "0.5s" }} />
-      <AlbumStar size={18} className="bottom-[24%] right-[5%]" style={{ animationDuration: "5.1s", animationDelay: "2.0s" }} />
-      <AlbumStar size={52} className="bottom-[6%] right-[3%]"  style={{ animationDuration: "4.8s", animationDelay: "0.2s" }} />
-      <AlbumStar size={48} className="top-[5%] left-[2%]"      style={{ animationDuration: "6.0s", animationDelay: "1.1s" }} />
-      <AlbumStar size={20} className="top-[32%] left-[1%]"     style={{ animationDuration: "5.8s", animationDelay: "1.9s" }} />
-      <AlbumStar size={36} className="bottom-[16%] left-[3%]"  style={{ animationDuration: "7.2s", animationDelay: "0.7s" }} />
-      <AlbumStar size={16} className="bottom-[35%] left-[6%]"  style={{ animationDuration: "4.5s", animationDelay: "2.3s" }} />
-      <AlbumStar dim size={20} className="top-[26%] right-[9%]"   style={{ animationDuration: "4.1s", animationDelay: "1.2s" }} />
-      <AlbumStar dim size={14} className="bottom-[48%] left-[9%]" style={{ animationDuration: "5.4s", animationDelay: "0.7s" }} />
-      <AlbumStar dim size={18} className="top-[65%] right-[8%]"   style={{ animationDuration: "3.9s", animationDelay: "2.2s" }} />
+      <SectionDecor seed={5} />
 
       <div className="container px-4 md:px-6 mx-auto max-w-6xl relative z-10">
         <motion.div
@@ -149,8 +138,6 @@ export const ContactSection = () => {
           {/* Right column — form */}
           <motion.div variants={HERO_ANIMATION.item}>
             <MotionCard className="border-primary/20 bg-linear-to-br from-primary/5 via-card to-card relative overflow-hidden shadow-lg">
-              <StarDeco className="absolute -top-5 -right-5 w-28 h-28 text-[#FFE566]/12 dark:text-primary/8 -rotate-12" />
-              <StarDeco className="absolute -bottom-5 -left-3 w-20 h-20 text-[#FFE566]/10 dark:text-primary/7 rotate-6" />
 
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-[#1B2E6E] dark:text-primary">

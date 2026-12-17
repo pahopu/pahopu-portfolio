@@ -112,3 +112,71 @@ test.describe("Spotify embed launcher", () => {
     await expect(page.locator("audio")).toHaveCount(0);
   });
 });
+
+test.describe("Spotify embed loading state", () => {
+  const stallSpotify = (page: Page) => page.route("https://open.spotify.com/**", () => { /* never answers */ });
+
+  test("shows a polite 'Loading player' skeleton until the iframe loads, then removes it", async ({ page }) => {
+    let release: () => void = () => {};
+    const gate = new Promise<void>((resolve) => { release = resolve; });
+    await page.route("https://open.spotify.com/**", async (route) => {
+      await gate;
+      await route.fulfill({ contentType: "text/html", body: "<!doctype html><title>stub</title>" });
+    });
+    await page.goto("/en");
+    await pill(page).click();
+
+    const panel = page.getByRole("region", { name: /pahopu's picks/ });
+    const skeleton = page.getByTestId("player-skeleton");
+    await expect(skeleton).toBeVisible();
+    await expect(skeleton).toContainText("Loading player");
+    await expect(panel.locator("[aria-busy=true]")).toHaveCount(1);
+    await expect(panel.locator("[aria-live=polite]")).toHaveCount(1);
+    // the placeholder reserves the embed's exact height, so nothing shifts when it goes away
+    const before = (await panel.boundingBox())!;
+
+    release();
+    await expect(skeleton).toBeHidden();
+    await expect(panel.locator("[aria-busy=true]")).toHaveCount(0);
+    expect((await panel.boundingBox())!.height).toBe(before.height);
+  });
+
+  test("falls back to an 'Open in Spotify' link when the embed never loads", async ({ page }) => {
+    await page.clock.install();
+    await stallSpotify(page);
+    await page.goto("/en");
+    await pill(page).click();
+    await expect(page.getByTestId("player-skeleton")).toBeVisible();
+
+    await page.clock.runFor(8500);
+    const fallback = page.getByTestId("player-fallback");
+    await expect(fallback).toBeVisible();
+    await expect(page.getByTestId("player-skeleton")).toBeHidden();
+    const link = fallback.getByRole("link", { name: /Open in Spotify/ });
+    await expect(link).toHaveAttribute("href", `https://open.spotify.com/track/${LIGHT_TRACK}`);
+    await expect(link).toHaveAttribute("target", "_blank");
+  });
+
+  test("the fallback is localized in Vietnamese", async ({ page }) => {
+    await page.clock.install();
+    await stallSpotify(page);
+    await page.goto("/vi");
+    await page.getByRole("button", { name: /nhạc của pahopu/ }).click();
+    await expect(page.getByTestId("player-skeleton")).toContainText("Đang tải trình phát");
+    await page.clock.runFor(8500);
+    await expect(page.getByTestId("player-fallback").getByRole("link", { name: /Mở trong Spotify/ })).toBeVisible();
+  });
+
+  test.describe("reduced motion", () => {
+    test.use({ contextOptions: { reducedMotion: "reduce" } });
+    test("the skeleton does not animate", async ({ page }) => {
+      await stallSpotify(page);
+      await page.goto("/en");
+      await pill(page).click();
+      const skeleton = page.getByTestId("player-skeleton");
+      await expect(skeleton).toBeVisible();
+      expect(await skeleton.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+      expect(await skeleton.locator("svg").evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+    });
+  });
+});

@@ -2,6 +2,7 @@
 
 import { Download, Menu } from "lucide-react";
 import { StarDeco } from "@/components/shared/album-star";
+import { getCv } from "@/lib/cv";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -46,6 +47,7 @@ export const Navbar = () => {
   const [activeSection, setActiveSection] = useState<string>("");
 
   const locale = useLocale();
+  const cv = getCv(locale);
 
   const t = useTranslations("nav");
 
@@ -290,7 +292,7 @@ export const Navbar = () => {
               {locale === "en" ? "VI" : "EN"}
             </button>
             <ModeToggle />
-            <a href="/files/resume.pdf" target="_blank" rel="noopener noreferrer">
+            <a href={cv.href} download={cv.fileName}>
               <Button size="sm" className="whitespace-nowrap rounded-full bg-cta text-cta-foreground hover:bg-cta-hover border-0 font-bold shadow-sm">
                 {t("download_cv")} <Download className="h-4 w-4 ml-2" />
               </Button>
@@ -310,8 +312,8 @@ export const Navbar = () => {
 
             <SheetContent side="right" className="w-[300px] sm:w-[400px] flex flex-col p-0 gap-0">
               <SheetHeader className="text-left border-b px-6 py-4 relative overflow-hidden bg-[#5B8FE8]/5 dark:bg-section-deep/20">
-                <StarDeco className="absolute -top-4 -right-4 w-24 h-24 text-[#FFE566]/15 dark:text-primary/10 rotate-12" />
-                <StarDeco className="absolute -bottom-5 right-14 w-16 h-16 text-[#FFE566]/10 dark:text-primary/8 -rotate-6" />
+                <StarDeco className="absolute -top-4 -right-4 w-24 h-24 text-[#FFE566]/15 dark:hidden rotate-12" />
+                <StarDeco className="absolute -bottom-5 right-14 w-16 h-16 text-[#FFE566]/10 dark:hidden -rotate-6" />
                 <SheetTitle>
                   <span className="flex items-center gap-2">
                     <LogoBadge />
@@ -344,7 +346,7 @@ export const Navbar = () => {
                 >
                   {t("switch_locale")}
                 </button>
-                <a href="/files/resume.pdf" target="_blank" rel="noopener noreferrer" className="w-full block">
+                <a href={cv.href} download={cv.fileName} className="w-full block">
                   <Button className="w-full h-12 text-base shadow-md" size="lg">
                     {t("download_cv")} <Download className="h-5 w-5 ml-2" />
                   </Button>

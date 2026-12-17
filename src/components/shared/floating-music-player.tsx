@@ -3,12 +3,15 @@
 import { getEmbedUrl, getTrack, getTrackUrl, type ThemeKey } from "@/lib/spotify";
 import { cn } from "@/lib/utils";
 import { type PanInfo, animate, motion, useDragControls, useMotionValue } from "framer-motion";
-import { ExternalLink, X } from "lucide-react";
+import { ExternalLink, Loader2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 
 type Corner = "br" | "bl" | "tr" | "tl";
+
+/** How long the embed gets to fire `load` before we offer a direct "Open in Spotify" link. */
+const EMBED_TIMEOUT_MS = 8000;
 
 // Panel comes AFTER the pill in the DOM (so Tab goes pill → panel); flex direction puts it visually
 // above the pill in bottom corners and below it in top corners.
@@ -35,12 +38,25 @@ export const FloatingMusicPlayer = () => {
   const [corner, setCorner] = useState<Corner>("br");
   const [isExpanded, setIsExpanded] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
+  // Track load/timeout per embed URL so a theme switch (new track) restarts the loading state
+  const embedUrl = getEmbedUrl(theme);
+  const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
+  const [timedOutUrl, setTimedOutUrl] = useState<string | null>(null);
+  const isLoaded = loadedUrl === embedUrl;
+  const hasTimedOut = timedOutUrl === embedUrl && !isLoaded;
 
   const dragX = useMotionValue(0);
   const dragY = useMotionValue(0);
   const controls = useDragControls();
 
   const close = useCallback(() => setIsExpanded(false), []);
+
+  // Offer a fallback if the embed never reports `load` (blocked, offline, slow network)
+  useEffect(() => {
+    if (!hasOpened || isLoaded) return;
+    const id = setTimeout(() => setTimedOutUrl(embedUrl), EMBED_TIMEOUT_MS);
+    return () => clearTimeout(id);
+  }, [hasOpened, isLoaded, embedUrl]);
 
   // Close on outside click — skip during player drag
   useEffect(() => {
@@ -165,15 +181,47 @@ export const FloatingMusicPlayer = () => {
           {/* Official Spotify embed. Swapping `src` on theme change loads the other theme's
               track; the embed never autoplays (no autoplay param, no `allow="autoplay"`). */}
           <div className="px-3">
-            <iframe
-              src={getEmbedUrl(theme)}
-              title={t("iframe_title", { track: track.title })}
-              width="100%"
-              height="152"
-              loading="lazy"
-              allow="encrypted-media"
-              className="block rounded-xl border-0"
-            />
+            {/* Fixed 152px box (the embed's own height) so loading → loaded never shifts layout */}
+            <div className="relative h-[152px]" aria-busy={!isLoaded && !hasTimedOut}>
+              <iframe
+                src={embedUrl}
+                title={t("iframe_title", { track: track.title })}
+                width="100%"
+                height="152"
+                loading="lazy"
+                allow="encrypted-media"
+                onLoad={() => setLoadedUrl(embedUrl)}
+                className="block rounded-xl border-0"
+              />
+              {/* Persistent polite live region: announces "Loading player", then the fallback */}
+              <div aria-live="polite" className="absolute inset-0 pointer-events-none">
+                {!isLoaded && !hasTimedOut && (
+                  <div
+                    data-testid="player-skeleton"
+                    className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-xl skeleton text-muted-foreground"
+                  >
+                    <Loader2 className="h-5 w-5 motion-safe:animate-spin" aria-hidden />
+                    <span className="text-xs font-medium">{t("loading")}</span>
+                  </div>
+                )}
+                {hasTimedOut && (
+                  <div
+                    data-testid="player-fallback"
+                    className="pointer-events-auto absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-xl bg-muted px-4 text-center"
+                  >
+                    <span className="text-xs text-muted-foreground">{t("timeout")}</span>
+                    <a
+                      href={getTrackUrl(theme)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground outline-none focus-visible:ring-ring/50 focus-visible:ring-[3px]"
+                    >
+                      {t("open_spotify")} <ExternalLink className="h-3 w-3" aria-hidden />
+                    </a>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
 
           <div className="px-4 pt-2 pb-3 text-xs text-muted-foreground flex items-start justify-between gap-3">

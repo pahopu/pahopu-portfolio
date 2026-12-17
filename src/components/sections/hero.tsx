@@ -1,35 +1,18 @@
 "use client";
 
 import { HeroNightSky, NightMoon } from "@/components/sections/hero-night-sky";
-import { LayeredCloud } from "@/components/illustrations/cloud";
+import { HeroDaySky } from "@/components/sections/hero-day-sky";
 import { buttonVariants } from "@/components/ui/button";
 import { HERO_ANIMATION, HERO_SOCIALS } from "@/constants";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Briefcase, Cpu, Download } from "lucide-react";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { getCv } from "@/lib/cv";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 
-
-const Star = ({ size, className, style }: {
-  size: number;
-  className?: string;
-  style?: React.CSSProperties;
-}) => (
-  <svg
-    viewBox="0 0 24 24" width={size} height={size}
-    className={cn("absolute pointer-events-none select-none", className)}
-    aria-hidden
-    style={style}
-  >
-    <path
-      d="M12 2L14.39 8.26L21 9.27L16.5 13.97L17.78 21L12 17.77L6.22 21L7.5 13.97L3 9.27L9.61 8.26Z"
-      fill="currentColor" stroke="currentColor" strokeWidth="3.5" strokeLinejoin="round"
-    />
-  </svg>
-);
 
 /* Small star-cluster mark that replaces the greeting emoji — same rounded star as the sky,
    in the album palette, so it renders identically on every OS. */
@@ -59,6 +42,7 @@ const skyFade = {
 
 export const Hero = () => {
   const t = useTranslations("hero");
+  const cv = getCv(useLocale());
   const { resolvedTheme } = useTheme();
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   const isDark = mounted && resolvedTheme === "dark";
@@ -100,52 +84,11 @@ export const Hero = () => {
         style={{ transition: "transform 0.15s ease-out", willChange: "transform" }}
       >
 
-      {/* ── Day sky: big yellow stars + clouds ──────────────────────── */}
+      {/* ── Day sky (CONGBDAY): sun, clouds, paper plane, balloons, confetti ── */}
       <AnimatePresence>
         {mounted && !isDark && (
           <motion.div key="day" className="absolute inset-0 pointer-events-none select-none" {...skyFade}>
-            {/* Layered paper clouds, two depths: near = bigger/faster, far = smaller/slower (corners only, clear of the text) */}
-            <div className="absolute bottom-0 left-0 cloud-near opacity-90">
-              <LayeredCloud className="w-48 h-24 xl:w-96 xl:h-48" />
-            </div>
-            <div className="absolute top-0 right-0 cloud-near opacity-90" style={{ animationDuration: "75s", animationDelay: "-20s" }}>
-              <LayeredCloud className="w-40 h-20 xl:w-72 xl:h-36" />
-            </div>
-            <div className="hidden xl:block absolute top-[10%] left-[3%] cloud-far opacity-70">
-              <LayeredCloud className="w-40 h-20" />
-            </div>
-            <div className="hidden xl:block absolute bottom-[16%] right-[1%] cloud-far opacity-70" style={{ animationDuration: "110s" }}>
-              <LayeredCloud className="w-44 h-22" />
-            </div>
-            {/* Pale accent stars (xl only) */}
-            <Star size={28} className="hidden xl:block top-[22%] left-[18%] text-[#C5D8F5] animate-float"
-              style={{ animationDuration: "4s" }} />
-            <Star size={32} className="hidden xl:block bottom-[30%] right-[18%] text-[#C5D8F5] animate-float"
-              style={{ animationDuration: "5.2s", animationDelay: "1s" }} />
-            <Star size={20} className="hidden xl:block top-[60%] left-[12%] text-[#C5D8F5] animate-float"
-              style={{ animationDuration: "3.8s", animationDelay: "0.5s" }} />
-            {/* Mobile: stars only in the top/bottom padding bands, never over the text */}
-            <Star size={30} className="xl:hidden top-3 left-4 text-[#FFE566] animate-float"
-              style={{ animationDuration: "3.2s" }} />
-            <Star size={38} className="xl:hidden top-4 right-5 text-[#FFE566] animate-float"
-              style={{ animationDuration: "4.1s", animationDelay: "0.8s" }} />
-            <Star size={28} className="xl:hidden bottom-14 left-5 text-[#FFE566] animate-float"
-              style={{ animationDuration: "5s", animationDelay: "1.5s" }} />
-            <Star size={36} className="xl:hidden bottom-14 right-6 text-[#FFE566] animate-float"
-              style={{ animationDuration: "3.8s", animationDelay: "0.5s" }} />
-            {/* Desktop */}
-            <Star size={56} className="hidden xl:block top-[8%] left-[7%] text-[#FFE566] animate-float"
-              style={{ animationDuration: "3.2s" }} />
-            <Star size={80} className="hidden xl:block top-[12%] right-[9%] text-[#FFE566] animate-float"
-              style={{ animationDuration: "4.1s", animationDelay: "0.8s" }} />
-            <Star size={44} className="hidden xl:block bottom-[18%] left-[4%] text-[#FFE566] animate-float"
-              style={{ animationDuration: "5s", animationDelay: "1.5s" }} />
-            <Star size={68} className="hidden xl:block bottom-[12%] right-[6%] text-[#FFE566] animate-float"
-              style={{ animationDuration: "3.8s", animationDelay: "0.5s" }} />
-            <Star size={36} className="hidden xl:block top-[45%] left-[1%] text-[#FFE566] animate-float"
-              style={{ animationDuration: "4.5s", animationDelay: "1.2s" }} />
-            <Star size={52} className="hidden xl:block top-[30%] right-[2%] text-[#FFE566] animate-float"
-              style={{ animationDuration: "3.5s", animationDelay: "0.3s" }} />
+            <HeroDaySky />
           </motion.div>
         )}
       </AnimatePresence>
@@ -234,19 +177,18 @@ export const Hero = () => {
               href="#projects"
               className={cn(
                 buttonVariants({ variant: "outline", size: "lg" }),
-                "h-12 max-md:h-12 px-6 md:px-8 text-base font-semibold bg-white/10 backdrop-blur-sm border-white/40 text-white hover:bg-white/20 hover:text-white rounded-full"
+                "h-12 max-md:h-12 px-6 md:px-8 text-base font-semibold bg-[#0f1f55]/30 backdrop-blur-sm border-white/50 text-white hover:bg-[#0f1f55]/45 hover:text-white rounded-full"
               )}
             >
               {t("cta_projects")} <Briefcase className="ml-2 h-4 w-4" />
             </Link>
 
             <a
-              href="/files/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
+              href={cv.href}
+              download={cv.fileName}
               className={cn(
                 buttonVariants({ variant: "outline", size: "lg" }),
-                "md:hidden h-12 max-md:h-12 px-6 text-base font-semibold bg-white/10 backdrop-blur-sm border-white/40 text-white hover:bg-white/20 hover:text-white rounded-full"
+                "md:hidden h-12 max-md:h-12 px-6 text-base font-semibold bg-[#0f1f55]/30 backdrop-blur-sm border-white/50 text-white hover:bg-[#0f1f55]/45 hover:text-white rounded-full"
               )}
             >
               {t("cta_cv")} <Download className="ml-2 h-4 w-4" />
