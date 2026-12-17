@@ -1,6 +1,7 @@
 "use client";
 
 import { HeroNightSky, NightMoon } from "@/components/sections/hero-night-sky";
+import { LayeredCloud } from "@/components/illustrations/cloud";
 import { buttonVariants } from "@/components/ui/button";
 import { HERO_ANIMATION, HERO_SOCIALS } from "@/constants";
 import { cn } from "@/lib/utils";
@@ -27,15 +28,6 @@ const Star = ({ size, className, style }: {
       d="M12 2L14.39 8.26L21 9.27L16.5 13.97L17.78 21L12 17.77L6.22 21L7.5 13.97L3 9.27L9.61 8.26Z"
       fill="currentColor" stroke="currentColor" strokeWidth="3.5" strokeLinejoin="round"
     />
-  </svg>
-);
-
-const Cloud = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 200 100" className={cn("pointer-events-none select-none opacity-20", className)} aria-hidden>
-    <ellipse cx="100" cy="70" rx="90" ry="40" fill="white" />
-    <ellipse cx="70" cy="55" rx="45" ry="35" fill="white" />
-    <ellipse cx="130" cy="50" rx="50" ry="38" fill="white" />
-    <ellipse cx="100" cy="45" rx="60" ry="38" fill="white" />
   </svg>
 );
 
@@ -112,6 +104,19 @@ export const Hero = () => {
       <AnimatePresence>
         {mounted && !isDark && (
           <motion.div key="day" className="absolute inset-0 pointer-events-none select-none" {...skyFade}>
+            {/* Layered paper clouds, two depths: near = bigger/faster, far = smaller/slower (corners only, clear of the text) */}
+            <div className="absolute bottom-0 left-0 cloud-near opacity-90">
+              <LayeredCloud className="w-48 h-24 xl:w-96 xl:h-48" />
+            </div>
+            <div className="absolute top-0 right-0 cloud-near opacity-90" style={{ animationDuration: "75s", animationDelay: "-20s" }}>
+              <LayeredCloud className="w-40 h-20 xl:w-72 xl:h-36" />
+            </div>
+            <div className="hidden xl:block absolute top-[10%] left-[3%] cloud-far opacity-70">
+              <LayeredCloud className="w-40 h-20" />
+            </div>
+            <div className="hidden xl:block absolute bottom-[16%] right-[1%] cloud-far opacity-70" style={{ animationDuration: "110s" }}>
+              <LayeredCloud className="w-44 h-22" />
+            </div>
             {/* Pale accent stars (xl only) */}
             <Star size={28} className="hidden xl:block top-[22%] left-[18%] text-[#C5D8F5] animate-float"
               style={{ animationDuration: "4s" }} />
@@ -141,12 +146,6 @@ export const Hero = () => {
               style={{ animationDuration: "4.5s", animationDelay: "1.2s" }} />
             <Star size={52} className="hidden xl:block top-[30%] right-[2%] text-[#FFE566] animate-float"
               style={{ animationDuration: "3.5s", animationDelay: "0.3s" }} />
-            <div className="absolute bottom-0 left-0" style={{ animation: "cloud-drift-1 12s ease-in-out infinite" }}>
-              <Cloud className="w-48 h-24 xl:w-96 xl:h-48" />
-            </div>
-            <div className="absolute top-0 right-0" style={{ animation: "cloud-drift-2 15s ease-in-out infinite 2s" }}>
-              <Cloud className="w-40 h-20 xl:w-72 xl:h-36" />
-            </div>
           </motion.div>
         )}
       </AnimatePresence>

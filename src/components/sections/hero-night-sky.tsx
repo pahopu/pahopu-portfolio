@@ -1,3 +1,4 @@
+import { MistBand } from "@/components/illustrations/cloud";
 import { PaperBoat } from "@/components/shared/paper-boat";
 
 /* Deterministic stardust (seeded) so server and client always agree on positions. */
@@ -84,6 +85,14 @@ export const HeroNightSky = () => (
         <path d={SparklePath} fill="#F2C14E" />
       </svg>
     ))}
+
+    {/* Drifting mist instead of daytime clouds */}
+    <div className="absolute bottom-[6%] -left-[10%] w-[80%] h-40 mist-drift">
+      <MistBand className="w-full h-full" />
+    </div>
+    <div className="absolute top-[12%] right-[2%] w-[45%] h-28 mist-drift hidden sm:block" style={{ animationDuration: "60s", animationDelay: "-15s" }}>
+      <MistBand className="w-full h-full" />
+    </div>
 
     {/* Paper boat drifting in the cosmos — bottom corner, clear of the text column */}
     <div className="absolute bottom-24 left-3 xl:bottom-[14%] xl:left-[7%]">

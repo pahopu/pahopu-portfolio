@@ -4,6 +4,7 @@ import { Experience } from "@/components/sections/experience";
 import { Hero } from "@/components/sections/hero";
 import { Projects } from "@/components/sections/projects";
 import { Skills } from "@/components/sections/skills";
+import { IllustrationDefs } from "@/components/illustrations/defs";
 import { Footer } from "@/components/shared/footer";
 import { setRequestLocale } from "next-intl/server";
 
@@ -17,6 +18,7 @@ export default async function Home({
 
   return (
     <div className="flex flex-col min-h-screen w-full">
+      <IllustrationDefs />
       <main className="flex-1 flex flex-col items-center w-full">
         <Hero />
         <About />

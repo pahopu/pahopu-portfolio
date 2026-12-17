@@ -28,24 +28,59 @@
   100% { transform: translateY(calc(-100vh - 40px)) rotate(var(--end-r, 45deg)); opacity: 0; }
 }
 
-@keyframes ripple-out {
-  0%   { transform: scale(1); opacity: 0.5; }
-  100% { transform: scale(3.5); opacity: 0; }
+/* Parallax drift: far layers are slower and smaller than near ones */
+@keyframes cloud-drift-near {
+  0%   { transform: translate3d(-12px, 0, 0); }
+  100% { transform: translate3d(36px, -6px, 0); }
 }
 
-@keyframes cloud-drift-1 {
-  0%, 100% { transform: translate(-25%, 25%); }
-  25%      { transform: translate(calc(-25% + 8px), calc(25% - 6px)); }
-  50%      { transform: translate(calc(-25% + 3px), calc(25% - 12px)); }
-  75%      { transform: translate(calc(-25% - 5px), calc(25% - 7px)); }
+@keyframes cloud-drift-far {
+  0%   { transform: translate3d(14px, 0, 0); }
+  100% { transform: translate3d(-22px, 3px, 0); }
 }
 
-@keyframes cloud-drift-2 {
-  0%, 100% { transform: translate(25%, -25%) rotate(12deg); }
-  30%      { transform: translate(calc(25% - 7px), calc(-25% - 9px)) rotate(12deg); }
-  65%      { transform: translate(calc(25% - 2px), calc(-25% - 15px)) rotate(12deg); }
-  85%      { transform: translate(calc(25% + 5px), calc(-25% - 5px)) rotate(12deg); }
+@keyframes mist-drift {
+  0%   { transform: translate3d(-4%, 0, 0); }
+  100% { transform: translate3d(5%, -2%, 0); }
 }
+
+/* Paper-craft illustrations */
+@keyframes ill-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+@keyframes ill-dash {
+  to { stroke-dashoffset: -16; }
+}
+
+@keyframes ill-draw {
+  0%        { stroke-dasharray: 520; stroke-dashoffset: 520; }
+  55%, 100% { stroke-dasharray: 520; stroke-dashoffset: 0; }
+}
+
+@keyframes ill-wave {
+  0%, 100% { opacity: var(--o, 0.9); }
+  50%      { opacity: calc(var(--o, 0.9) * 0.35); }
+}
+
+@keyframes ill-ripple {
+  0%   { transform: scale(0.55); opacity: 0.8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.cloud-near { animation: cloud-drift-near 60s ease-in-out infinite alternate; }
+.cloud-far  { animation: cloud-drift-far 90s ease-in-out infinite alternate; }
+.mist-drift { animation: mist-drift 45s ease-in-out infinite alternate; }
+
+.ill-float  { animation: ill-float 4.5s ease-in-out infinite; }
+.ill-dash   { stroke-dasharray: 3 5; animation: ill-dash 1.6s linear infinite; }
+.ill-draw   { animation: ill-draw 4s ease-in-out infinite; }
+.ill-wave   { animation: ill-wave 2.4s ease-in-out infinite; }
+.ill-ripple { animation: ill-ripple 3s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.ill-hover  { transform-origin: 200px 115px; transition: transform 0.5s ease; }
+.group:hover .ill-hover { transform: scale(1.03); }
+.ill-text   { font-family: var(--font-nunito), system-ui, sans-serif; font-weight: 800; fill: var(--ill-ink); }
 
 @keyframes boat-drift {
   0%   { transform: translate(0, 0) rotate(-2deg); }
@@ -62,7 +97,10 @@
 .star-twinkle { animation: star-twinkle var(--twinkle-duration, 3.5s) ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .boat-drift, .star-twinkle { animation: none; }
+  .boat-drift, .star-twinkle, .cloud-near, .cloud-far, .mist-drift,
+  .ill-float, .ill-dash, .ill-draw, .ill-wave, .ill-ripple { animation: none; }
+  .ill-dash { stroke-dasharray: 3 5; }
+  .ill-hover, .group:hover .ill-hover { transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -164,6 +202,25 @@
   --section-deep: #0f1b40;
   --logo-bg: #5b8fe8;
   --logo-fg: #c8e645;
+  /* Illustration (paper-craft) tokens — CONGBDAY: bright album palette */
+  --ill-bg-top: #7bb0f2;
+  --ill-bg-bottom: #3f6fd0;
+  --ill-glow: #c4dbfc;
+  --ill-pulse: #ffffff;
+  --ill-paper: #ffffff;
+  --ill-paper-shade: #dce8fb;
+  --ill-edge: #9fb6e0;
+  --ill-ink: #1b2e6e;
+  --ill-ink-2: #3a4f94;
+  --ill-accent: #ffe566;
+  --ill-a1: #c8e645;
+  --ill-a2: #f5b8cc;
+  --ill-a3: #ff8c42;
+  --ill-blue: #5b8fe8;
+  --ill-dust: #ffffff;
+  --ill-shadow: #12307f;
+  --ill-cloud-top: #ffffff;
+  --ill-cloud-bottom: #cfe0f8;
   --hero-role-gradient: linear-gradient(to right, #c8e645, #ffe566, #ffc9a3, #dce8fb, #fad0df, #c8e645);
   --secondary: oklch(0.81 0.07 245);
   --secondary-foreground: oklch(0.20 0.12 260);
@@ -217,6 +274,25 @@
   --section-deep: #08233f;
   --logo-bg: var(--congb812-navy-soft);
   --logo-fg: var(--congb812-sunflower);
+  /* Illustration tokens — CONGB812: sunflower is the single warm accent */
+  --ill-bg-top: #25527b;
+  --ill-bg-bottom: #0a2a4a;
+  --ill-glow: var(--congb812-blue);
+  --ill-pulse: var(--congb812-sunflower);
+  --ill-paper: var(--congb812-boat);
+  --ill-paper-shade: var(--congb812-boat-shade);
+  --ill-edge: #8ca6c6;
+  --ill-ink: var(--congb812-navy);
+  --ill-ink-2: var(--congb812-navy-soft);
+  --ill-accent: var(--congb812-sunflower);
+  --ill-a1: var(--congb812-blue);
+  --ill-a2: var(--congb812-sky);
+  --ill-a3: var(--congb812-sky-soft);
+  --ill-blue: var(--congb812-blue);
+  --ill-dust: var(--congb812-sky-soft);
+  --ill-shadow: #03101f;
+  --ill-cloud-top: #d2e4f9;
+  --ill-cloud-bottom: #5797cf;
   --hero-role-gradient: linear-gradient(to right, #f2c14e, #fbe3a1, #d2e4f9, #b4d0f5, #e3edf7, #f2c14e);
   --secondary: var(--congb812-blue);
   --secondary-foreground: #08233f;
