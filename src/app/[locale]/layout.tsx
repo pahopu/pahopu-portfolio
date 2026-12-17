@@ -37,6 +37,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "seo" });
+  const ogImage = `/${locale}/opengraph-image`;
   const ogLocale = OG_LOCALE[locale] ?? OG_LOCALE.en;
   const alternateLocales = routing.locales
     .filter((l) => l !== locale)
@@ -77,7 +78,7 @@ export async function generateMetadata({
       title: t("og_title"),
       description: t("og_description"),
       siteName: "pahopu",
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: t("og_title") }],
+      // og:image comes from [locale]/opengraph-image.tsx (the file convention takes precedence).
     },
 
     twitter: {
@@ -85,16 +86,17 @@ export async function generateMetadata({
       title: t("title"),
       description: t("twitter_description"),
       creator: "@pahopu",
-      images: ["/opengraph-image"],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: t("og_image_alt") }],
     },
 
+    // The .ico (sizes "any") comes first so browsers that handle SVG prefer the SVG below it;
+    // DynamicFavicon then swaps that SVG's href to follow the site theme.
     icons: {
       icon: [
+        { url: "/favicon.ico", sizes: "any" },
         { url: "/favicon.svg", type: "image/svg+xml" },
-        { url: "/icon", type: "image/png" },
       ],
-      shortcut: "/favicon.svg",
-      apple: "/icon",
+      apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
     },
 
     robots: {

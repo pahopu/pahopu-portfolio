@@ -4,7 +4,11 @@
     "og_title": "pahopu — Phạm Hoàng Phúc, Lập trình viên Front-End",
     "description": "Lập trình viên Front-End với hơn 2 năm kinh nghiệm xây dựng hệ thống ERP quy mô lớn và nền tảng y tế. Tốt nghiệp CNTT (GPA 9.14). Chuyên Vue 3 & React.",
     "og_description": "Hơn 2 năm xây dựng hệ thống ERP quy mô lớn và nền tảng y tế. Chuyên Vue 3 & React với nền tảng Khoa học Máy tính vững chắc.",
-    "twitter_description": "Hơn 2 năm xây dựng hệ thống ERP & nền tảng y tế. Chuyên Vue 3 & React. Tốt nghiệp CNTT (GPA 9.14)."
+    "twitter_description": "Hơn 2 năm xây dựng hệ thống ERP & nền tảng y tế. Chuyên Vue 3 & React. Tốt nghiệp CNTT (GPA 9.14).",
+    "og_image_alt": "Phạm Hoàng Phúc, Front-End Developer — chiếc thuyền giấy dưới trăng khuyết và những vì sao",
+    "og_image_name": "Phạm Hoàng Phúc",
+    "og_image_role": "Front-End Developer",
+    "og_image_proof": "Vue 3 / React · ERP, y tế, khả năng tiếp cận"
   },
   "nav": {
     "about": "Giới thiệu",

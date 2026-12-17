@@ -4,7 +4,11 @@
     "og_title": "pahopu — Pham Hoang Phuc, Front-End Developer",
     "description": "Front-End Developer with 2+ years building large-scale ERP systems and healthcare platforms. CS graduate (GPA 9.14). Vue 3 & React specialist.",
     "og_description": "2+ years building large-scale ERP systems and healthcare platforms. Vue 3 & React specialist with a strong CS foundation.",
-    "twitter_description": "2+ years building ERP systems & healthcare platforms. Vue 3 & React specialist. CS grad (GPA 9.14)."
+    "twitter_description": "2+ years building ERP systems & healthcare platforms. Vue 3 & React specialist. CS grad (GPA 9.14).",
+    "og_image_alt": "Pham Hoang Phuc, Front-End Developer — a paper boat under a crescent moon and stars",
+    "og_image_name": "Pham Hoang Phuc",
+    "og_image_role": "Front-End Developer",
+    "og_image_proof": "Vue 3 / React · ERP, healthcare, accessibility"
   },
   "nav": {
     "about": "About",
