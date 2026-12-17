@@ -49,7 +49,9 @@ type SceneProps = {
   dot?: string;
 };
 
-/** Full-bleed illustration frame + readable label chip (ink on paper: AA in both themes). */
+/** Illustration frame: full-bleed backdrop, the scene in a safe area that stops above a label band,
+    and the label chip (ink on paper: AA in both themes) bottom-LEFT in that band — clear of the art
+    and of the floating player pill, which docks bottom-right by default. */
 export const Scene = ({ children, kind, tech, dot = "var(--ill-accent)" }: SceneProps) => (
   <div className="select-none absolute inset-0 overflow-hidden group" style={{ background: "var(--ill-bg-bottom)" }}>
     <svg
@@ -58,19 +60,29 @@ export const Scene = ({ children, kind, tech, dot = "var(--ill-accent)" }: Scene
       className="absolute inset-0 w-full h-full"
       aria-hidden
       focusable="false"
+    >
+      <Backdrop />
+    </svg>
+    <svg
+      data-testid="project-art-scene"
+      viewBox="0 12 400 186"
+      preserveAspectRatio="xMidYMid meet"
+      className="absolute inset-x-0 top-0 w-full h-[calc(100%-3.25rem)]"
+      aria-hidden
+      focusable="false"
       fill="none"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <Backdrop />
       <g className="ill-hover">{children}</g>
     </svg>
     <div
-      className="absolute bottom-3 right-3 z-10 rounded-lg px-2.5 py-1 text-right shadow-md"
+      data-testid="project-art-chip"
+      className="absolute bottom-2 left-3 z-10 rounded-lg px-2.5 py-1 text-left shadow-md"
       style={{ background: "var(--ill-paper)", color: "var(--ill-ink)" }}
     >
-      <div className="text-xs font-mono uppercase tracking-widest" style={{ color: "var(--ill-ink-2)" }}>{kind}</div>
-      <div className="text-xs font-bold flex items-center gap-1.5 justify-end mt-0.5">
+      <div className="text-[11px] leading-4 font-mono uppercase tracking-wider" style={{ color: "var(--ill-ink-2)" }}>{kind}</div>
+      <div className="text-xs leading-4 font-bold flex items-center gap-1.5 mt-0.5">
         <span className="w-1.5 h-1.5 rounded-full" style={{ background: dot, boxShadow: "0 0 0 1px var(--ill-ink)" }} />
         {tech}
       </div>
