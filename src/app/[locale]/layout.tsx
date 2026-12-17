@@ -6,22 +6,25 @@ import { ScrollProgress } from "@/components/shared/scroll-progress";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Nunito, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import "../globals.css";
 
-const nunito = Nunito({
+// Self-hosted (OFL) so the build never depends on Google Fonts' CSS response.
+const nunito = localFont({
+  src: "../fonts/nunito-latin-vietnamese.woff2",
   variable: "--font-nunito",
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "200 1000",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "../fonts/geist-mono-latin.woff2",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: "100 900",
+  display: "swap",
 });
 
 const SITE_URL = "https://pahopu-portfolio.vercel.app";
