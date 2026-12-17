@@ -155,6 +155,8 @@ test.describe("contact", () => {
     const sent = await stubEmailJs(page);
     await page.clock.install(); // deterministic time: no real waiting, no flakiness on slow machines
     await page.goto("/en");
+    await page.waitForLoadState("networkidle");
+    await page.clock.pauseAt(new Date(Date.now() + 1000)); // freeze so a slow machine can't run past the 3 s window
     const form = await fillForm(page);
     await form.getByRole("button", { name: /Send Message/ }).click();
     await expect(form.getByText("Something went wrong")).toBeVisible();

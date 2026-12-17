@@ -82,7 +82,7 @@ test.describe("typing sequences", () => {
 
   test("keys typed into a form field do not trigger anything", async ({ page }) => {
     await open(page);
-    const field = page.locator("#contact input").first();
+    const field = page.locator('#contact input[name="user_name"]');
     await field.scrollIntoViewIfNeeded();
     await field.click();
     await page.keyboard.type("congb812");
