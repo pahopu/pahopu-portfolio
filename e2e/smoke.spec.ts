@@ -17,6 +17,15 @@ test.describe("smoke", () => {
     await expect(page).toHaveURL(/\/vi$/);
   });
 
+  test("academic project cards link to their public GitHub repos", async ({ page }) => {
+    await page.goto("/en");
+    for (const repo of ["CS336_ImageSearch_Project2", "SE102_SuperMarioBros3"]) {
+      const link = page.locator(`a[href="https://github.com/pahopu/${repo}"]`);
+      await expect(link).toHaveCount(1);
+      await expect(link).toHaveAttribute("target", "_blank");
+    }
+  });
+
   test("sitemap and robots are served", async ({ page }) => {
     const sitemap = await page.request.get("/sitemap.xml");
     expect(sitemap.ok()).toBeTruthy();

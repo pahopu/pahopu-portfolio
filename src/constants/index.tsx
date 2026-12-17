@@ -52,7 +52,7 @@ export const PROJECTS = [
     id: "carelink",
     title: "CareLink — Healthcare Platform",
     description:
-      "A multi-portal healthcare platform with 3 Vue 3 applications (Admin, Doctor, Provider) for managing providers, patients, appointments, and clinical data. Built for Spring Knowledge Global.",
+      "A B2B healthcare SaaS with 3 Vue 3 portals (Admin, Provider, Doctor) for managing providers, appointments, and clinical data. Staff-facing only; there is no patient app. Built for Spring Knowledge Global.",
     image: "",
     tags: ["Vue 3", "TypeScript", "Vuetify 3", "UnoCSS", "Pinia", "AG Grid", "Firebase", "CASL"],
     links: { demo: null, github: null },
@@ -189,14 +189,14 @@ export const PROJECTS = [
     id: "uv-portal",
     title: "Uni-Voice — Accessible Utility Portal for Blind Users",
     description:
-      "A voice-first web portal embedded in a mobile app, letting blind and low-vision users hear their utility usage, payments and notices. Built for Spring Knowledge Global.",
+      "A voice-first web portal inside a blind-user mobile app (WebView) for a water-utility partner: users hear their water usage, payments and notices. Tested with screen readers; not yet released. Built for Spring Knowledge Global.",
     image: "",
     tags: ["Vue 3", "TypeScript", "Vite", "Pinia", "WebView bridge", "Amazon Polly", "VoiceOver / TalkBack", "Vitest", "AWS Amplify"],
     links: { demo: null, github: null },
     achievements: [
-      "Built a 20-screen portal with automatic read-aloud, a JavaScript bridge to the native app (speech, back, stay-logged-in) and screen-reader focus handling on iOS and Android.",
+      "Built a voice-first portal with automatic read-aloud, a JavaScript bridge to the native app (speech, back, stay-logged-in) and screen-reader focus handling on iOS and Android; checked 20 screens against real partner data.",
       "Designed the read-aloud text pipeline: sentence splitting and piece merging so a 25,000-character notice and long legal texts fit the speech API limits (27 and about 11 pieces instead of thousands and about 107).",
-      "Fixed platform-specific accessibility bugs (VoiceOver swipe order, Android focus stopping speech) and shipped with 800+ automated tests across dev and staging.",
+      "Fixed platform-specific accessibility bugs (VoiceOver swipe order, Android focus stopping speech) found while testing on Android TalkBack and iPhone VoiceOver, with 800+ automated tests across dev and staging.",
     ],
     featured: false,
     caseStudy: {
@@ -207,7 +207,7 @@ export const PROJECTS = [
         solution:
           "A Vue 3 portal in a WebView that builds the spoken text from the data, talks to the app through a small message bridge, manages screen-reader focus on both platforms, and cuts long texts into sentence pieces within the service limits.",
         impact:
-          "Delivered a tested, screen-reader-first portal through dev and staging; long-form content that previously failed with a read error now reads.",
+          "Built and tested a screen-reader-first portal on dev and staging, with Android TalkBack and iPhone VoiceOver; long-form content that previously failed with a read error now reads. The blind-user entry point is not released yet.",
       },
       diagram: {
         type: "pipeline" as const,
@@ -227,13 +227,13 @@ export const PROJECTS = [
           icon: "Users",
           star: {
             situation: "Focus order, silent areas and overlapping voices behaved differently on iOS and Android, so users lost their place or heard two voices at once.",
-            task: "Make every screen usable by VoiceOver and TalkBack without a visual cue.",
+            task: "Make every screen usable by VoiceOver and TalkBack without a visual cue, using a 28-item WebView checklist.",
             action: [
               "Focus control: a focus gate and refocus rules after page changes, forms and errors.",
               "Reading control: stop and resume rules tied to screen-reader state, so reading continues when the screen reader is off.",
               "Forms and errors: error messages read once, in order, with the cursor kept in the field.",
             ],
-            result: "Fixed the swipe-order and focus-stop problems found in testing on both phones.",
+            result: "Narrowed the checklist to the 20 applicable items and verified them on Android TalkBack and iPhone VoiceOver; fixed the swipe-order and focus-stop problems found in testing.",
           },
         },
         {
@@ -574,12 +574,12 @@ export const SKILLS = [
 export const EXPERIENCE = [
   {
     company: "Spring Knowledge Global",
-    role: "Frontend Developer",
+    role: "Front-End Developer",
     period: "Mar 2026 – Present",
     current: true,
     highlights: [
-      "Built CareLink — a healthcare platform with 3 Vue 3 portals (Admin, Doctor, Provider) featuring Statistics Dashboards, Provider management, and smart PDF/Excel export pipelines.",
-      "Built an accessible, voice-first utility portal (Vue 3, WebView bridge, Amazon Polly) for blind users, with screen-reader focus handling on iOS and Android.",
+      "Built CareLink — a B2B healthcare SaaS with 3 Vue 3 portals (Admin, Provider, Doctor) featuring Statistics Dashboards, Provider management, and smart PDF/Excel export pipelines.",
+      "Built a voice-first water-utility portal (Vue 3, WebView bridge, Amazon Polly) for the blind-user mobile app, with screen-reader focus handling on iOS and Android; tested with Android TalkBack and iPhone VoiceOver (28-item checklist narrowed to 20 applicable items, 20 screens checked with real partner data).",
       "Designed a long-text read-aloud pipeline that made 25,000-character notices and legal texts readable within speech-API limits.",
       "Extended two admin web apps (WebView entry points, per-app visibility, dictionaries) and maintained a hazard-map admin system (1,000+ commits).",
       "Led the MedLink → CareLink rebrand across all 3 portals including i18n, dark mode, and shared component updates.",
@@ -587,7 +587,7 @@ export const EXPERIENCE = [
   },
   {
     company: "DVA Holdings",
-    role: "Frontend Developer",
+    role: "Front-End Developer",
     period: "May 2024 – Feb 2026",
     current: false,
     highlights: [

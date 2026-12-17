@@ -106,17 +106,17 @@
   "project_content": {
     "uv-portal": {
       "title": "Uni-Voice — Cổng thông tin tiện ích bằng giọng nói cho người khiếm thị",
-      "description": "Cổng web ưu tiên giọng nói nhúng trong ứng dụng di động, giúp người khiếm thị nghe mức sử dụng, thanh toán và thông báo. Xây dựng cho Spring Knowledge Global.",
+      "description": "Cổng web ưu tiên giọng nói nhúng trong ứng dụng di động cho người khiếm thị (WebView), dành cho đối tác ngành nước: người dùng nghe mức sử dụng nước, thanh toán và thông báo. Đã kiểm thử bằng screen reader; chưa phát hành. Xây dựng cho Spring Knowledge Global.",
       "achievements": [
-        "20 màn hình với đọc tự động, JavaScript bridge với app và xử lý focus cho screen reader trên iOS và Android.",
+        "Cổng ưu tiên giọng nói với đọc tự động, JavaScript bridge với app và xử lý focus cho screen reader trên iOS và Android; đã kiểm tra 20 màn hình với dữ liệu thật của đối tác.",
         "Thiết kế quy trình đọc văn bản dài để thông báo 25.000 ký tự và điều khoản đọc được trong giới hạn của dịch vụ giọng nói (27 và khoảng 11 đoạn thay vì hàng nghìn và khoảng 107).",
-        "Sửa lỗi riêng từng nền tảng (thứ tự vuốt VoiceOver, focus trên Android) và giao với hơn 800 test tự động trên dev và staging."
+        "Sửa lỗi riêng từng nền tảng (thứ tự vuốt VoiceOver, focus trên Android) phát hiện khi test trên Android TalkBack và iPhone VoiceOver, kèm hơn 800 test tự động trên dev và staging."
       ],
       "caseStudy": {
         "overview": {
           "challenge": "Người khiếm thị cần kiểm tra mức dùng nước, thanh toán và thông báo ngay trong ứng dụng họ đã quen dùng, không cần giao diện hình ảnh, trong khi dịch vụ giọng nói giới hạn lượng văn bản có thể đọc trong một lần.",
           "solution": "Cổng Vue 3 chạy trong WebView, tạo văn bản đọc từ dữ liệu, giao tiếp với app qua một message bridge nhỏ, quản lý focus của screen reader trên cả hai nền tảng và cắt văn bản dài thành các đoạn câu nằm trong giới hạn của dịch vụ.",
-          "impact": "Giao một cổng ưu tiên screen reader đã được kiểm thử qua dev và staging; nội dung dài trước đây báo lỗi đọc nay đã đọc được."
+          "impact": "Xây dựng và kiểm thử một cổng ưu tiên screen reader trên dev và staging, với Android TalkBack và iPhone VoiceOver; nội dung dài trước đây báo lỗi đọc nay đã đọc được. Lối vào cho người khiếm thị chưa được phát hành."
         },
         "diagram": {
           "title": "Quy trình đọc tự động (read-aloud)",
@@ -133,13 +133,13 @@
             "name": "UI ưu tiên Screen Reader",
             "star": {
               "situation": "Thứ tự focus, vùng im lặng và giọng đọc chồng nhau hoạt động khác nhau trên iOS và Android, khiến người dùng mất vị trí hoặc nghe hai giọng cùng lúc.",
-              "task": "Làm cho mọi màn hình dùng được bằng VoiceOver và TalkBack mà không cần tín hiệu hình ảnh.",
+              "task": "Làm cho mọi màn hình dùng được bằng VoiceOver và TalkBack mà không cần tín hiệu hình ảnh, dựa trên checklist WebView 28 mục.",
               "action": [
                 "Điều khiển focus: focus gate và quy tắc focus lại sau khi chuyển trang, nhập form và báo lỗi.",
                 "Điều khiển việc đọc: quy tắc dừng và tiếp tục gắn với trạng thái screen reader, để việc đọc vẫn tiếp tục khi screen reader tắt.",
                 "Form và lỗi: thông báo lỗi được đọc một lần, đúng thứ tự, con trỏ giữ nguyên trong ô nhập."
               ],
-              "result": "Đã sửa các lỗi thứ tự vuốt và lỗi focus làm dừng giọng đọc, phát hiện khi test trên cả iOS và Android."
+              "result": "Rút checklist còn 20 mục áp dụng được và kiểm chứng trên Android TalkBack và iPhone VoiceOver; đã sửa các lỗi thứ tự vuốt và lỗi focus làm dừng giọng đọc phát hiện khi test."
             }
           },
           {
@@ -174,7 +174,7 @@
     },
     "carelink": {
       "title": "CareLink — Nền tảng chăm sóc sức khoẻ",
-      "description": "Nền tảng y tế đa cổng gồm 3 ứng dụng Vue 3 (Admin, Doctor, Provider) để quản lý provider, bệnh nhân, lịch hẹn và dữ liệu lâm sàng. Xây dựng cho Spring Knowledge Global.",
+      "description": "SaaS y tế B2B với 3 cổng Vue 3 (Admin, Provider, Doctor) để quản lý provider, lịch hẹn và dữ liệu lâm sàng. Chỉ dành cho nhân sự, không có ứng dụng cho bệnh nhân. Xây dựng cho Spring Knowledge Global.",
       "achievements": [
         "Statistics Dashboard trên 3 cổng — KPI, biểu đồ xu hướng, tính hoa hồng và xuất PDF/Excel thông minh với tự động ngắt trang.",
         "Quản lý Provider/Facility end-to-end với tích hợp Google Maps, tải file lên và phân quyền theo vai trò bằng CASL.",
@@ -484,8 +484,8 @@
   "experience_content": {
     "spring-knowledge-global": {
       "highlights": {
-        "0": "Xây dựng CareLink — nền tảng chăm sóc sức khoẻ với 3 cổng Vue 3 (Admin, Doctor, Provider) gồm Statistics Dashboard, quản lý Provider và pipeline xuất PDF/Excel thông minh.",
-        "1": "Xây dựng cổng thông tin tiện ích ưu tiên giọng nói và dễ tiếp cận (Vue 3, WebView bridge, Amazon Polly) cho người khiếm thị, với xử lý focus cho screen reader trên iOS và Android.",
+        "0": "Xây dựng CareLink — SaaS y tế B2B với 3 cổng Vue 3 (Admin, Provider, Doctor) gồm Statistics Dashboard, quản lý Provider và pipeline xuất PDF/Excel thông minh.",
+        "1": "Xây dựng cổng thông tin ngành nước ưu tiên giọng nói (Vue 3, WebView bridge, Amazon Polly) cho ứng dụng di động của người khiếm thị, với xử lý focus cho screen reader trên iOS và Android; đã kiểm thử bằng Android TalkBack và iPhone VoiceOver (checklist 28 mục rút còn 20 mục áp dụng, 20 màn hình kiểm tra với dữ liệu thật của đối tác).",
         "2": "Thiết kế quy trình đọc văn bản dài giúp thông báo 25.000 ký tự và điều khoản pháp lý đọc được trong giới hạn của speech API.",
         "3": "Mở rộng hai web app quản trị (điểm vào WebView, hiển thị theo từng app, từ điển) và duy trì hệ thống quản trị bản đồ hiểm hoạ (hơn 1.000 commit).",
         "4": "Dẫn dắt việc đổi thương hiệu MedLink → CareLink trên cả 3 cổng, bao gồm i18n, dark mode và cập nhật các component dùng chung."

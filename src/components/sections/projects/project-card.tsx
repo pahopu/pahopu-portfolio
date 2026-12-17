@@ -131,7 +131,7 @@ export const ProjectCard = ({ project: sourceProject, index }: ProjectCardProps)
           <div className="flex flex-wrap gap-3 w-full pt-4 border-t">
             {/* GitHub */}
             {project.links.github && (
-              <Link href={project.links.github} target="_blank">
+              <Link href={project.links.github} target="_blank" rel="noopener noreferrer">
                 <Button variant="outline" size="sm" className="gap-2">
                   <Github className="h-4 w-4" /> {t("code")}
                 </Button>
