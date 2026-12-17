@@ -5,7 +5,8 @@ import { StarDeco } from "@/components/shared/album-star";
 import { getCv } from "@/lib/cv";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useTheme } from "next-themes";
+import { useEffect, useRef, useState } from "react";
 
 import { ModeToggle } from "@/components/shared/mode-toggle";
 import { Button } from "@/components/ui/button";
@@ -18,9 +19,8 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { NAV_LINKS } from "@/constants";
+import { PALETTES, spawnDecoStar, toEffectTheme } from "@/lib/easter-egg-fx";
 import { cn, prefersReducedMotion } from "@/lib/utils";
-
-const TRAIL_COLORS = ["#C8E645", "#FFE566", "#5B8FE8", "#F5B8CC", "#FF8C42"];
 
 // Logo badge: always shows a star, colors transition smoothly with the theme
 const LogoBadge = () => (
@@ -51,47 +51,39 @@ export const Navbar = () => {
 
   const t = useTranslations("nav");
 
+  // Star colours follow the active theme, read when each star is spawned
+  const { resolvedTheme } = useTheme();
+  const themeRef = useRef(toEffectTheme(resolvedTheme));
+  useEffect(() => {
+    themeRef.current = toEffectTheme(resolvedTheme);
+  }, [resolvedTheme]);
+  const starColor = () => {
+    const colors = PALETTES[themeRef.current];
+    return colors[Math.floor(Math.random() * colors.length)];
+  };
 
   const switchLocale = () => {
     const next = locale === "en" ? "vi" : "en";
     window.location.href = `/${next}`;
   };
 
-  const handleLogoClick = async (e: React.MouseEvent) => {
+  const handleLogoClick = (e: React.MouseEvent) => {
     e.preventDefault();
     const clickX = e.clientX;
     const clickY = e.clientY;
     const reduceMotion = prefersReducedMotion();
 
-    // iOS 13+ requires explicit permission requests from a user gesture (for shake easter egg)
-    type PermissionableEvent = { requestPermission?: () => Promise<string> };
-    if (typeof DeviceMotionEvent !== "undefined" &&
-        typeof (DeviceMotionEvent as unknown as PermissionableEvent).requestPermission === "function") {
-      try { await (DeviceMotionEvent as unknown as Required<PermissionableEvent>).requestPermission(); } catch { /* denied */ }
-    }
-    if (typeof DeviceOrientationEvent !== "undefined" &&
-        typeof (DeviceOrientationEvent as unknown as PermissionableEvent).requestPermission === "function") {
-      try { await (DeviceOrientationEvent as unknown as Required<PermissionableEvent>).requestPermission(); } catch { /* denied */ }
-    }
-
     if (!reduceMotion) {
       for (let i = 0; i < 10; i++) {
         setTimeout(() => {
-          const star = document.createElement("span");
-          star.textContent = "★";
-          const color = TRAIL_COLORS[Math.floor(Math.random() * TRAIL_COLORS.length)];
-          const size = 10 + Math.random() * 14;
-          const x = clickX + (Math.random() - 0.5) * 60;
-          const y = clickY + (Math.random() - 0.5) * 30;
-          star.style.cssText = `
-            position:fixed;left:${x}px;top:${y}px;
-            pointer-events:none;z-index:40;font-size:${size}px;color:${color};
-            transform:translate(-50%,-50%);
-            animation:cursor-star 0.75s ease-out forwards;
-            user-select:none;line-height:1;
-          `;
-          document.body.appendChild(star);
-          setTimeout(() => star.remove(), 750);
+          spawnDecoStar({
+            x: clickX + (Math.random() - 0.5) * 60,
+            y: clickY + (Math.random() - 0.5) * 30,
+            size: 10 + Math.random() * 14,
+            color: starColor(),
+            animation: "cursor-star 0.75s ease-out forwards",
+            ttl: 750,
+          });
         }, i * 25);
       }
     }
@@ -128,19 +120,14 @@ export const Navbar = () => {
       const now = Date.now();
       if (now - lastTime < 55) return;
       lastTime = now;
-      const star = document.createElement("span");
-      star.textContent = "★";
-      const color = TRAIL_COLORS[Math.floor(Math.random() * TRAIL_COLORS.length)];
-      const size = 10 + Math.random() * 12;
-      star.style.cssText = `
-        position:fixed;left:${x}px;top:${y}px;
-        pointer-events:none;z-index:40;font-size:${size}px;color:${color};
-        transform:translate(-50%,-50%);
-        animation:cursor-star 0.75s ease-out forwards;
-        user-select:none;line-height:1;
-      `;
-      document.body.appendChild(star);
-      setTimeout(() => star.remove(), 750);
+      spawnDecoStar({
+        x,
+        y,
+        size: 10 + Math.random() * 12,
+        color: starColor(),
+        animation: "cursor-star 0.75s ease-out forwards",
+        ttl: 750,
+      });
     };
 
     const mouseHandler = (e: MouseEvent) => spawnStar(e.clientX, e.clientY);
@@ -163,23 +150,16 @@ export const Navbar = () => {
       const count = 5;
       for (let i = 0; i < count; i++) {
         setTimeout(() => {
-          const star = document.createElement("span");
-          star.textContent = "★";
-          const color = TRAIL_COLORS[Math.floor(Math.random() * TRAIL_COLORS.length)];
-          const size = 8 + Math.random() * 8;
           const angle = (i / count) * Math.PI * 2 + Math.random() * 0.5;
           const radius = 14 + Math.random() * 16;
-          const x = e.clientX + Math.cos(angle) * radius;
-          const y = e.clientY + Math.sin(angle) * radius;
-          star.style.cssText = `
-            position:fixed;left:${x}px;top:${y}px;
-            pointer-events:none;z-index:40;font-size:${size}px;color:${color};
-            transform:translate(-50%,-50%);
-            animation:cursor-star 0.55s ease-out forwards;
-            user-select:none;line-height:1;
-          `;
-          document.body.appendChild(star);
-          setTimeout(() => star.remove(), 600);
+          spawnDecoStar({
+            x: e.clientX + Math.cos(angle) * radius,
+            y: e.clientY + Math.sin(angle) * radius,
+            size: 8 + Math.random() * 8,
+            color: starColor(),
+            animation: "cursor-star 0.55s ease-out forwards",
+            ttl: 600,
+          });
         }, i * 35);
       }
     };
@@ -187,7 +167,8 @@ export const Navbar = () => {
     return () => window.removeEventListener("click", handleClick);
   }, []);
 
-  /* Shake-to-burst easter egg (mobile) */
+  /* Shake-to-burst easter egg (mobile). Browsers that gate motion sensors behind a permission
+     prompt (iOS) simply never fire `devicemotion` here, and we never ask: it works where it works. */
   useEffect(() => {
     let prev = { x: 0, y: 0, z: 0 };
     let lastBurst = 0;
@@ -206,21 +187,15 @@ export const Navbar = () => {
         const count = 22;
         for (let i = 0; i < count; i++) {
           setTimeout(() => {
-            const star = document.createElement("span");
-            star.textContent = "★";
-            const color = TRAIL_COLORS[Math.floor(Math.random() * TRAIL_COLORS.length)];
-            const size = 14 + Math.random() * 18;
-            const x = 10 + Math.random() * (window.innerWidth - 20);
-            const y = 10 + Math.random() * (window.innerHeight - 20);
-            star.style.cssText = `
-              position:fixed;left:${x}px;top:${y}px;
-              pointer-events:none;z-index:41;font-size:${size}px;color:${color};
-              transform:translate(-50%,-50%);
-              animation:cursor-star 1s ease-out forwards;
-              user-select:none;line-height:1;
-            `;
-            document.body.appendChild(star);
-            setTimeout(() => star.remove(), 1000);
+            spawnDecoStar({
+              x: 10 + Math.random() * (window.innerWidth - 20),
+              y: 10 + Math.random() * (window.innerHeight - 20),
+              size: 14 + Math.random() * 18,
+              color: starColor(),
+              animation: "cursor-star 1s ease-out forwards",
+              ttl: 1000,
+              zIndex: 41,
+            });
           }, Math.random() * 350);
         }
       }

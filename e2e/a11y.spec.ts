@@ -48,6 +48,23 @@ for (const scheme of ["light", "dark"] as const) {
       });
     }
 
+    for (const path of ["/en", "/vi"]) {
+      test(`${path} easter-egg toast has no violations (own theme's sequence)`, async ({ page }) => {
+        await page.goto(path);
+        await page.waitForLoadState("networkidle");
+        await expect(page.getByRole("status")).toBeAttached();
+        await page.keyboard.type(scheme === "dark" ? "congb812" : "congbday");
+        await expect(page.getByRole("status")).not.toHaveText("");
+        await audit(page);
+        // the other sequence flips the theme; the toast must stay readable there too
+        await page.keyboard.type(scheme === "dark" ? "congbday" : "congb812");
+        await expect
+          .poll(() => page.locator("html").evaluate((el) => el.classList.contains("dark")))
+          .toBe(scheme !== "dark");
+        await audit(page);
+      });
+    }
+
     test("player loading skeleton and timeout fallback have no violations", async ({ page }) => {
       await page.clock.install();
       await page.route("https://open.spotify.com/**", () => { /* never answers */ });

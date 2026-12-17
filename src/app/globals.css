@@ -28,6 +28,45 @@
   100% { transform: translateY(calc(-100vh - 40px)) rotate(var(--end-r, 45deg)); opacity: 0; }
 }
 
+/* CONGB812 easter-egg effects: fireflies, a paper boat and a shooting star (all compositor-only) */
+@keyframes firefly-rise {
+  0%   { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+  15%  { opacity: 1; }
+  50%  { transform: translate3d(var(--sway, 12px), calc(var(--rise, -50vh) * 0.5), 0) scale(1); opacity: 0.55; }
+  70%  { opacity: 1; }
+  100% { transform: translate3d(calc(var(--sway, 12px) * -1), var(--rise, -50vh), 0) scale(0.7); opacity: 0; }
+}
+
+@keyframes boat-sail {
+  from { transform: translate3d(-100%, 0, 0); }
+  to   { transform: translate3d(100vw, 0, 0); }
+}
+
+@keyframes boat-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-7px) rotate(2deg); }
+}
+
+@keyframes shooting-star {
+  0%   { transform: translate3d(0, 0, 0) rotate(20deg); opacity: 0; }
+  12%  { opacity: 1; }
+  100% { transform: translate3d(80vw, calc(80vw * 0.364), 0) rotate(20deg); opacity: 0; }
+}
+
+.fx-boat {
+  position: fixed; left: 0; bottom: 14vh; z-index: 40; pointer-events: none;
+  animation: boat-sail 20s linear forwards; will-change: transform;
+}
+.fx-boat-bob { animation: boat-bob 3.2s ease-in-out infinite; }
+
+.fx-shooting-star {
+  position: fixed; left: 4vw; top: 9vh; z-index: 40; pointer-events: none;
+  width: 140px; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, transparent, #B4D0F5 65%, #F2C14E);
+  box-shadow: 0 0 10px 1px rgba(242, 193, 78, 0.55);
+  animation: shooting-star 1.3s ease-out forwards; will-change: transform, opacity;
+}
+
 /* Parallax drift: far layers are slower and smaller than near ones */
 @keyframes cloud-drift-near {
   0%   { transform: translate3d(-12px, 0, 0); }
@@ -121,7 +160,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .boat-drift, .plane-drift, .balloon-sway, .sun-spin, .skeleton, .star-twinkle, .cloud-near, .cloud-far, .mist-drift,
-  .ill-float, .ill-dash, .ill-draw, .ill-wave, .ill-ripple { animation: none; }
+  .ill-float, .ill-dash, .ill-draw, .ill-wave, .ill-ripple, .fx-boat, .fx-boat-bob, .fx-shooting-star { animation: none; }
   .ill-dash { stroke-dasharray: 3 5; }
   .ill-hover, .group:hover .ill-hover { transform: none; }
 }

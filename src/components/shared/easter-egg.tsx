@@ -1,150 +1,198 @@
 "use client";
 
+import { PaperBoat } from "@/components/shared/paper-boat";
+import { StarDeco } from "@/components/shared/album-star";
 import { useKonamiCode } from "@/hooks/use-konami-code";
 import { useTypingSequence } from "@/hooks/use-typing-sequence";
+import {
+  type EffectTheme,
+  clearIdleParticles,
+  fireConfetti,
+  spawnIdleParticle,
+  toEffectTheme,
+} from "@/lib/easter-egg-fx";
 import { prefersReducedMotion } from "@/lib/utils";
-import confetti from "canvas-confetti";
-import { useEffect, useRef } from "react";
+import { useTranslations } from "next-intl";
+import { useTheme } from "next-themes";
+import { useCallback, useEffect, useRef, useState } from "react";
 
-const CONGBDAY_COLORS = ["#C8E645", "#FFE566", "#5B8FE8", "#F5B8CC", "#FF8C42"];
-const STAR_INTERVAL_MS = 200;
+/** Idle screensaver: starts after this long with no input at all. */
+const IDLE_MS = 13_000;
+/** One star / firefly per tick. */
+const SPAWN_INTERVAL_MS = 900;
+/** In the dark theme a paper boat sails across at the start and then about every 20 s. */
+const BOAT_EVERY_TICKS = 22;
+const BOAT_SAIL_MS = 20_000;
 
-function fireConfetti() {
-  confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 }, colors: CONGBDAY_COLORS });
-  setTimeout(() => {
-    confetti({ particleCount: 80, angle: 60, spread: 55, origin: { x: 0, y: 0.65 }, colors: CONGBDAY_COLORS });
-    confetti({ particleCount: 80, angle: 120, spread: 55, origin: { x: 1, y: 0.65 }, colors: CONGBDAY_COLORS });
-  }, 300);
-}
+// Any of these means someone is here: stop the screensaver and re-arm the idle timer.
+const ACTIVITY_EVENTS = [
+  "mousemove",
+  "mousedown",
+  "pointerdown",
+  "keydown",
+  "touchstart",
+  "touchmove",
+  "wheel",
+  "scroll",
+] as const;
 
-function spawnIdleStar() {
-  const el = document.createElement("span");
-  el.className = "idle-star";
-  el.textContent = "★";
-  const size = 12 + Math.random() * 16;
-  const x = Math.random() * window.innerWidth;
-  const duration = 3 + Math.random() * 1.5;
-  const color = CONGBDAY_COLORS[Math.floor(Math.random() * CONGBDAY_COLORS.length)];
-  const startR = Math.round(Math.random() * 120 - 60);
-  const endR = startR + Math.round((Math.random() < 0.5 ? 1 : -1) * (90 + Math.random() * 270));
-  el.style.cssText = `
-    position:fixed;left:${x}px;bottom:-20px;font-size:${size}px;
-    color:${color};z-index:40;user-select:none;cursor:default;
-    --start-r:${startR}deg;--end-r:${endR}deg;
-    animation:star-drift-up ${duration}s ease-out forwards;
-  `;
-  let burst = false;
-  const triggerBurst = () => {
-    if (burst) return;
-    burst = true;
-    const rect = el.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    el.remove();
-    const count = 12;
-    for (let i = 0; i < count; i++) {
-      const mini = document.createElement("span");
-      mini.textContent = "★";
-      const color = CONGBDAY_COLORS[Math.floor(Math.random() * CONGBDAY_COLORS.length)];
-      const miniSize = 9 + Math.random() * 10;
-      const angle = (i / count) * Math.PI * 2 + Math.random() * 0.3;
-      const distance = 28 + Math.random() * 32;
-      const tx = Math.cos(angle) * distance;
-      const ty = Math.sin(angle) * distance;
-      mini.style.cssText = `
-        position:fixed;left:${cx}px;top:${cy}px;
-        font-size:${miniSize}px;color:${color};
-        pointer-events:none;z-index:41;user-select:none;
-        transform:translate(-50%,-50%);
-      `;
-      document.body.appendChild(mini);
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          mini.style.transition = "transform 0.4s ease-out, opacity 0.35s ease-out 0.05s";
-          mini.style.transform = `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(0)`;
-          mini.style.opacity = "0";
-        });
-      });
-      setTimeout(() => mini.remove(), 500);
-    }
-  };
-  el.addEventListener("mouseenter", triggerBurst, { once: true });
-  el.addEventListener("touchstart", triggerBurst, { once: true, passive: true });
-  document.body.appendChild(el);
-  setTimeout(() => el.remove(), (duration + 0.5) * 1000);
-}
+// Case-study dialog (Radix), mobile menu sheet, and the open Spotify panel
+const BLOCKING_UI = '[role="dialog"], [data-player-panel]:not([hidden])';
+
+const isScreensaverPaused = () =>
+  document.hidden || document.querySelector(BLOCKING_UI) !== null;
+
+type EggKind = "konami" | "congbday" | "congb812";
 
 export const EasterEgg = () => {
-  const { triggered: konamiTriggered } = useKonamiCode();
-  const congbdayTriggered = useTypingSequence("congbday");
-  const idleTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const spawnIntervalRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
+  const t = useTranslations("easter_egg");
+  const { resolvedTheme, setTheme } = useTheme();
+  const [boatKey, setBoatKey] = useState<number | null>(null);
+  const [shootKey, setShootKey] = useState<number | null>(null);
 
+  // Effects read the theme when they fire, not when they were scheduled
+  const themeRef = useRef<EffectTheme>("light");
+  const boatUntilRef = useRef(0);
   useEffect(() => {
-    if (!konamiTriggered) return;
-    fireConfetti();
-  }, [konamiTriggered]);
+    themeRef.current = toEffectTheme(resolvedTheme);
+  }, [resolvedTheme]);
 
-  useEffect(() => {
-    if (!congbdayTriggered) return;
-    fireConfetti();
-    setTimeout(fireConfetti, 700);
-  }, [congbdayTriggered]);
+  const sailBoat = useCallback((force = false) => {
+    if (prefersReducedMotion()) return;
+    const now = Date.now();
+    if (!force && now < boatUntilRef.current) return;
+    boatUntilRef.current = now + BOAT_SAIL_MS;
+    setBoatKey(now);
+  }, []);
+
+  /** Confetti for every theme; the dark one adds a shooting star and a boat. */
+  const play = useCallback(
+    (theme: EffectTheme) => {
+      fireConfetti(theme);
+      if (theme === "dark" && !prefersReducedMotion()) {
+        setShootKey(Date.now());
+        sailBoat(true);
+      }
+    },
+    [sailBoat],
+  );
+
+  const konami = useKonamiCode(() => play(themeRef.current));
+  const congbday = useTypingSequence("congbday", () => {
+    setTheme("light");
+    play("light");
+  });
+  const congb812 = useTypingSequence("congb812", () => {
+    setTheme("dark");
+    play("dark");
+  });
 
   // Idle screensaver
   useEffect(() => {
-    const idleMs = "ontouchstart" in window ? 3_000 : 5_000;
+    let idleTimer: ReturnType<typeof setTimeout> | undefined;
+    let spawnTimer: ReturnType<typeof setInterval> | undefined;
+    let ticks = 0;
 
-    const startSpawning = () => {
-      clearInterval(spawnIntervalRef.current);
-      if (prefersReducedMotion()) return;
-      for (let i = 0; i < 5; i++) setTimeout(spawnIdleStar, i * 80);
-      spawnIntervalRef.current = setInterval(spawnIdleStar, STAR_INTERVAL_MS);
+    const tick = () => {
+      if (prefersReducedMotion() || isScreensaverPaused()) return;
+      const theme = themeRef.current;
+      spawnIdleParticle(theme);
+      if (theme === "dark" && ticks % BOAT_EVERY_TICKS === 0) sailBoat();
+      ticks++;
     };
 
-    const stopSpawning = () => {
-      clearInterval(spawnIntervalRef.current);
-      // Let existing stars float away naturally — no forced removal
+    const start = () => {
+      if (prefersReducedMotion()) return;
+      ticks = 0;
+      clearInterval(spawnTimer);
+      tick();
+      spawnTimer = setInterval(tick, SPAWN_INTERVAL_MS);
+    };
+
+    const stop = () => {
+      clearInterval(spawnTimer);
+      spawnTimer = undefined;
+      // Particles already in flight finish their own animation and remove themselves
     };
 
     const resetIdle = () => {
-      stopSpawning();
-      clearTimeout(idleTimerRef.current);
-      idleTimerRef.current = setTimeout(startSpawning, idleMs);
+      stop();
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(start, IDLE_MS);
     };
 
-    // Only scroll resets the idle timer — mouse movement and taps do not
-    window.addEventListener("scroll", resetIdle, { passive: true });
+    const onVisibility = () => {
+      if (document.hidden) {
+        stop();
+        clearTimeout(idleTimer);
+      } else {
+        resetIdle();
+      }
+    };
+
+    const listenerOptions = { passive: true, capture: true } as const;
+    ACTIVITY_EVENTS.forEach((type) => window.addEventListener(type, resetIdle, listenerOptions));
+    document.addEventListener("visibilitychange", onVisibility);
     resetIdle();
 
     return () => {
-      stopSpawning();
-      clearTimeout(idleTimerRef.current);
-      window.removeEventListener("scroll", resetIdle);
+      stop();
+      clearTimeout(idleTimer);
+      ACTIVITY_EVENTS.forEach((type) => window.removeEventListener(type, resetIdle, listenerOptions));
+      document.removeEventListener("visibilitychange", onVisibility);
+      clearIdleParticles();
     };
-  }, []);
+  }, [sailBoat]);
 
-  if (!konamiTriggered && !congbdayTriggered) return null;
-
-  const isCongbday = congbdayTriggered;
+  // If two activations overlap, CONGB812 shows first, then CONGBDAY, then Konami
+  const active: EggKind | null = congb812 ? "congb812" : congbday ? "congbday" : konami.triggered ? "konami" : null;
 
   return (
-    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[9999] animate-in fade-in slide-in-from-bottom-4 duration-300">
-      <div className="px-5 py-3 rounded-2xl bg-card border border-primary/30 shadow-lg text-sm font-semibold text-foreground flex items-center gap-2 whitespace-nowrap">
-        {isCongbday ? (
-          <>
-            <span>🎵</span>
-            <span>CONGBDAY mode activated! / Chế độ CONGBDAY đã mở!</span>
-            <span>🌟</span>
-          </>
-        ) : (
-          <>
-            <span>🎉</span>
-            <span>Bạn vừa mở khóa chế độ vui vẻ! / You found the secret!</span>
-            <span>✨</span>
-          </>
+    <>
+      {boatKey !== null && (
+        <div
+          key={boatKey}
+          data-easter-fx="boat"
+          aria-hidden="true"
+          className="fx-boat"
+          onAnimationEnd={(e) => {
+            if (e.target === e.currentTarget) setBoatKey(null);
+          }}
+        >
+          <div className="fx-boat-bob">
+            <PaperBoat glow={false} className="w-14 sm:w-20 h-auto" />
+          </div>
+        </div>
+      )}
+      {shootKey !== null && (
+        <span
+          key={shootKey}
+          data-easter-fx="shooting-star"
+          aria-hidden="true"
+          className="fx-shooting-star"
+          onAnimationEnd={() => setShootKey(null)}
+        />
+      )}
+      {/* The live region stays mounted so screen readers announce the text when it appears */}
+      <div
+        role="status"
+        aria-live="polite"
+        className="pointer-events-none fixed bottom-20 md:bottom-6 left-1/2 z-[9999] w-max max-w-[calc(100vw-2rem)] -translate-x-1/2"
+      >
+        {active && (
+          <div
+            key={active}
+            className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-300 px-5 py-3 rounded-2xl bg-card border border-primary/30 shadow-lg text-sm font-semibold text-card-foreground flex items-center gap-2.5"
+          >
+            {active === "congb812" ? (
+              <PaperBoat glow={false} className="w-7 h-auto shrink-0" />
+            ) : (
+              <StarDeco className="w-4 h-4 shrink-0 text-primary-ink" />
+            )}
+            <span>{t(active)}</span>
+          </div>
         )}
       </div>
-    </div>
+    </>
   );
 };

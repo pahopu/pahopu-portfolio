@@ -502,6 +502,11 @@
       }
     }
   },
+  "easter_egg": {
+    "konami": "Bạn vừa mở khóa chế độ vui vẻ!",
+    "congbday": "Chế độ CONGBDAY đã mở!",
+    "congb812": "Chế độ CONGB812 đã mở!"
+  },
   "not_found": {
     "title": "Lạc giữa các vì sao",
     "body": "Trang này trôi đi đâu mất rồi. Mình đưa bạn về trang chủ nhé.",

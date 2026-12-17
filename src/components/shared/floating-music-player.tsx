@@ -162,6 +162,7 @@ export const FloatingMusicPlayer = () => {
       {hasOpened && (
         <section
           id={panelId}
+          data-player-panel
           hidden={!isExpanded}
           aria-label={t("panel_label")}
           className="w-[min(20rem,calc(100vw-3rem))] rounded-3xl bg-card/98 backdrop-blur-xl border border-border/50 shadow-2xl shadow-black/10 overflow-hidden cursor-default animate-in fade-in-0 zoom-in-95 duration-200"

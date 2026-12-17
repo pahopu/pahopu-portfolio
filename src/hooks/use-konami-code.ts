@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const KONAMI = [
   "ArrowUp", "ArrowUp",
@@ -8,9 +8,19 @@ const KONAMI = [
   "b", "a",
 ];
 
-export function useKonamiCode(): { triggered: boolean; step: number } {
+const DISMISS_MS = 6000;
+
+export function useKonamiCode(onTrigger?: () => void): { triggered: boolean; step: number } {
   const [index, setIndex] = useState(0);
   const [triggered, setTriggered] = useState(false);
+  const onTriggerRef = useRef(onTrigger);
+  const dismissTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => {
+    onTriggerRef.current = onTrigger;
+  });
+
+  useEffect(() => () => clearTimeout(dismissTimerRef.current), []);
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -20,7 +30,9 @@ export function useKonamiCode(): { triggered: boolean; step: number } {
         if (next === KONAMI.length) {
           setTriggered(true);
           setIndex(0);
-          setTimeout(() => setTriggered(false), 6000);
+          onTriggerRef.current?.();
+          clearTimeout(dismissTimerRef.current);
+          dismissTimerRef.current = setTimeout(() => setTriggered(false), DISMISS_MS);
         } else {
           setIndex(next);
         }
