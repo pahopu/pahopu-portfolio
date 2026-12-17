@@ -11,16 +11,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@keyframes eq-bar {
-  0%, 100% { height: 3px; }
-  50% { height: 12px; }
-}
-
-@keyframes eq-bar-sm {
-  0%, 100% { height: 2px; }
-  50% { height: 5px; }
-}
-
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-8px); }
@@ -30,18 +20,6 @@
   0%   { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
   100% { opacity: 0; transform: translate(-50%, -120%) scale(0.2) rotate(150deg); }
 }
-
-@keyframes vinyl-spin {
-  0%   { transform: rotate(0deg); }
-  100% { transform: rotate(720deg); }
-}
-
-@keyframes record-spin {
-  to { transform: rotate(360deg); }
-}
-
-.vinyl-spinning       { animation: record-spin 2.4s linear infinite; will-change: transform; }
-.vinyl-spinning-boost { animation: record-spin 0.45s linear infinite; will-change: transform; }
 
 @keyframes star-drift-up {
   0%   { transform: translateY(0) rotate(var(--start-r, 0deg));              opacity: 0; }
@@ -67,6 +45,24 @@
   30%      { transform: translate(calc(25% - 7px), calc(-25% - 9px)) rotate(12deg); }
   65%      { transform: translate(calc(25% - 2px), calc(-25% - 15px)) rotate(12deg); }
   85%      { transform: translate(calc(25% + 5px), calc(-25% - 5px)) rotate(12deg); }
+}
+
+@keyframes boat-drift {
+  0%   { transform: translate(0, 0) rotate(-2deg); }
+  50%  { transform: translate(18px, -12px) rotate(1.5deg); }
+  100% { transform: translate(-6px, -4px) rotate(-1deg); }
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: var(--twinkle-min, 0.25); }
+  50%      { opacity: var(--twinkle-max, 0.9); }
+}
+
+.boat-drift   { animation: boat-drift 16s ease-in-out infinite alternate; will-change: transform; }
+.star-twinkle { animation: star-twinkle var(--twinkle-duration, 3.5s) ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .boat-drift, .star-twinkle { animation: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -113,7 +109,12 @@
   --color-blue-ink: var(--blue-ink);
   --color-pink-ink: var(--pink-ink);
   --color-orange-ink: var(--orange-ink);
-  --color-hero-sky: var(--hero-sky);
+  --color-hero-accent: var(--hero-accent);
+  --color-hero-pill: var(--hero-pill);
+  --color-cta: var(--cta);
+  --color-cta-foreground: var(--cta-foreground);
+  --color-cta-hover: var(--cta-hover);
+  --color-section-deep: var(--section-deep);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -122,6 +123,19 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* CONGB812 palette — sampled from the EP cover. Raw values; the semantic tokens in
+   `.dark` below are what components use. */
+:root {
+  --congb812-sky: #b4d0f5;
+  --congb812-sky-soft: #d2e4f9;
+  --congb812-boat: #e3edf7;
+  --congb812-boat-shade: #bfcde0;
+  --congb812-navy: #0e3458;
+  --congb812-navy-soft: #25527b;
+  --congb812-blue: #5797cf;
+  --congb812-sunflower: #f2c14e;
 }
 
 :root {
@@ -141,7 +155,15 @@
   --blue-ink: #2d5bb8;
   --pink-ink: #b03e63;
   --orange-ink: #a04e0e;
-  --hero-sky: #3260c0;
+  --hero-bg: #3260c0;
+  --hero-accent: #c8e645;
+  --hero-pill: rgb(15 31 85 / 0.75);
+  --cta: #c8e645;
+  --cta-foreground: #1b2e6e;
+  --cta-hover: #d4ed4f;
+  --section-deep: #0f1b40;
+  --logo-bg: #5b8fe8;
+  --logo-fg: #c8e645;
   --hero-role-gradient: linear-gradient(to right, #c8e645, #ffe566, #ffc9a3, #dce8fb, #fad0df, #c8e645);
   --secondary: oklch(0.81 0.07 245);
   --secondary-foreground: oklch(0.20 0.12 260);
@@ -151,7 +173,8 @@
   --accent-foreground: oklch(0.20 0.12 260);
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.87 0.05 248);
-  --input: oklch(0.87 0.05 248);
+  /* Form-field border: 3:1 against white (WCAG 1.4.11). Card borders keep the softer --border. */
+  --input: #7a96c4;
   --ring: oklch(0.87 0.20 128);
   --chart-1: oklch(0.87 0.20 128);
   --chart-2: oklch(0.63 0.15 255);
@@ -169,43 +192,55 @@
 }
 
 .dark {
-  --background: oklch(0.14 0.10 265);
-  --foreground: oklch(0.95 0.02 250);
-  --card: oklch(0.20 0.12 260);
-  --card-foreground: oklch(0.95 0.02 250);
-  --popover: oklch(0.20 0.12 260);
-  --popover-foreground: oklch(0.95 0.02 250);
-  --primary: oklch(0.87 0.20 128);
-  --primary-foreground: oklch(0.14 0.10 265);
-  --primary-ink: oklch(0.87 0.20 128);
-  --blue-ink: #7fa9f0;
-  --pink-ink: #f5b8cc;
-  --orange-ink: #ff8c42;
-  --hero-sky: #040d21;
-  --hero-role-gradient: linear-gradient(to right, #c8e645, #ffe566, #ff8c42, #c5d8f5, #f5b8cc, #c8e645);
-  --secondary: oklch(0.63 0.15 255);
-  --secondary-foreground: oklch(0.14 0.10 265);
-  --muted: oklch(0.25 0.10 262);
-  --muted-foreground: oklch(0.70 0.05 250);
-  --accent: oklch(0.93 0.14 96);
-  --accent-foreground: oklch(0.14 0.10 265);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(0.30 0.12 262);
-  --input: oklch(0.30 0.12 262);
-  --ring: oklch(0.87 0.20 128);
-  --chart-1: oklch(0.87 0.20 128);
-  --chart-2: oklch(0.63 0.15 255);
-  --chart-3: oklch(0.93 0.14 96);
-  --chart-4: oklch(0.70 0.18 47);
-  --chart-5: oklch(0.83 0.07 358);
-  --sidebar: oklch(0.20 0.12 260);
-  --sidebar-foreground: oklch(0.95 0.02 250);
-  --sidebar-primary: oklch(0.87 0.20 128);
-  --sidebar-primary-foreground: oklch(0.14 0.10 265);
-  --sidebar-accent: oklch(0.63 0.15 255);
-  --sidebar-accent-foreground: oklch(0.95 0.02 250);
-  --sidebar-border: oklch(0.30 0.12 262);
-  --sidebar-ring: oklch(0.87 0.20 128);
+  /* CONGB812 — paper boat in a starry cosmos. Navy surfaces, paper-white text,
+     sunflower-yellow accent (fills AND text: it clears 4.5:1 on every navy surface). */
+  --background: var(--congb812-navy);
+  --foreground: var(--congb812-boat);
+  --card: #144069;
+  --card-foreground: var(--congb812-boat);
+  --popover: #144069;
+  --popover-foreground: var(--congb812-boat);
+  --primary: var(--congb812-sunflower);
+  --primary-foreground: var(--congb812-navy);
+  --primary-ink: var(--congb812-sunflower);
+  --blue-ink: var(--congb812-sky);
+  --pink-ink: #f5c6d6;
+  --orange-ink: #f7b267;
+  --hero-bg:
+    radial-gradient(ellipse 70% 45% at 18% 92%, rgb(87 151 207 / 0.35), transparent 70%),
+    linear-gradient(180deg, #06182c 0%, #0b2a49 32%, #16426a 68%, var(--congb812-navy-soft) 100%);
+  --hero-accent: var(--congb812-sunflower);
+  --hero-pill: rgb(6 24 44 / 0.7);
+  --cta: var(--congb812-sunflower);
+  --cta-foreground: var(--congb812-navy);
+  --cta-hover: #f6d37a;
+  --section-deep: #08233f;
+  --logo-bg: var(--congb812-navy-soft);
+  --logo-fg: var(--congb812-sunflower);
+  --hero-role-gradient: linear-gradient(to right, #f2c14e, #fbe3a1, #d2e4f9, #b4d0f5, #e3edf7, #f2c14e);
+  --secondary: var(--congb812-blue);
+  --secondary-foreground: #08233f;
+  --muted: #1b4a74;
+  --muted-foreground: var(--congb812-sky);
+  --accent: var(--congb812-sunflower);
+  --accent-foreground: var(--congb812-navy);
+  --destructive: #ff9d90;
+  --border: #2f6392;
+  --input: #6a9bc8;
+  --ring: var(--congb812-sunflower);
+  --chart-1: var(--congb812-sunflower);
+  --chart-2: var(--congb812-blue);
+  --chart-3: var(--congb812-sky);
+  --chart-4: #f7b267;
+  --chart-5: #f5c6d6;
+  --sidebar: #144069;
+  --sidebar-foreground: var(--congb812-boat);
+  --sidebar-primary: var(--congb812-sunflower);
+  --sidebar-primary-foreground: var(--congb812-navy);
+  --sidebar-accent: var(--congb812-blue);
+  --sidebar-accent-foreground: #08233f;
+  --sidebar-border: #2f6392;
+  --sidebar-ring: var(--congb812-sunflower);
 }
 
 @layer base {
@@ -271,6 +306,10 @@
     -webkit-text-fill-color: transparent;
     color: transparent;
     animation: gradient-move 2.5s linear infinite;
+  }
+
+  .bg-hero {
+    background: var(--hero-bg);
   }
 
   .hero-role-text {

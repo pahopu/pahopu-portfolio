@@ -92,7 +92,7 @@ export const ProjectCard = ({ project: sourceProject, index, placement }: Projec
               {project.title}
             </CardTitle>
             {"academic" in project && project.academic && (
-              <Badge variant="secondary" className="gap-1 shrink-0 bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20">
+              <Badge variant="secondary" className="gap-1 shrink-0 bg-blue-500/10 text-blue-ink border-blue-500/20">
                 <GraduationCap className="h-3 w-3" /> {t("academic_badge")}
               </Badge>
             )}
@@ -110,7 +110,7 @@ export const ProjectCard = ({ project: sourceProject, index, placement }: Projec
         {/* Content */}
         <CardContent className="pb-3 md:pb-4">
           {project.achievements && (
-            <ul className="mb-4 space-y-1.5 text-sm text-muted-foreground/90">
+            <ul className="mb-4 space-y-1.5 text-sm text-muted-foreground">
               {project.achievements.slice(0, MAX_CARD_HIGHLIGHTS).map((item, i) => (
                 <li key={i} className="flex items-start gap-2">
                   <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary-ink shrink-0" />

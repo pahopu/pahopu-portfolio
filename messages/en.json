@@ -13,7 +13,10 @@
     "experience": "Experience",
     "contact": "Contact",
     "download_cv": "Download CV",
-    "switch_locale": "Switch to Vietnamese (VI)"
+    "switch_locale": "Switch to Vietnamese (VI)",
+    "theme_switch": "Switch theme",
+    "theme_to_dark": "Switch to CONGB812 (dark)",
+    "theme_to_light": "Switch to CONGBDAY (light)"
   },
   "hero": {
     "headline": "Hi, I'm Phuc",
@@ -87,18 +90,22 @@
     "response_note": "I usually respond within 24 hours."
   },
   "player": {
-    "now_playing": "Now Playing",
-    "paused": "Paused",
     "picks": "♪ pahopu's picks",
-    "collapse": "Collapse player",
-    "mute": "Mute",
-    "unmute": "Unmute",
-    "play": "Play",
-    "pause": "Pause"
+    "close": "Close player",
+    "panel_label": "pahopu's picks — music player",
+    "iframe_title": "Spotify player: {track}",
+    "credit": "Listen on Spotify",
+    "credit_track": "{track} · {artist}"
   },
   "footer": {
     "built_with": "Built with Next.js & ❤️",
     "rights": "All rights reserved.",
-    "tagline": "Made with music & passion"
+    "caption_light": "Made with music and stars",
+    "caption_dark": "Under the moon, between sunflowers and stars"
+  },
+  "not_found": {
+    "title": "Lost in the stars",
+    "body": "This page drifted off somewhere. Let's get you back home.",
+    "cta": "Back to home"
   }
 }

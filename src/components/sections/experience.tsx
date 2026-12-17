@@ -29,7 +29,7 @@ export const Experience = () => {
 
   return (
     <section id="experience" className="relative w-full py-14 md:py-20 overflow-hidden">
-      <div className="absolute inset-0 bg-[#F0F6FF]/50 dark:bg-[#0F1B40]/20" />
+      <div className="absolute inset-0 bg-[#F0F6FF]/50 dark:bg-section-deep/20" />
       <div className="absolute top-1/2 right-0 w-[500px] h-[400px] bg-[#F5B8CC]/6 rounded-full blur-[120px] -z-10" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[300px] bg-[#5B8FE8]/6 rounded-full blur-[100px] -z-10" />
       <AlbumStar size={56} className="top-[5%] right-[3%]"     style={{ animationDuration: "6.2s" }} />
@@ -78,8 +78,8 @@ export const Experience = () => {
                   "bg-card/80 border border-border/40 dark:border-border/20"
                 )}
               >
-                <StarDeco className="absolute -top-4 -right-4 w-24 h-24 text-[#FFE566]/10 dark:text-[#FFF0B0]/8 rotate-12" />
-                <StarDeco className="absolute -bottom-5 -left-3 w-20 h-20 text-[#FFE566]/8 dark:text-[#FFF0B0]/6 -rotate-6" />
+                <StarDeco className="absolute -top-4 -right-4 w-24 h-24 text-[#FFE566]/10 dark:text-primary/8 rotate-12" />
+                <StarDeco className="absolute -bottom-5 -left-3 w-20 h-20 text-[#FFE566]/8 dark:text-primary/6 -rotate-6" />
                 {/* Track number — big faded */}
                 <div
                   aria-hidden

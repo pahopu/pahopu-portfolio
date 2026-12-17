@@ -13,7 +13,10 @@
     "experience": "Kinh nghiệm",
     "contact": "Liên hệ",
     "download_cv": "Tải CV",
-    "switch_locale": "Chuyển sang Tiếng Anh (EN)"
+    "switch_locale": "Chuyển sang Tiếng Anh (EN)",
+    "theme_switch": "Đổi giao diện",
+    "theme_to_dark": "Chuyển sang CONGB812 (tối)",
+    "theme_to_light": "Chuyển sang CONGBDAY (sáng)"
   },
   "hero": {
     "headline": "Xin chào, tôi là Phuc",
@@ -87,19 +90,18 @@
     "response_note": "Tôi thường phản hồi trong vòng 24 giờ."
   },
   "player": {
-    "now_playing": "Đang phát",
-    "paused": "Đã dừng",
     "picks": "♪ nhạc của pahopu",
-    "collapse": "Thu gọn",
-    "mute": "Tắt tiếng",
-    "unmute": "Bật tiếng",
-    "play": "Phát",
-    "pause": "Dừng"
+    "close": "Đóng trình phát",
+    "panel_label": "nhạc của pahopu — trình phát nhạc",
+    "iframe_title": "Trình phát Spotify: {track}",
+    "credit": "Nghe trên Spotify",
+    "credit_track": "{track} · {artist}"
   },
   "footer": {
     "built_with": "Xây dựng với Next.js & ❤️",
     "rights": "Bản quyền được bảo lưu.",
-    "tagline": "Làm bằng âm nhạc & đam mê"
+    "caption_light": "Làm bằng âm nhạc và những vì sao",
+    "caption_dark": "Dưới ánh trăng, giữa hoa hướng dương và những vì sao"
   },
   "project_content": {
     "uv-portal": {
@@ -496,5 +498,10 @@
         "2": "Bàn giao hệ thống gamification Lucky Draw với phần thưởng theo hạng và sự kiện có thể cấu hình."
       }
     }
+  },
+  "not_found": {
+    "title": "Lạc giữa các vì sao",
+    "body": "Trang này trôi đi đâu mất rồi. Mình đưa bạn về trang chủ nhé.",
+    "cta": "Về trang chủ"
   }
 }

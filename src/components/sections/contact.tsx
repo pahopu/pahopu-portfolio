@@ -68,7 +68,7 @@ export const ContactSection = () => {
 
   return (
     <section id="contact" className="relative w-full py-16 md:py-20 overflow-hidden">
-      <div className="absolute inset-0 bg-[#F0F8FF]/40 dark:bg-[#0F1B40]/20" />
+      <div className="absolute inset-0 bg-[#F0F8FF]/40 dark:bg-section-deep/20" />
       <div className="absolute bottom-0 right-0 w-[600px] h-[400px] bg-[#C8E645]/12 rounded-full blur-[100px] -z-10" />
       <div className="absolute top-0 left-0 w-[500px] h-[400px] bg-[#5B8FE8]/12 rounded-full blur-[100px] -z-10" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,var(--background)_90%)]" />
@@ -149,8 +149,8 @@ export const ContactSection = () => {
           {/* Right column — form */}
           <motion.div variants={HERO_ANIMATION.item}>
             <MotionCard className="border-primary/20 bg-linear-to-br from-primary/5 via-card to-card relative overflow-hidden shadow-lg">
-              <StarDeco className="absolute -top-5 -right-5 w-28 h-28 text-[#FFE566]/12 dark:text-[#FFF0B0]/8 -rotate-12" />
-              <StarDeco className="absolute -bottom-5 -left-3 w-20 h-20 text-[#FFE566]/10 dark:text-[#FFF0B0]/7 rotate-6" />
+              <StarDeco className="absolute -top-5 -right-5 w-28 h-28 text-[#FFE566]/12 dark:text-primary/8 -rotate-12" />
+              <StarDeco className="absolute -bottom-5 -left-3 w-20 h-20 text-[#FFE566]/10 dark:text-primary/7 rotate-6" />
 
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-[#1B2E6E] dark:text-primary">
@@ -232,7 +232,7 @@ export const ContactSection = () => {
 
                   <Button
                     type="submit"
-                    className="w-full gap-2 mt-2 bg-primary text-[#1B2E6E] hover:bg-primary/90 font-bold rounded-full border-none"
+                    className="w-full gap-2 mt-2 bg-cta text-cta-foreground hover:bg-cta-hover font-bold rounded-full border-none"
                     size="lg"
                     disabled={isSubmitting || status === "success"}
                   >

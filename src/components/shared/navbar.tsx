@@ -4,8 +4,7 @@ import { Download, Menu } from "lucide-react";
 import { StarDeco } from "@/components/shared/album-star";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
-import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 
 import { ModeToggle } from "@/components/shared/mode-toggle";
 import { Button } from "@/components/ui/button";
@@ -23,12 +22,12 @@ import { cn, prefersReducedMotion } from "@/lib/utils";
 const TRAIL_COLORS = ["#C8E645", "#FFE566", "#5B8FE8", "#F5B8CC", "#FF8C42"];
 
 // Logo badge: always shows a star, colors transition smoothly with the theme
-const LogoBadge = ({ isDark }: { isDark: boolean }) => (
+const LogoBadge = () => (
   <div
     className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 shadow-sm"
     style={{
-      backgroundColor: isDark ? "#1B2E6E" : "#5B8FE8",
-      color: isDark ? "#FFE566" : "#C8E645",
+      backgroundColor: "var(--logo-bg)",
+      color: "var(--logo-fg)",
       transition: "background-color 0.5s, color 0.5s",
     }}
   >
@@ -49,10 +48,7 @@ export const Navbar = () => {
   const locale = useLocale();
 
   const t = useTranslations("nav");
-  const { resolvedTheme } = useTheme();
 
-  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
-  const isDark = mounted && resolvedTheme === "dark";
 
   const switchLocale = () => {
     const next = locale === "en" ? "vi" : "en";
@@ -240,7 +236,7 @@ export const Navbar = () => {
 
   const logoEl = (
     <span className="flex items-center gap-2 transition-transform hover:scale-105">
-      <LogoBadge isDark={isDark} />
+      <LogoBadge />
       <span
         className="font-bold text-xl tracking-tight text-foreground"
         style={{ fontFamily: "var(--font-fredoka)" }}
@@ -253,7 +249,7 @@ export const Navbar = () => {
   return (
     <header
       className={cn(
-        "fixed top-0 w-full z-50 transition-all duration-300 border-b bg-background/80 backdrop-blur-md",
+        "fixed top-0 w-full z-50 transition-all duration-300 border-b bg-background/90 backdrop-blur-md",
         "pr-(--removed-body-scroll-bar-size)",
         isScrolled ? "border-[#5B8FE8]/30 shadow-sm shadow-[#5B8FE8]/10" : "border-transparent shadow-none"
       )}
@@ -261,7 +257,7 @@ export const Navbar = () => {
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         {/* Logo — click to scroll to top + star burst */}
         <div className="relative">
-          <button onClick={handleLogoClick} className="select-none outline-none focus-visible:ring-ring/50 focus-visible:ring-[3px] rounded-full cursor-pointer min-h-11 flex items-center" aria-label="Home">
+          <button onClick={handleLogoClick} className="select-none outline-none focus-visible:ring-ring/50 focus-visible:ring-[3px] rounded-full cursor-pointer min-h-11 flex items-center" aria-label="pahopu — Home">
             {logoEl}
           </button>
         </div>
@@ -289,13 +285,13 @@ export const Navbar = () => {
             <button
               onClick={switchLocale}
               className="select-none text-xs font-bold px-2.5 py-1 rounded-full border border-border hover:bg-primary/10 hover:border-primary/30 hover:text-primary-ink transition-all cursor-pointer outline-none focus-visible:ring-ring/50 focus-visible:ring-[3px]"
-              aria-label="Switch language"
+              aria-label={`${locale === "en" ? "VI" : "EN"} — Switch language`}
             >
               {locale === "en" ? "VI" : "EN"}
             </button>
             <ModeToggle />
             <a href="/files/resume.pdf" target="_blank" rel="noopener noreferrer">
-              <Button size="sm" className="whitespace-nowrap rounded-full bg-[#C8E645] text-[#1B2E6E] hover:bg-[#d4ed4f] border-0 font-bold shadow-sm">
+              <Button size="sm" className="whitespace-nowrap rounded-full bg-cta text-cta-foreground hover:bg-cta-hover border-0 font-bold shadow-sm">
                 {t("download_cv")} <Download className="h-4 w-4 ml-2" />
               </Button>
             </a>
@@ -313,12 +309,12 @@ export const Navbar = () => {
             </SheetTrigger>
 
             <SheetContent side="right" className="w-[300px] sm:w-[400px] flex flex-col p-0 gap-0">
-              <SheetHeader className="text-left border-b px-6 py-4 relative overflow-hidden bg-[#5B8FE8]/5 dark:bg-[#1B2E6E]/20">
-                <StarDeco className="absolute -top-4 -right-4 w-24 h-24 text-[#FFE566]/15 dark:text-[#FFF0B0]/10 rotate-12" />
-                <StarDeco className="absolute -bottom-5 right-14 w-16 h-16 text-[#FFE566]/10 dark:text-[#FFF0B0]/8 -rotate-6" />
+              <SheetHeader className="text-left border-b px-6 py-4 relative overflow-hidden bg-[#5B8FE8]/5 dark:bg-section-deep/20">
+                <StarDeco className="absolute -top-4 -right-4 w-24 h-24 text-[#FFE566]/15 dark:text-primary/10 rotate-12" />
+                <StarDeco className="absolute -bottom-5 right-14 w-16 h-16 text-[#FFE566]/10 dark:text-primary/8 -rotate-6" />
                 <SheetTitle>
                   <span className="flex items-center gap-2">
-                    <LogoBadge isDark={isDark} />
+                    <LogoBadge />
                     <span className="font-bold text-xl" style={{ fontFamily: "var(--font-fredoka)" }}>pahopu</span>
                   </span>
                 </SheetTitle>
@@ -345,7 +341,6 @@ export const Navbar = () => {
                 <button
                   onClick={switchLocale}
                   className="select-none w-full text-sm font-bold py-3 rounded-full border border-border hover:bg-primary/10 hover:border-primary/30 hover:text-primary-ink transition-all cursor-pointer outline-none focus-visible:ring-ring/50 focus-visible:ring-[3px]"
-                  aria-label="Switch language"
                 >
                   {t("switch_locale")}
                 </button>

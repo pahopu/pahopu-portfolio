@@ -1,5 +1,6 @@
 "use client";
 
+import { HeroNightSky, NightMoon } from "@/components/sections/hero-night-sky";
 import { buttonVariants } from "@/components/ui/button";
 import { HERO_ANIMATION, HERO_SOCIALS } from "@/constants";
 import { cn } from "@/lib/utils";
@@ -38,25 +39,18 @@ const Cloud = ({ className }: { className?: string }) => (
   </svg>
 );
 
-const Moon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 100 100" className={cn("pointer-events-none select-none", className)} aria-hidden>
-    <circle cx="50" cy="50" r="38" fill="#FFE566" opacity="0.92" />
-    <circle cx="68" cy="36" r="32" fill="#040D21" />
-  </svg>
-);
-
 /* Small star-cluster mark that replaces the greeting emoji — same rounded star as the sky,
    in the album palette, so it renders identically on every OS. */
 const STAR_PATH = "M12 2L14.39 8.26L21 9.27L16.5 13.97L17.78 21L12 17.77L6.22 21L7.5 13.97L3 9.27L9.61 8.26Z";
 const SparkleMark = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 56 56" className={cn("select-none", className)} aria-hidden focusable="false">
-    <g transform="translate(2 12) scale(1.45)" fill="#FFE566" stroke="#FFE566" strokeWidth="3" strokeLinejoin="round">
+    <g transform="translate(2 12) scale(1.45)" className="fill-[#FFE566] stroke-[#FFE566] dark:fill-[#F2C14E] dark:stroke-[#F2C14E]" strokeWidth="3" strokeLinejoin="round">
       <path d={STAR_PATH} />
     </g>
-    <g transform="translate(33 2) scale(0.78)" fill="#F5B8CC" stroke="#F5B8CC" strokeWidth="3.4" strokeLinejoin="round">
+    <g transform="translate(33 2) scale(0.78)" className="fill-[#F5B8CC] stroke-[#F5B8CC] dark:fill-[#B4D0F5] dark:stroke-[#B4D0F5]" strokeWidth="3.4" strokeLinejoin="round">
       <path d={STAR_PATH} />
     </g>
-    <g transform="translate(36 30) scale(0.62)" fill="#C8E645" stroke="#C8E645" strokeWidth="3.6" strokeLinejoin="round">
+    <g transform="translate(36 30) scale(0.62)" className="fill-[#C8E645] stroke-[#C8E645] dark:fill-[#E3EDF7] dark:stroke-[#E3EDF7]" strokeWidth="3.6" strokeLinejoin="round">
       <path d={STAR_PATH} />
     </g>
     <circle cx="28" cy="8" r="2" fill="#FFFFFF" />
@@ -104,7 +98,7 @@ export const Hero = () => {
   return (
     <section
       id="home"
-      className="relative w-full min-h-[calc(100vh-4rem)] flex items-center justify-center overflow-hidden bg-hero-sky transition-[background-color] duration-700"
+      className="relative w-full min-h-[calc(100vh-4rem)] flex items-center justify-center overflow-hidden bg-hero"
       onTouchStart={requestOrientationPermission}
     >
       {/* ── Sky layer — all background elements drift together on gyroscope ── */}
@@ -114,28 +108,17 @@ export const Hero = () => {
         style={{ transition: "transform 0.15s ease-out", willChange: "transform" }}
       >
 
-      {/* ── Accent stars — visible in both modes, fade in on mount ── */}
-      <AnimatePresence>
-        {mounted && (
-          <motion.div
-            key="accent"
-            className="absolute inset-0 pointer-events-none select-none"
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.15 }}
-          >
-            <Star size={28} className="hidden xl:block top-[22%] left-[18%] text-[#C5D8F5] dark:text-white/40 animate-float"
-              style={{ animationDuration: "4s" }} />
-            <Star size={32} className="hidden xl:block bottom-[30%] right-[18%] text-[#C5D8F5] dark:text-white/35 animate-float"
-              style={{ animationDuration: "5.2s", animationDelay: "1s" }} />
-            <Star size={20} className="hidden xl:block top-[60%] left-[12%] text-[#C5D8F5] dark:text-white/30 animate-float"
-              style={{ animationDuration: "3.8s", animationDelay: "0.5s" }} />
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {/* ── Day sky: big yellow stars + clouds ──────────────────────── */}
       <AnimatePresence>
         {mounted && !isDark && (
           <motion.div key="day" className="absolute inset-0 pointer-events-none select-none" {...skyFade}>
+            {/* Pale accent stars (xl only) */}
+            <Star size={28} className="hidden xl:block top-[22%] left-[18%] text-[#C5D8F5] animate-float"
+              style={{ animationDuration: "4s" }} />
+            <Star size={32} className="hidden xl:block bottom-[30%] right-[18%] text-[#C5D8F5] animate-float"
+              style={{ animationDuration: "5.2s", animationDelay: "1s" }} />
+            <Star size={20} className="hidden xl:block top-[60%] left-[12%] text-[#C5D8F5] animate-float"
+              style={{ animationDuration: "3.8s", animationDelay: "0.5s" }} />
             {/* Mobile: stars only in the top/bottom padding bands, never over the text */}
             <Star size={30} className="xl:hidden top-3 left-4 text-[#FFE566] animate-float"
               style={{ animationDuration: "3.2s" }} />
@@ -168,38 +151,11 @@ export const Hero = () => {
         )}
       </AnimatePresence>
 
-      {/* ── Night sky: twinkling stars + dim large stars ─────────────── */}
+      {/* ── Night sky (CONGB812): stardust, sparkles, drifting paper boat ─── */}
       <AnimatePresence>
         {mounted && isDark && (
           <motion.div key="night" className="absolute inset-0 pointer-events-none select-none" {...skyFade}>
-            {/* Tiny twinkling stars */}
-            <Star size={14} className="top-3 left-[35%] xl:top-[18%] xl:left-[22%] text-white/50 animate-pulse"
-              style={{ animationDuration: "2.5s", animationDelay: "0.2s" }} />
-            <Star size={10} className="hidden xl:block top-[55%] right-[16%] text-white/35 animate-pulse"
-              style={{ animationDuration: "1.8s", animationDelay: "0.8s" }} />
-            <Star size={16} className="hidden xl:block top-[40%] left-[8%] text-white/25 animate-pulse"
-              style={{ animationDuration: "3s", animationDelay: "1.3s" }} />
-            <Star size={11} className="hidden xl:block bottom-[25%] left-[25%] text-white/40 animate-pulse"
-              style={{ animationDuration: "2.2s", animationDelay: "0.5s" }} />
-            <Star size={13} className="hidden xl:block top-[70%] right-[22%] text-white/30 animate-pulse"
-              style={{ animationDuration: "2.8s", animationDelay: "1.0s" }} />
-            <Star size={9} className="hidden xl:block top-[28%] left-[20%] text-white/45 animate-pulse"
-              style={{ animationDuration: "2s", animationDelay: "1.6s" }} />
-            <Star size={12} className="bottom-12 left-[58%] xl:top-[82%] xl:bottom-auto text-white/35 animate-pulse"
-              style={{ animationDuration: "3.2s", animationDelay: "0.7s" }} />
-            {/* Dim large stars — still float gently in dark */}
-            <Star size={26} className="xl:hidden bottom-14 left-5 text-[#FFF0B0] animate-float"
-              style={{ animationDuration: "5s", animationDelay: "1.5s", opacity: 0.5 }} />
-            <Star size={34} className="xl:hidden bottom-14 right-6 text-[#FFF0B0] animate-float"
-              style={{ animationDuration: "3.8s", animationDelay: "0.5s", opacity: 0.45 }} />
-            <Star size={44} className="hidden xl:block bottom-[18%] left-[4%] text-[#FFF0B0] animate-float"
-              style={{ animationDuration: "5s", animationDelay: "1.5s", opacity: 0.5 }} />
-            <Star size={68} className="hidden xl:block bottom-[12%] right-[6%] text-[#FFF0B0] animate-float"
-              style={{ animationDuration: "3.8s", animationDelay: "0.5s", opacity: 0.45 }} />
-            <Star size={36} className="hidden xl:block top-[45%] left-[1%] text-[#FFF0B0] animate-float"
-              style={{ animationDuration: "4.5s", animationDelay: "1.2s", opacity: 0.4 }} />
-            <Star size={52} className="hidden xl:block top-[30%] right-[2%] text-[#FFF0B0] animate-float"
-              style={{ animationDuration: "3.5s", animationDelay: "0.3s", opacity: 0.4 }} />
+            <HeroNightSky />
           </motion.div>
         )}
       </AnimatePresence>
@@ -215,7 +171,7 @@ export const Hero = () => {
             exit={{ y: -50, opacity: 0, scale: 0.8, transition: { duration: 0.45 } }}
             transition={{ type: "spring", stiffness: 80, damping: 18, delay: 0.15 }}
           >
-            <Moon className="w-14 h-14 xl:w-24 xl:h-24" />
+            <NightMoon className="w-14 h-14 xl:w-24 xl:h-24 drop-shadow-[0_0_22px_rgba(255,241,201,0.35)]" />
           </motion.div>
         )}
       </AnimatePresence>
@@ -251,7 +207,7 @@ export const Hero = () => {
             variants={HERO_ANIMATION.item}
             className="mx-auto max-w-[700px] md:max-w-[860px] text-base md:text-xl leading-relaxed flex flex-col gap-3 md:gap-4"
           >
-            <div className="flex items-center justify-center gap-2 text-[#C8E645] font-semibold bg-[#0F1F55]/75 rounded-full px-5 py-1.5 border border-white/20 w-fit max-w-full mx-auto">
+            <div className="flex items-center justify-center gap-2 text-hero-accent font-semibold bg-hero-pill rounded-full px-5 py-1.5 border border-white/20 w-fit max-w-full mx-auto">
               <Cpu className="h-5 w-5 shrink-0" aria-hidden />
               <span>{t("foundation")}</span>
             </div>
@@ -268,7 +224,7 @@ export const Hero = () => {
               href="#contact"
               className={cn(
                 buttonVariants({ size: "lg" }),
-                "group h-12 max-md:h-12 px-6 md:px-8 text-base font-bold bg-[#C8E645] text-[#1B2E6E] hover:bg-[#d4ed4f] hover:shadow-lg transition-all duration-300 border-0 rounded-full"
+                "group h-12 max-md:h-12 px-6 md:px-8 text-base font-bold bg-cta text-cta-foreground hover:bg-cta-hover hover:shadow-lg transition-all duration-300 border-0 rounded-full"
               )}
             >
               {t("cta_contact")}
@@ -310,7 +266,7 @@ export const Hero = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.label}
-                className="p-3 rounded-full bg-white/15 border border-white/30 hover:bg-white/25 hover:border-[#C8E645]/60 hover:text-[#C8E645] text-white transition-all duration-300 group"
+                className="p-3 rounded-full bg-white/15 border border-white/30 hover:bg-white/25 hover:border-hero-accent/60 hover:text-hero-accent text-white transition-all duration-300 group"
               >
                 <social.icon className="h-5 w-5 group-hover:scale-110 transition-transform" />
               </Link>

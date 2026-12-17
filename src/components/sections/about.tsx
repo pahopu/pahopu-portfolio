@@ -22,7 +22,7 @@ export const About = () => {
 
   return (
     <section id="about" className="relative w-full py-16 md:py-20 overflow-hidden">
-      <div className="absolute inset-0 bg-[#F0F6FF]/60 dark:bg-[#0F1B40]/30" />
+      <div className="absolute inset-0 bg-[#F0F6FF]/60 dark:bg-section-deep/30" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] bg-[#5B8FE8]/8 rounded-full blur-[150px] -z-10" />
       <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/6 rounded-full blur-[100px] -z-10" />
       <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[#F5B8CC]/8 rounded-full blur-[80px] -z-10" />
@@ -84,7 +84,7 @@ export const About = () => {
               {/* Edu / Awards divider */}
               <div className="flex items-center gap-3 mb-4">
                 <div className="h-px flex-1 bg-border" />
-                <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-muted-foreground/70">
+                <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-muted-foreground">
                   <GraduationCap className="h-3 w-3" />
                   {t("edu_label")}
                 </span>
@@ -100,7 +100,7 @@ export const About = () => {
                   <span>{t("edu_line")}</span>
                 </div>
                 <div className="flex items-start gap-3 text-sm text-muted-foreground flex-1">
-                  <span className="p-1 rounded-md bg-[#FFE566]/20 text-[#B8930A] dark:text-[#FFE566] shrink-0 mt-0.5">
+                  <span className="p-1 rounded-md bg-[#FFE566]/20 text-[#B8930A] dark:text-primary-ink shrink-0 mt-0.5">
                     <Award className="h-3.5 w-3.5" />
                   </span>
                   <span>{t("awards_line")}</span>
@@ -132,10 +132,10 @@ export const About = () => {
 
                 {/* Projects */}
                 <div className="flex flex-col items-center text-center gap-2">
-                  <span className="p-2 rounded-xl bg-[#FFE566]/30 text-[#1B2E6E] dark:text-[#FFE566]">
+                  <span className="p-2 rounded-xl bg-[#FFE566]/30 text-[#1B2E6E] dark:text-primary-ink">
                     <Rocket className="h-5 w-5" />
                   </span>
-                  <div className="text-3xl font-extrabold text-[#1B2E6E] dark:text-[#FFE566] leading-none">{t("projects_number")}</div>
+                  <div className="text-3xl font-extrabold text-[#1B2E6E] dark:text-primary-ink leading-none">{t("projects_number")}</div>
                   <div className="text-xs text-muted-foreground uppercase tracking-widest leading-tight">{t("projects_label")}</div>
                 </div>
               </div>

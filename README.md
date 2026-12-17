@@ -1,6 +1,6 @@
 # pahopu — Personal Portfolio
 
-Personal portfolio of **Pham Hoang Phuc**, built with **Next.js 16**, **TypeScript**, and **Tailwind CSS v4**. Themed after the CONGBDAY album — star fields, a vinyl player, and a few hidden surprises.
+Personal portfolio of **Pham Hoang Phuc**, built with **Next.js 16**, **TypeScript**, and **Tailwind CSS v4**. Two themes — **CONGBDAY** (light, playful) and **CONGB812** (dark, a paper boat in a starry cosmos) — a Spotify embed launcher, and a few hidden surprises.
 
 <div align="center">
 
@@ -16,15 +16,16 @@ Personal portfolio of **Pham Hoang Phuc**, built with **Next.js 16**, **TypeScri
 
 ## Features
 
-- **CONGBDAY album theme** — star field animations, album palette (`#C8E645`, `#FFE566`, `#5B8FE8`, `#F5B8CC`, `#FF8C42`) consistent across all sections
-- **Floating vinyl music player** — draggable, dockable to any corner; sleeve-reveal animation on first play, disc spin with ramp-up/down, double-click boost easter egg
-- **Day / Night hero** — sky switches between day (clouds + yellow stars) and night (moon + twinkling stars); gyroscope parallax on mobile
+- **Theme switch** — the sun/moon toggle swaps **CONGBDAY** (light: lime / yellow / blue / pink / orange) and **CONGB812** (dark: cover-inspired navy, sky, paper-white and sunflower-yellow). Default follows `prefers-color-scheme`, the choice persists (`next-themes`), and the toggle's label and tooltip name the theme you switch to (EN/VI). Both are plain CSS token sets in `src/app/globals.css` (`:root` and `.dark`), AA-checked
+- **CONGB812 night hero** — deep navy night gradient, stardust, a moon and a hand-drawn SVG paper boat drifting slowly. Boat and stars stand still under `prefers-reduced-motion`
+- **Spotify launcher** — the floating "pahopu's picks" pill (draggable, dockable to any corner) opens the official Spotify embed on click: nothing third-party loads before that, no autoplay, no audio files in the repo. Light plays *Nhớ Em 8 Lần* (CONGBDAY EP), dark plays *mặt trăng và hoa hướng dương* (CONGB812 EP); toggling the theme while it is open swaps the track. `Esc` or the close button dismisses it, and a credit line links to the track on Spotify
+- **Day / Night hero** — day sky has clouds + yellow stars; gyroscope parallax on mobile
+- **Per-theme touches** — footer caption, scroll-progress bar whose head is a star (light) or a tiny paper boat (dark), and a themed 404 page
 - **Star cursor trail** — stars follow mouse/touch across the whole page; click burst effect
 - **Idle star screensaver** — animated stars drift across the screen when idle
 - **Custom SVG project illustrations** — each project has a hand-crafted illustration instead of a screenshot
 - **Interactive case study modal** — per-project deep dive with STAR-format modules and architecture diagrams
 - **i18n** — English / Vietnamese via `next-intl`, with `sitemap.xml`/`robots.txt` covering both locales
-- **Dark mode** — `next-themes`, semantic color tokens throughout
 - **Functional contact form** — EmailJS + React Hook Form, no backend required
 - **Easter eggs** — Konami code, shake (mobile), typing sequence, logo click burst — all respect `prefers-reduced-motion`
 - **Security headers** — CSP, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` set via `next.config.ts`
@@ -53,8 +54,7 @@ Personal portfolio of **Pham Hoang Phuc**, built with **Next.js 16**, **TypeScri
 ├── messages/                # i18n translations (en.json, vi.json)
 ├── public/
 │   ├── files/resume.pdf
-│   ├── images/               # Album art, project assets
-│   └── music/                 # Background track
+│   └── images/               # Project assets
 ├── src/
 │   ├── app/
 │   │   ├── [locale]/         # Next.js App Router with locale segment
@@ -63,13 +63,13 @@ Personal portfolio of **Pham Hoang Phuc**, built with **Next.js 16**, **TypeScri
 │   ├── components/
 │   │   ├── sections/          # Hero, About, Skills, Projects, Experience, Contact
 │   │   │   └── projects/       # ProjectCard, ProjectCaseStudy, ProjectImage
-│   │   ├── shared/             # Navbar, Footer, FloatingMusicPlayer, EasterEgg, ...
-│   │   │   └── deferred-widgets.tsx  # Lazy-loads the music player & easter egg (no SSR)
+│   │   ├── shared/             # Navbar, Footer, FloatingMusicPlayer (Spotify launcher), PaperBoat, EasterEgg, ...
+│   │   │   └── deferred-widgets.tsx  # Lazy-loads the Spotify launcher & easter egg (no SSR)
 │   │   └── ui/                  # shadcn/ui primitives
 │   ├── constants/              # All content data (projects, skills, experience, socials)
 │   ├── hooks/                   # useKonamiCode, useTypingSequence, useMediaQuery
 │   ├── i18n/                     # next-intl routing & request config
-│   └── lib/utils.ts               # cn(), prefersReducedMotion()
+│   └── lib/                        # utils (cn, prefersReducedMotion), spotify (track IDs + embed URLs)
 └── vitest.config.ts
 ```
 
@@ -126,6 +126,9 @@ Beyond page-load smoke checks, the suite locks in the accessibility/UX fixes fro
 - **`reduced-motion.spec.ts` / `idle-screensaver.spec.ts`** — decorative star effects (cursor trail, click sparkle, idle screensaver) are disabled under `prefers-reduced-motion: reduce`, and still fire normally otherwise. Idle timers are advanced with Playwright's clock API (`page.clock.runFor`) instead of real waits.
 - **`idle-screensaver.spec.ts`** — the idle-star's `z-index` stays below an open case-study dialog's, so it can't visually overlap a modal.
 - **`focus-visible.spec.ts`** — the logo button shows a visible focus ring on keyboard `Tab`.
+- **`theme.spec.ts`** — default follows `prefers-color-scheme`, the choice persists across reloads, the toggle's label/tooltip names the target theme (EN/VI), per-theme caption and scroll-progress head, and boat/stars stop moving under `prefers-reduced-motion`.
+- **`music-player.spec.ts`** — no Spotify request before the click, no autoplay, the right track per theme and a swap on theme change, `Esc`/close dismissal with focus returned, credit link, strict CSP (`frame-src https://open.spotify.com`), no audio files shipped.
+- **`a11y.spec.ts`** — axe (WCAG 2 A/AA, including colour contrast) on both themes, both locales, with the player panel open, and on the 404 page.
 - **`smoke.spec.ts`** — both locales render, the locale switcher navigates correctly, `sitemap.xml`/`robots.txt` are served.
 
 ## Content Model
@@ -156,15 +159,16 @@ Adding or editing content doesn't require touching component code — everything
 
 Project illustrations are hand-drawn SVGs, not screenshots — see `src/components/sections/projects/project-image.tsx` for the pattern.
 
-**Adding a locale** — add the locale code to `locales` in `src/i18n/routing.ts`, add a matching `messages/<locale>.json` with the same top-level keys (`nav`, `hero`, `about`, `skills`, `projects`, `experience`, `contact`, `player`, `footer`), and it flows through automatically to routing, `generateStaticParams`, and `sitemap.ts`.
+**Adding a locale** — add the locale code to `locales` in `src/i18n/routing.ts`, add a matching `messages/<locale>.json` with the same top-level keys (`nav`, `hero`, `about`, `skills`, `projects`, `experience`, `contact`, `player`, `footer`, `not_found`), and it flows through automatically to routing, `generateStaticParams`, and `sitemap.ts`.
 
 ## Customization
 
 - **Content** (projects, experience, skills, socials): `src/constants/index.tsx`
 - **Translations**: `messages/en.json`, `messages/vi.json`
 - **Project illustrations**: `src/components/sections/projects/project-image.tsx`
-- **Music track**: update `TRACK` in `src/components/shared/floating-music-player.tsx`
-- **Security headers / CSP**: `next.config.ts`
+- **Spotify tracks** (one per theme): `TRACKS` in `src/lib/spotify.ts`
+- **Theme palettes**: CSS tokens in `src/app/globals.css` — `--congb812-*` is the raw cover palette, `.dark` maps it to semantic tokens
+- **Security headers / CSP**: `next.config.ts` (`frame-src https://open.spotify.com` is the only framed origin)
 
 ## Contact
 

@@ -11,7 +11,7 @@ import { AlbumStar } from "@/components/shared/album-star";
 const CATEGORY_COLORS = [
   { bg: "bg-[#5B8FE8]/10 border-[#5B8FE8]/25", icon: "fill-blue-ink", pill: "bg-[#5B8FE8]/15 text-blue-ink border-[#5B8FE8]/30" },
   { bg: "bg-primary/10 border-primary/25", icon: "fill-primary-ink", pill: "bg-primary/15 text-[#1B2E6E] dark:text-primary border-primary/30" },
-  { bg: "bg-[#FFE566]/20 border-[#FFE566]/35", icon: "fill-[#1B2E6E] dark:fill-[#FFE566]", pill: "bg-[#FFE566]/20 text-[#1B2E6E] dark:text-[#FFE566] border-[#FFE566]/35" },
+  { bg: "bg-[#FFE566]/20 border-[#FFE566]/35", icon: "fill-[#1B2E6E] dark:fill-primary-ink", pill: "bg-[#FFE566]/20 text-[#1B2E6E] dark:text-primary-ink border-[#FFE566]/35" },
   { bg: "bg-[#F5B8CC]/20 border-[#F5B8CC]/35", icon: "fill-pink-ink", pill: "bg-[#F5B8CC]/20 text-pink-ink border-[#F5B8CC]/35" },
   { bg: "bg-[#FF8C42]/10 border-[#FF8C42]/25", icon: "fill-orange-ink", pill: "bg-[#FF8C42]/15 text-orange-ink border-[#FF8C42]/30" },
 ];
@@ -30,7 +30,7 @@ export const Skills = () => {
 
   return (
     <section id="skills" className="relative w-full py-14 md:py-20 overflow-hidden">
-      <div className="absolute inset-0 bg-[#F8FBFF]/60 dark:bg-[#0F1B40]/20" />
+      <div className="absolute inset-0 bg-[#F8FBFF]/60 dark:bg-section-deep/20" />
       <div className="absolute top-0 right-0 w-[500px] h-[400px] bg-primary/6 rounded-full blur-[120px] -z-10" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[300px] bg-[#5B8FE8]/6 rounded-full blur-[100px] -z-10" />
       <AlbumStar size={60} className="top-[5%] left-[3%]"      style={{ animationDuration: "6.0s" }} />

@@ -8,7 +8,8 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 // effects set `style.cssText` directly), so style-src keeps 'unsafe-inline'. Next.js'
 // App Router streaming payload also relies on inline <script> tags without a nonce
 // wired up, so script-src does too — this CSP mainly blocks loading *external*
-// script/style/frame sources, not inline execution.
+// script/style/frame sources, not inline execution. The only allowed frame source is the
+// official Spotify embed behind the floating "picks" player (loaded on click).
 const CSP = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
@@ -16,7 +17,7 @@ const CSP = [
   "img-src 'self' data:",
   "font-src 'self' data:",
   "connect-src 'self' https://api.emailjs.com",
-  "media-src 'self'",
+  "frame-src https://open.spotify.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self' https://api.emailjs.com",

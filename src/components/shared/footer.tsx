@@ -23,7 +23,7 @@ export const Footer = () => {
   const { step } = useKonamiCode();
 
   return (
-    <footer className="w-full pt-10 pb-8 relative overflow-hidden bg-[#F0F6FF]/80 dark:bg-[#0A1232]/60">
+    <footer className="w-full pt-10 pb-8 relative overflow-hidden bg-[#F0F6FF]/80 dark:bg-section-deep/60">
       {/* Top edge gradient */}
       <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-primary/40 to-transparent" />
 
@@ -46,20 +46,21 @@ export const Footer = () => {
         {/* ── Branding mark ── */}
         <div className="flex flex-col items-center gap-2 mb-6">
           <div className="flex items-center gap-2.5">
-            <StarDeco className="w-4 h-4 text-[#FFE566] dark:text-[#FFF0B0] opacity-90" />
+            <StarDeco className="w-4 h-4 text-[#FFE566] dark:text-primary opacity-90" />
             <span
               className="font-bold text-xl tracking-tight text-foreground"
               style={{ fontFamily: "var(--font-fredoka)" }}
             >
               pahopu
             </span>
-            <StarDeco className="w-4 h-4 text-[#FFE566] dark:text-[#FFF0B0] opacity-90" />
+            <StarDeco className="w-4 h-4 text-[#FFE566] dark:text-primary opacity-90" />
           </div>
-          <p className="text-xs text-muted-foreground">{t("tagline")}</p>
+          <p className="text-xs text-muted-foreground dark:hidden">{t("caption_light")}</p>
+          <p className="text-xs text-muted-foreground hidden dark:block">{t("caption_dark")}</p>
         </div>
 
         {/* ── Konami code hint ── */}
-        <div className="flex items-center justify-center gap-0.5 mb-6 select-none">
+        <div className="flex items-center justify-center gap-0.5 mb-6 select-none" aria-hidden>
           {KONAMI_DISPLAY.map((key, i) => (
             <span
               key={i}
@@ -67,7 +68,7 @@ export const Footer = () => {
                 "w-6 h-6 flex items-center justify-center rounded-md border transition-all duration-200",
                 i < step
                   ? "text-primary-ink bg-primary/15 border-primary/30 shadow-sm shadow-primary/20"
-                  : "text-muted-foreground/20 border-muted-foreground/10"
+                  : "text-muted-foreground border-muted-foreground/20"
               )}
             >
               {"icon" in key
@@ -84,7 +85,7 @@ export const Footer = () => {
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Copyright className="w-4 h-4" />
             <span className="font-medium">{currentYear} Pham Hoang Phuc</span>
-            <span className="hidden sm:inline text-border">|</span>
+            <span className="hidden sm:block h-4 w-px bg-border" aria-hidden />
             <span className="hidden sm:inline">{t("rights")}</span>
           </div>
 

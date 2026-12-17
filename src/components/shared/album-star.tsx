@@ -20,7 +20,7 @@ export const AlbumStar = ({
       "absolute pointer-events-none select-none hidden md:block animate-float",
       dim
         ? "text-[#C5D8F5] dark:text-white/60 opacity-50 dark:opacity-[0.28]"
-        : "text-[#FFE566] dark:text-[#FFF0B0] opacity-55 dark:opacity-40",
+        : "text-[#FFE566] dark:text-primary opacity-55 dark:opacity-40",
       className
     )}
     aria-hidden
