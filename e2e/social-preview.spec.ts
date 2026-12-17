@@ -72,16 +72,21 @@ test.describe("social preview image and favicon wiring", () => {
   test.describe("tab icon follows the site theme, not just the OS", () => {
     test.use({ colorScheme: "light" });
     test("switching to CONGB812 on a light OS swaps the SVG icon, and it survives a locale change", async ({ page }) => {
-      const icon = page.locator('head link[rel~="icon"][type="image/svg+xml"]');
+      const hrefs = () =>
+        page
+          .locator('head link[rel~="icon"][type="image/svg+xml"]')
+          .evaluateAll((links) => links.map((l) => l.getAttribute("href")));
+      const expectAll = async (href: string) =>
+        expect.poll(async () => (await hrefs()).every((h) => h === href) && (await hrefs()).length > 0).toBe(true);
       await page.goto("/en");
-      await expect(icon).toHaveAttribute("href", "/favicon-light.svg");
+      await expectAll("/favicon-light.svg");
 
       await page.getByRole("button", { name: "Switch to CONGB812 (dark)" }).click();
-      await expect(icon).toHaveAttribute("href", "/favicon-dark.svg");
+      await expectAll("/favicon-dark.svg");
 
       await page.getByRole("button", { name: "Switch language" }).click();
       await expect(page).toHaveURL(/\/vi$/);
-      await expect(icon).toHaveAttribute("href", "/favicon-dark.svg");
+      await expectAll("/favicon-dark.svg");
     });
   });
 });
