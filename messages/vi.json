@@ -33,7 +33,7 @@
     "bio_2": "Với nền tảng Khoa học Máy tính vững chắc (GPA 9.14 / 10.0), tôi chuyên về hệ sinh thái Vue 3 & React, kết nối logic backend phức tạp với trải nghiệm người dùng mượt mà.",
     "edu_label": "Học vấn & Thành tích",
     "edu_line": "Cử nhân Khoa học Máy tính — Đại học Công nghệ Thông tin, 2020–2024",
-    "awards_line": "Học bổng xuất sắc · Sinh viên 5 tốt",
+    "awards_line": "Học bổng xuất sắc (top 8% sinh viên, 2020–2023); Giấy khen Sinh viên 5 tốt",
     "gpa": "9.14",
     "gpa_label": "GPA / 10.0",
     "gpa_badge": "Top 8% Xuất sắc",
@@ -110,7 +110,7 @@
       "achievements": [
         "Cổng ưu tiên giọng nói với đọc tự động, JavaScript bridge với app và xử lý focus cho screen reader trên iOS và Android; đã kiểm tra 20 màn hình với dữ liệu thật của đối tác.",
         "Thiết kế quy trình đọc văn bản dài để thông báo 25.000 ký tự và điều khoản đọc được trong giới hạn của dịch vụ giọng nói (27 và khoảng 11 đoạn thay vì hàng nghìn và khoảng 107).",
-        "Sửa lỗi riêng từng nền tảng (thứ tự vuốt VoiceOver, focus trên Android) phát hiện khi test trên Android TalkBack và iPhone VoiceOver, kèm hơn 800 test tự động trên dev và staging."
+        "Sửa lỗi riêng từng nền tảng (thứ tự vuốt VoiceOver, focus trên Android) phát hiện khi test trên Android TalkBack và iPhone VoiceOver, kèm hơn 770 test tự động."
       ],
       "caseStudy": {
         "overview": {
@@ -231,7 +231,7 @@
         "Bản đồ nơi trú ẩn tương tác với Leaflet + Google Maps, lớp polygon GeoJSON và clustering để quản lý dữ liệu cấp prefecture.",
         "Hệ thống job tạo map tile — UI dạng stepper wizard, pipeline dựa trên S3, sắp xếp layer bằng kéo thả.",
         "Pipeline dịch máy (Google Translate API) cho dữ liệu nơi trú ẩn đa ngôn ngữ; import/export CSV hàng loạt theo prefecture.",
-        "Làm chủ và duy trì hệ thống quản trị lâu dài: hơn 1.000 commit trong 7 tháng ở các mảng bản đồ, import, preview, dịch và quản lý tag."
+        "Làm chủ và duy trì hệ thống quản trị lâu dài ở các mảng bản đồ, import, preview, dịch và quản lý tag."
       ],
       "caseStudy": {
         "overview": {
@@ -293,17 +293,17 @@
     },
     "erp": {
       "title": "DIVA ERP — Hệ thống doanh nghiệp quy mô lớn",
-      "description": "Hệ sinh thái Enterprise Resource Planning toàn diện gồm 3 site tích hợp: Admin, POS và CRM. Được thiết kế để vận hành cho 2.000+ nhân viên và phục vụ 10.000+ khách hàng mỗi ngày.",
+      "description": "Hệ sinh thái Enterprise Resource Planning toàn diện gồm 3 site tích hợp: Admin, POS và CRM. Được thiết kế để vận hành cho 2.700+ nhân viên và quản lý dữ liệu của 19.000+ khách hàng.",
       "achievements": [
         "HR/Payroll Engine với bảng lương động, import/export Excel, và Affiliate Hub với theo dõi hoa hồng và xác minh chi trả.",
         "POS: gán hoa hồng linh hoạt theo từng sản phẩm/nhân viên, 360° Customer View và Smart Appointment Calendar được tối ưu hiệu năng.",
-        "Thư viện component dùng chung kiểu monorepo kèm code-splitting, giảm ~40% bundle size trên 3 site tích hợp."
+        "Thư viện component dùng chung kiểu monorepo kèm code-splitting, giảm bundle size và cải thiện thời gian tải cho các module chính trên 3 site tích hợp."
       ],
       "caseStudy": {
         "overview": {
           "challenge": "Hệ thống cần phục vụ 3 nhóm người dùng khác nhau (Admin, Sales, Support) với logic dùng chung nhưng giao diện riêng. Bundle size ngày càng lớn, khiến lần tải đầu chậm.",
           "solution": "Áp dụng **chiến lược kiểu Monorepo** để dùng chung UI component và business logic giữa 3 site. Triển khai **Code-splitting** để loại các module không dùng khỏi bundle của từng site.",
-          "impact": "Giảm bundle size **40%**, đảm bảo UI nhất quán và tăng tốc độ phát triển tính năng mới."
+          "impact": "Giảm bundle size và cải thiện thời gian tải cho các module chính, đảm bảo UI nhất quán và tăng tốc độ phát triển tính năng mới."
         },
         "diagram": {
           "title": "Lõi dùng chung",
@@ -317,14 +317,14 @@
           {
             "name": "Cổng Admin",
             "star": {
-              "situation": "Quản lý lương, hoa hồng và tồn kho cho 2.000+ nhân viên bằng tay dễ sai sót và chậm.",
+              "situation": "Quản lý lương, hoa hồng và tồn kho cho 2.700+ nhân viên bằng tay dễ sai sót và chậm.",
               "task": "Số hoá toàn bộ quy trình HR và Affiliate Marketing với độ chính xác cao và minh bạch.",
               "action": [
                 "**Payroll Engine:** Xây dựng bảng lương động hiển thị lương, bảo hiểm và thuế. Thêm import/export Excel để xử lý hàng loạt.",
                 "**Affiliate Hub:** Tạo quy trình phê duyệt toàn diện cho Collaborator, cho phép theo dõi hoa hồng tự động và xác minh chi trả.",
                 "**Gamification:** Phát triển hệ thống sự kiện 'Lucky Draw' có thể cấu hình với phần thưởng theo hạng để tăng tương tác khách hàng."
               ],
-              "result": "Giảm **50%** thời gian xử lý lương và mở rộng mạng lưới affiliate với việc theo dõi minh bạch."
+              "result": "Tinh gọn việc xử lý lương và mở rộng mạng lưới affiliate với việc theo dõi minh bạch."
             }
           },
           {
@@ -487,7 +487,7 @@
         "0": "Xây dựng CareLink — SaaS y tế B2B với 3 cổng Vue 3 (Admin, Provider, Doctor) gồm Statistics Dashboard, quản lý Provider và pipeline xuất PDF/Excel thông minh.",
         "1": "Xây dựng cổng thông tin ngành nước ưu tiên giọng nói (Vue 3, WebView bridge, Amazon Polly) cho ứng dụng di động của người khiếm thị, với xử lý focus cho screen reader trên iOS và Android; đã kiểm thử bằng Android TalkBack và iPhone VoiceOver (checklist 28 mục rút còn 20 mục áp dụng, 20 màn hình kiểm tra với dữ liệu thật của đối tác).",
         "2": "Thiết kế quy trình đọc văn bản dài giúp thông báo 25.000 ký tự và điều khoản pháp lý đọc được trong giới hạn của speech API.",
-        "3": "Mở rộng hai web app quản trị (điểm vào WebView, hiển thị theo từng app, từ điển) và duy trì hệ thống quản trị bản đồ hiểm hoạ (hơn 1.000 commit).",
+        "3": "Mở rộng hai web app quản trị (điểm vào WebView, hiển thị theo từng app, từ điển) và duy trì hệ thống quản trị bản đồ hiểm hoạ.",
         "4": "Dẫn dắt việc đổi thương hiệu MedLink → CareLink trên cả 3 cổng, bao gồm i18n, dark mode và cập nhật các component dùng chung."
       }
     },

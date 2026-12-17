@@ -125,7 +125,7 @@ export const PROJECTS = [
       "Interactive shelter mapping with Leaflet + Google Maps, GeoJSON polygon layers, and clustering for prefecture-level data management.",
       "Map tile generation job system — stepper wizard UI, S3-backed pipeline, drag-and-drop layer ordering.",
       "Machine translation pipeline (Google Translate API) for multilingual shelter data; bulk CSV import/export by prefecture.",
-      "Sustained ownership of the admin system: 1,000+ commits over 7 months across mapping, import, preview, translation and tag management.",
+      "Sustained ownership of the admin system across mapping, import, preview, translation and tag management.",
     ],
     featured: false,
     caseStudy: {
@@ -196,7 +196,7 @@ export const PROJECTS = [
     achievements: [
       "Built a voice-first portal with automatic read-aloud, a JavaScript bridge to the native app (speech, back, stay-logged-in) and screen-reader focus handling on iOS and Android; checked 20 screens against real partner data.",
       "Designed the read-aloud text pipeline: sentence splitting and piece merging so a 25,000-character notice and long legal texts fit the speech API limits (27 and about 11 pieces instead of thousands and about 107).",
-      "Fixed platform-specific accessibility bugs (VoiceOver swipe order, Android focus stopping speech) found while testing on Android TalkBack and iPhone VoiceOver, with 800+ automated tests across dev and staging.",
+      "Fixed platform-specific accessibility bugs (VoiceOver swipe order, Android focus stopping speech) found while testing on Android TalkBack and iPhone VoiceOver, with 770+ automated tests.",
     ],
     featured: false,
     caseStudy: {
@@ -276,7 +276,7 @@ export const PROJECTS = [
     id: "erp",
     title: "DIVA ERP - Large-scale Enterprise System",
     description:
-      "A comprehensive Enterprise Resource Planning ecosystem comprising 3 integrated sites: Admin, POS, and CRM. Designed to manage operations for 2,000+ employees and serve 10,000+ customers daily.",
+      "A comprehensive Enterprise Resource Planning ecosystem comprising 3 integrated sites: Admin, POS, and CRM. Designed to manage operations for 2,700+ employees and the data of 19,000+ customers.",
     image: "/images/erp-placeholder.png",
     tags: [
       "Vue 3",
@@ -293,7 +293,7 @@ export const PROJECTS = [
     achievements: [
       "HR/Payroll Engine with dynamic salary tables, Excel import/export, and Affiliate Hub with commission tracking and payout verification.",
       "POS: Flexible per-item/per-staff commission assignment, 360° Customer View, and Smart Appointment Calendar with performance optimization.",
-      "Monorepo-style shared component library with code-splitting that cut bundle size by ~40% across 3 integrated sites.",
+      "Monorepo-style shared component library with code-splitting that reduced bundle size and improved load times for key modules across 3 integrated sites.",
     ],
     featured: true,
     caseStudy: {
@@ -304,7 +304,7 @@ export const PROJECTS = [
         solution:
           "Adopted a **Monorepo-like strategy** to share UI components and business logic across 3 sites. Implemented **Code-splitting** to exclude unused modules from specific site bundles.",
         impact:
-          "Reduced bundle size by **40%**, ensured UI consistency, and accelerated development speed for new features.",
+          "Reduced bundle size and improved load times for key modules, ensured UI consistency, and accelerated development speed for new features.",
       },
       diagram: {
         type: "hub-spoke" as const,
@@ -318,7 +318,7 @@ export const PROJECTS = [
           icon: "LayoutDashboard",
           star: {
             situation:
-              "Managing payroll, commissions, and inventory for 2,000+ employees manually was error-prone and slow.",
+              "Managing payroll, commissions, and inventory for 2,700+ employees manually was error-prone and slow.",
             task: "Digitize the entire HR and Affiliate Marketing workflow with high precision and transparency.",
             action: [
               "**Payroll Engine:** Built a dynamic payroll table visualizing salary, insurance, and taxes. Added Excel import/export for bulk processing.",
@@ -326,7 +326,7 @@ export const PROJECTS = [
               "**Gamification:** Developed a configurable 'Lucky Draw' event system with tier-based rewards to boost customer engagement.",
             ],
             result:
-              "Reduced payroll processing time by **50%** and expanded the affiliate network with transparent tracking.",
+              "Streamlined payroll processing and expanded the affiliate network with transparent tracking.",
           },
         },
         {
@@ -581,7 +581,7 @@ export const EXPERIENCE = [
       "Built CareLink — a B2B healthcare SaaS with 3 Vue 3 portals (Admin, Provider, Doctor) featuring Statistics Dashboards, Provider management, and smart PDF/Excel export pipelines.",
       "Built a voice-first water-utility portal (Vue 3, WebView bridge, Amazon Polly) for the blind-user mobile app, with screen-reader focus handling on iOS and Android; tested with Android TalkBack and iPhone VoiceOver (28-item checklist narrowed to 20 applicable items, 20 screens checked with real partner data).",
       "Designed a long-text read-aloud pipeline that made 25,000-character notices and legal texts readable within speech-API limits.",
-      "Extended two admin web apps (WebView entry points, per-app visibility, dictionaries) and maintained a hazard-map admin system (1,000+ commits).",
+      "Extended two admin web apps (WebView entry points, per-app visibility, dictionaries) and maintained a hazard-map admin system.",
       "Led the MedLink → CareLink rebrand across all 3 portals including i18n, dark mode, and shared component updates.",
     ],
   },
