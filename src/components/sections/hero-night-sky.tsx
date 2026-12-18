@@ -75,7 +75,7 @@ export const HeroNightSky = () => (
           ["--twinkle-max" as string]: 0.95,
         }}
       >
-        <path d={SparklePath} fill="#F2C14E" />
+        <path d={SparklePath} fill="#F2C14E" stroke="#F2C14E" strokeWidth="1.4" strokeLinejoin="round" />
       </svg>
     ))}
 

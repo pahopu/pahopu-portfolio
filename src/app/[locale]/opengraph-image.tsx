@@ -3,6 +3,7 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
+import { boatArt } from "@/components/shared/paper-boat";
 
 // Node runtime: the image has no request-time inputs, so `next build` renders it once to a static PNG.
 // Static (not per-locale) alt: the file convention reads this export for og:image:alt, so it names
@@ -108,26 +109,7 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
           viewBox="0 0 200 140"
           style={{ position: "absolute", left: 760, top: 290 }}
         >
-          <ellipse cx="100" cy="126" rx="86" ry="6" fill={C.blue} opacity="0.4" />
-          <ellipse cx="100" cy="134" rx="52" ry="3" fill={C.blue} opacity="0.25" />
-          <path d="M100 10 L46 82 L100 82 Z" fill={C.paper} />
-          <path d="M100 10 L154 82 L100 82 Z" fill={C.shade} />
-          <path d="M14 84 L100 84 L100 116 L52 116 Z" fill={C.paper} />
-          <path d="M100 84 L186 84 L148 116 L100 116 Z" fill={C.shade} />
-          <path
-            d="M100 10 L46 82 L100 82 L154 82 Z M100 10 L100 116 M14 84 L186 84 L148 116 L52 116 Z"
-            fill="none"
-            stroke={C.fold}
-            strokeWidth="1.4"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M76 56 L78.2 61.6 L84 62.2 L79.7 66 L81 71.8 L76 68.8 L71 71.8 L72.3 66 L68 62.2 L73.8 61.6 Z"
-            fill={C.sunflower}
-            stroke={C.sunflower}
-            strokeWidth="1.5"
-            strokeLinejoin="round"
-          />
+          {boatArt({ paper: C.paper, shade: C.shade, fold: C.fold, water: C.blue, star: C.sunflower })}
         </svg>
 
         {/* Copy: stays inside x 80..740, y 150..480 */}

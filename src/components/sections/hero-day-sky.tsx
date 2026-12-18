@@ -1,4 +1,4 @@
-import { LayeredCloud } from "@/components/illustrations/cloud";
+import { Cloud } from "@/components/illustrations/cloud";
 import { SPARKLE } from "@/components/illustrations/paper";
 import { PaperPlane } from "@/components/shared/paper-plane";
 import { cn } from "@/lib/utils";
@@ -6,13 +6,14 @@ import { cn } from "@/lib/utils";
 const STAR_PATH = "M12 2L14.39 8.26L21 9.27L16.5 13.97L17.78 21L12 17.77L6.22 21L7.5 13.97L3 9.27L9.61 8.26Z";
 const SOFT_SHADOW = "drop-shadow(0 2px 3px rgb(18 48 127 / 0.28))";
 
-/* Sun: a paper disc with a ring of rounded rays and two soft halo sheets. Sits top-right like the moon. */
+/* Sun: a solid disc inside three soft concentric glows (decreasing opacity), ringed by eight short
+   round-capped rays. Sits top-right like the moon. */
 const Sun = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 200 200" className={cn("overflow-visible", className)} aria-hidden focusable="false">
     <defs>
       <radialGradient id="sun-haze" cx="50%" cy="50%" r="50%">
-        <stop offset="0" stopColor="#FFF4C2" stopOpacity="0.85" />
-        <stop offset="0.45" stopColor="#FFE9A0" stopOpacity="0.32" />
+        <stop offset="0" stopColor="#FFF4C2" stopOpacity="0.55" />
+        <stop offset="0.5" stopColor="#FFE9A0" stopOpacity="0.2" />
         <stop offset="1" stopColor="#FFE566" stopOpacity="0" />
       </radialGradient>
       <radialGradient id="sun-disc" cx="40%" cy="36%" r="70%">
@@ -21,26 +22,28 @@ const Sun = ({ className }: { className?: string }) => (
       </radialGradient>
     </defs>
     <circle cx="100" cy="100" r="170" fill="url(#sun-haze)" />
-    <g className="sun-spin">
-      {Array.from({ length: 12 }, (_, i) => (
-        <rect
+    <circle cx="100" cy="100" r="84" fill="#FFF4C2" opacity="0.14" />
+    <circle cx="100" cy="100" r="68" fill="#FFF4C2" opacity="0.24" />
+    <circle cx="100" cy="100" r="54" fill="#FFF4C2" opacity="0.42" />
+    <g className="sun-spin" stroke="#FFF1A8" strokeWidth="9" strokeLinecap="round">
+      {Array.from({ length: 8 }, (_, i) => (
+        <line
           key={i}
-          x="95" y="6" width="10" height="24" rx="5"
-          fill="#FFF1A8" opacity={i % 2 ? 0.75 : 0.95}
-          transform={`rotate(${i * 30} 100 100)`}
+          x1="100" y1="8" x2="100" y2="24"
+          opacity={i % 2 ? 0.7 : 0.95}
+          transform={`rotate(${i * 45} 100 100)`}
         />
       ))}
     </g>
-    <circle cx="100" cy="100" r="52" fill="#FFF4C2" opacity="0.6" />
     <circle cx="100" cy="100" r="42" fill="url(#sun-disc)" stroke="#FFD84A" strokeWidth="1.2" />
   </svg>
 );
 
-const Star = ({ size, color, className, style }: { size: number; color: string; className?: string; style?: React.CSSProperties }) => (
+const Star = ({ size, color, className, style, opacity = 1 }: { size: number; color: string; className?: string; style?: React.CSSProperties; opacity?: number }) => (
   <svg
     viewBox="0 0 24 24" width={size} height={size}
     className={cn("absolute", className)}
-    style={{ color, filter: SOFT_SHADOW, ...style }}
+    style={{ color, filter: SOFT_SHADOW, opacity, ...style }}
     aria-hidden
   >
     <path d={STAR_PATH} fill="currentColor" stroke="currentColor" strokeWidth="3.5" strokeLinejoin="round" />
@@ -59,7 +62,7 @@ const Sparkle = ({ size, color = "#FFFFFF", className, delay = 0 }: { size: numb
     }}
     aria-hidden
   >
-    <path d={SPARKLE} fill={color} />
+    <path d={SPARKLE} fill={color} stroke={color} strokeWidth="1.4" strokeLinejoin="round" />
   </svg>
 );
 
@@ -132,16 +135,16 @@ export const HeroDaySky = () => (
 
     {/* Layered paper clouds, two depths: near = bigger/faster, far = smaller/slower */}
     <div className="absolute bottom-0 left-0 cloud-near opacity-90">
-      <LayeredCloud className="w-48 h-24 xl:w-96 xl:h-48" />
+      <Cloud className="w-48 h-24 xl:w-96 xl:h-48" satellite />
     </div>
     <div className="absolute top-0 right-0 xl:top-[10%] xl:-right-4 cloud-near" style={{ animationDuration: "75s", animationDelay: "-20s" }}>
-      <LayeredCloud className="w-32 h-16 xl:w-72 xl:h-36" />
+      <Cloud className="w-32 h-16 xl:w-72 xl:h-36" flip satellite />
     </div>
     <div className="hidden xl:block absolute top-[10%] left-[3%] cloud-far opacity-70">
-      <LayeredCloud className="w-40 h-20" />
+      <Cloud className="w-40 h-20" variant="long" />
     </div>
     <div className="hidden xl:block absolute bottom-[16%] right-[1%] cloud-far opacity-70" style={{ animationDuration: "110s" }}>
-      <LayeredCloud className="w-44 h-22" />
+      <Cloud className="w-44 h-22" flip />
     </div>
 
     {/* Balloons: desktop margin only */}
@@ -160,9 +163,9 @@ export const HeroDaySky = () => (
 
     {/* Playful stars: small, consistent sizes, album palette, soft shadow */}
     <Star size={28} color="#FFE566" className="top-9 left-3 xl:top-[8%] xl:left-[6%] animate-float" style={{ animationDuration: "3.6s" }} />
-    <Star size={20} color="#F5B8CC" className="hidden xl:block top-[26%] left-[12%] animate-float" style={{ animationDuration: "4.4s", animationDelay: "0.8s" }} />
-    <Star size={20} color="#C8E645" className="bottom-44 right-4 xl:bottom-auto xl:top-[64%] xl:right-[5%] animate-float" style={{ animationDuration: "4.9s", animationDelay: "1.4s" }} />
-    <Star size={28} color="#FFE566" className="hidden xl:block bottom-[14%] left-[22%] animate-float" style={{ animationDuration: "4.1s", animationDelay: "0.4s" }} />
+    <Star size={20} color="#F5B8CC" opacity={0.85} className="hidden xl:block top-[26%] left-[12%] animate-float" style={{ animationDuration: "4.4s", animationDelay: "0.8s" }} />
+    <Star size={20} color="#C8E645" opacity={0.9} className="bottom-44 right-4 xl:bottom-auto xl:top-[64%] xl:right-[5%] animate-float" style={{ animationDuration: "4.9s", animationDelay: "1.4s" }} />
+    <Star size={28} color="#FFE566" opacity={0.8} className="hidden xl:block bottom-[14%] left-[22%] animate-float" style={{ animationDuration: "4.1s", animationDelay: "0.4s" }} />
 
     {/* Sparkles */}
     <Sparkle size={16} className="top-10 right-[30%] xl:top-[20%] xl:right-[22%]" delay={0.2} />

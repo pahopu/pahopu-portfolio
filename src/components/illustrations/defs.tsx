@@ -21,10 +21,6 @@ export const IllustrationDefs = () => (
         {stop("0.65", "var(--ill-paper)")}
         {stop("1", "var(--ill-paper-shade)")}
       </linearGradient>
-      <linearGradient id="ill-cloud" x1="0" y1="0" x2="0" y2="1">
-        {stop("0", "var(--ill-cloud-top)")}
-        {stop("1", "var(--ill-cloud-bottom)")}
-      </linearGradient>
       <radialGradient id="ill-mist" cx="50%" cy="50%" r="50%">
         {stop("0", "var(--ill-dust)", 0.28)}
         {stop("1", "var(--ill-dust)", 0)}
