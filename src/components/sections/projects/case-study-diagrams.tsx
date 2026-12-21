@@ -88,7 +88,9 @@ const TimelineDiagram = ({ timeline }: { timeline: NonNullable<CaseDiagram["time
   </Figure>
 );
 
-/* ---------- Before / after bars ---------- */
+/* ---------- Before / after bars ----------
+   The fill is inset inside the track border and both are pills, so the rounded ends stay concentric
+   and nothing paints over the outline. */
 
 const CompareBars = ({ compare }: { compare: NonNullable<CaseDiagram["compare"]> }) => {
   const max = Math.max(...compare.rows.map((r) => r.value));
@@ -98,9 +100,13 @@ const CompareBars = ({ compare }: { compare: NonNullable<CaseDiagram["compare"]>
         {compare.rows.map((row, i) => (
           <li key={row.label} className="grid grid-cols-[4.5rem_1fr] items-center gap-x-3 gap-y-1 sm:grid-cols-[4.5rem_1fr_11rem]">
             <span className="text-sm font-semibold text-foreground">{row.label}</span>
-            <span aria-hidden className="block h-7 rounded-lg border-2 border-border bg-card">
+            <span aria-hidden data-testid="compare-track" className="block h-7 rounded-full border-2 border-border bg-card p-[3px]">
               <span
-                className={cn("block h-full rounded-[6px]", i === 0 ? "bg-muted-foreground/60" : "bg-primary")}
+                data-testid="compare-fill"
+                className={cn(
+                  "block h-full min-w-[1.125rem] rounded-full",
+                  i === 0 ? "bg-muted-foreground/60 forced-colors:bg-[GrayText]" : "bg-primary forced-colors:bg-[Highlight]",
+                )}
                 style={{ width: `${Math.max((row.value / max) * 100, 4)}%` }}
               />
             </span>

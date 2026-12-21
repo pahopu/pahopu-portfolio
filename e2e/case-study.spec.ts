@@ -423,6 +423,78 @@ test.describe("case study diagrams at 390px", () => {
   });
 });
 
+/* The Before / After bars: the fill must sit inside the track's border with a gap, never painted over its rounded ends */
+async function expectBarFillsInsideTracks(page: Page, locale: Locale, label: string) {
+  await load(page, locale);
+  const dialog = await openCaseStudy(page, locale, "uv-portal");
+  const bars = dialog.getByRole("figure", { name: label });
+  await bars.scrollIntoViewIfNeeded();
+  const rows = await bars.getByTestId("compare-track").evaluateAll((tracks) =>
+    tracks.map((track) => {
+      const fill = track.querySelector<HTMLElement>('[data-testid="compare-fill"]')!;
+      const t = track.getBoundingClientRect();
+      const f = fill.getBoundingClientRect();
+      const cs = getComputedStyle(track);
+      const border = parseFloat(cs.borderTopWidth);
+      return {
+        gapLeft: f.left - (t.left + border),
+        gapRight: t.right - border - f.right,
+        gapTop: f.top - (t.top + border),
+        gapBottom: t.bottom - border - f.bottom,
+        trackRadius: parseFloat(cs.borderTopLeftRadius),
+        fillRadius: parseFloat(getComputedStyle(fill).borderTopLeftRadius),
+        fillHeight: f.height,
+        fillWidth: f.width,
+        border,
+      };
+    }),
+  );
+  expect(rows).toHaveLength(2);
+  for (const r of rows) {
+    // an inset on every side, so the border is never overpainted
+    for (const gap of [r.gapLeft, r.gapRight, r.gapTop, r.gapBottom]) expect(gap).toBeGreaterThanOrEqual(1);
+    // both ends are round, so the fill follows the curve of the track instead of poking into it
+    expect(r.fillRadius).toBeGreaterThanOrEqual(r.fillHeight / 2 - 0.5);
+    expect(r.trackRadius).toBeGreaterThanOrEqual(r.fillHeight / 2 + r.gapTop + r.border - 0.5);
+    expect(r.fillWidth).toBeGreaterThanOrEqual(r.fillHeight - 0.5);
+  }
+}
+
+for (const scheme of ["light", "dark"] as const) {
+  test.describe(`case study Before / After bars (${scheme})`, () => {
+    test.use({ colorScheme: scheme });
+
+    test("desktop: the fill sits inside the track border", async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await expectBarFillsInsideTracks(page, "en", "Pieces to read on the full terms page");
+    });
+
+    test("390px: the fill sits inside the track border", async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await expectBarFillsInsideTracks(page, "en", "Pieces to read on the full terms page");
+    });
+  });
+}
+
+test.describe("case study Before / After bars (Vietnamese, forced colors)", () => {
+  test.use({ viewport: { width: 390, height: 844 }, forcedColors: "active" });
+
+  test("the fill stays inside the track and keeps a colour different from the track", async ({ page }) => {
+    await load(page, "vi");
+    const dialog = await openCaseStudy(page, "vi", "uv-portal");
+    const fills = dialog.getByTestId("compare-fill");
+    await expect(fills).toHaveCount(2);
+    const track = dialog.getByTestId("compare-track").first();
+    const [fillBg, trackBg, trackBorder] = await Promise.all([
+      fills.first().evaluate((el) => getComputedStyle(el).backgroundColor),
+      track.evaluate((el) => getComputedStyle(el).backgroundColor),
+      track.evaluate((el) => getComputedStyle(el).borderTopColor),
+    ]);
+    expect(fillBg).not.toBe(trackBg);
+    expect(trackBorder).not.toBe(trackBg);
+  });
+});
+
 test.describe("case study dialog (Vietnamese)", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
