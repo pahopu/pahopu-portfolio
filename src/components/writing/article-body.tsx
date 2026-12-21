@@ -23,43 +23,56 @@ export function InlineRuns({ content }: { content: Inline[] }) {
   );
 }
 
-const focusRing =
-  "outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background";
-
+/* Below `sm` the table is laid out as one card per row, so nothing scrolls sideways. The table
+   elements keep explicit ARIA roles because `display: block` strips their native table semantics in
+   some browsers; the header row stays in the accessibility tree (visually hidden) and the visible
+   per-cell labels are aria-hidden, so a screen reader hears each header once. */
 function ArticleTable({ block, id }: { block: Extract<Block, { type: "table" }>; id: string }) {
   const captionId = `${id}-caption`;
   return (
-    // A wide table scrolls inside this region instead of the page; the region is focusable
-    // and named so keyboard and screen-reader users can reach and scroll it.
-    <div
-      role="region"
-      aria-labelledby={captionId}
-      tabIndex={0}
-      className={cn("my-8 overflow-x-auto rounded-xl border border-border bg-card", focusRing)}
-    >
-      <table className="w-full min-w-[34rem] border-collapse text-left text-[0.95rem] leading-snug">
-        <caption id={captionId} className="px-4 pb-2 pt-4 text-left text-sm font-bold text-muted-foreground">
+    <div className="my-8 sm:overflow-hidden sm:rounded-xl sm:border sm:border-border sm:bg-card">
+      <table
+        role="table"
+        aria-labelledby={captionId}
+        className="block w-full border-collapse text-left text-[0.95rem] leading-snug sm:table"
+      >
+        <caption
+          id={captionId}
+          className="mb-3 block text-left text-sm font-bold text-muted-foreground sm:table-caption sm:mb-0 sm:px-4 sm:pb-2 sm:pt-4"
+        >
           {block.caption}
         </caption>
-        <thead>
-          <tr className="border-b border-border bg-muted">
+        <thead role="rowgroup" className="sr-only sm:not-sr-only sm:table-header-group">
+          <tr role="row" className="sm:table-row sm:border-b sm:border-border sm:bg-muted">
             {block.headers.map((header) => (
-              <th key={header} scope="col" className="px-4 py-3 font-bold text-foreground">
+              <th key={header} role="columnheader" scope="col" className="px-4 py-3 font-bold text-foreground">
                 {header}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup" className="block sm:table-row-group">
           {block.rows.map((row, r) => (
-            <tr key={r} className="border-b border-border/70 last:border-0 align-top">
+            <tr
+              key={r}
+              role="row"
+              className="mb-3 block rounded-xl border border-border bg-card p-4 align-top last:mb-0 sm:mb-0 sm:table-row sm:rounded-none sm:border-0 sm:border-b sm:border-border/70 sm:bg-transparent sm:p-0 sm:last:border-b-0"
+            >
               {row.map((cell, col) =>
                 col === 0 ? (
-                  <th key={col} scope="row" className="whitespace-nowrap px-4 py-3 font-bold text-foreground">
+                  <th
+                    key={col}
+                    role="rowheader"
+                    scope="row"
+                    className="block text-base font-bold text-foreground sm:table-cell sm:whitespace-nowrap sm:px-4 sm:py-3 sm:text-[0.95rem]"
+                  >
                     <InlineRuns content={cell} />
                   </th>
                 ) : (
-                  <td key={col} className="px-4 py-3">
+                  <td key={col} role="cell" className="mt-2 block sm:mt-0 sm:table-cell sm:px-4 sm:py-3">
+                    <span aria-hidden className="block text-xs font-bold uppercase tracking-wide text-muted-foreground sm:hidden">
+                      {block.headers[col]}
+                    </span>
                     <InlineRuns content={cell} />
                   </td>
                 ),

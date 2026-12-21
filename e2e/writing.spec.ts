@@ -146,15 +146,41 @@ test.describe("the published article", () => {
     });
   }
 
-  test("on mobile the page does not scroll sideways and the table scrolls in its own region", async ({ page }) => {
+  test("on mobile the table becomes one card per row, with nothing clipped or scrolling sideways", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(URL_EN);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
-    const region = page.getByRole("region", { name: /four groups/ });
-    await expect(region).toHaveAttribute("tabindex", "0");
-    expect(await region.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
-    await region.focus();
-    await expect(region).toBeFocused();
+    const table = page.getByRole("table");
+    await expect(table.locator("caption")).toBeVisible();
+    // Table semantics are kept for assistive tech: 3 column headers, a row header per row
+    await expect(page.getByRole("columnheader")).toHaveCount(3);
+    await expect(page.getByRole("rowheader")).toHaveCount(4);
+    await expect(page.getByRole("row")).toHaveCount(5);
+    const cells = await table.evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      return {
+        scrolls: el.scrollWidth > el.clientWidth || (el.parentElement?.scrollWidth ?? 0) > (el.parentElement?.clientWidth ?? 0),
+        clipped: [...el.querySelectorAll("tbody th, tbody td")].filter((c) => {
+          const r = c.getBoundingClientRect();
+          return r.right > window.innerWidth + 0.5 || r.left < -0.5 || r.right > box.right + 0.5;
+        }).length,
+      };
+    });
+    expect(cells).toEqual({ scrolls: false, clipped: 0 });
+    // Every cell's text is visible, including the long "Example and reason" ones, each with its visible label
+    for (const reason of ["Voice and pronunciation.", "The portal has no pop-ups.", "its own text-size setting", "a due date and a test result"]) {
+      await expect(table.getByText(reason)).toBeVisible();
+    }
+    await expect(table.getByText("Example and reason", { exact: true }).first()).toBeVisible();
+    await expect(table.getByText("Count", { exact: true }).first()).toBeVisible();
+  });
+
+  test("on desktop it stays a real table with its header row", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(URL_EN);
+    expect(await page.getByRole("table").evaluate((el) => getComputedStyle(el).display)).toBe("table");
+    await expect(page.getByRole("columnheader", { name: "Example and reason" })).toBeVisible();
+    await expect(page.getByRole("table").getByText("Count", { exact: true }).locator("visible=true")).toHaveCount(1);
   });
 
   test("the skip link is reachable by keyboard and lands on the article body", async ({ page }) => {

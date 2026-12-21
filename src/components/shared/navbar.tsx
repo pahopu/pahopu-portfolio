@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/sheet";
 import { NAV_LINKS } from "@/constants";
 import { PALETTES, spawnDecoStar, toEffectTheme } from "@/lib/easter-egg-fx";
+import { activeSection as findActiveSection, navPage } from "@/lib/nav-active";
 import { cn, prefersReducedMotion } from "@/lib/utils";
 
 // Logo badge: always shows a star, colors transition smoothly with the theme
@@ -54,10 +55,13 @@ export const Navbar = ({ showWriting = false }: { showWriting?: boolean }) => {
 
   // Section links are anchors on the home page; from any other page (Writing) they lead back to it.
   const pathname = usePathname();
-  const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
+  const page = navPage(pathname, locale);
+  const isHome = page === "home";
   const sectionHref = (href: string) => (isHome ? href : `/${locale}${href}`);
   const writingHref = `/${locale}/writing`;
-  const writingActive = pathname === writingHref || pathname.startsWith(`${writingHref}/`);
+  const writingActive = page === "writing";
+  // One active item at a time: the route link on Writing pages, the section in view on the home page
+  const sectionCurrent = (href: string) => (isHome && activeSection === href ? "location" : undefined);
 
   // Star colours follow the active theme, read when each star is spawned
   const { resolvedTheme } = useTheme();
@@ -75,6 +79,18 @@ export const Navbar = ({ showWriting = false }: { showWriting?: boolean }) => {
     // Stay on the same page (e.g. a Writing article) in the other language
     const rest = isHome ? "" : window.location.pathname.slice(`/${locale}`.length);
     window.location.href = `/${next}${rest}`;
+  };
+
+  // On the home page a section link scrolls smoothly (Next's own hash handling jumps). From any other
+  // page, or with reduced motion or a modified click, the normal link navigation lands on the hash.
+  const goToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    setIsOpen(false);
+    if (!isHome || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || prefersReducedMotion()) return;
+    const target = document.getElementById(href.slice(1));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.history.pushState(null, "", href);
   };
 
   const handleLogoClick = (e: React.MouseEvent) => {
@@ -105,25 +121,34 @@ export const Navbar = ({ showWriting = false }: { showWriting?: boolean }) => {
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   };
 
-  // Active section tracking via scroll position
+  // Active section tracking via scroll position. Only on the home page: elsewhere the sections
+  // do not exist, and the navbar outlives route changes, so the effect re-runs with the page.
   useEffect(() => {
-    const links = NAV_LINKS
+    if (!isHome) return;
+    const sections = NAV_LINKS
       .map((link) => ({ href: link.href, el: document.getElementById(link.href.slice(1)) }))
       .filter((s): s is { href: string; el: HTMLElement } => s.el !== null);
 
     const update = () => {
-      const threshold = window.innerHeight * 0.35;
-      let active = links[0]?.href ?? "";
-      for (const { href, el } of links) {
-        if (el.getBoundingClientRect().top <= threshold) active = href;
-      }
-      setActiveSection(active);
+      const { scrollY, innerHeight } = window;
+      const atBottom = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      setActiveSection(
+        findActiveSection(
+          sections.map(({ href, el }) => ({ href, top: el.getBoundingClientRect().top })),
+          innerHeight,
+          atBottom,
+        ),
+      );
     };
 
     update();
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [isHome]);
 
   /* Cursor / touch star trail — always active */
   useEffect(() => {
@@ -254,16 +279,18 @@ export const Navbar = ({ showWriting = false }: { showWriting?: boolean }) => {
         </div>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={sectionHref(link.href)}
+              onClick={(e) => goToSection(e, link.href)}
+              aria-current={sectionCurrent(link.href)}
               className={cn(
                 "select-none text-sm font-medium transition-colors relative group",
                 "after:absolute after:-bottom-0.5 after:left-0 after:h-0.5 after:rounded-full after:bg-primary",
                 "after:transition-transform after:duration-300 after:origin-left",
-                activeSection === link.href
+                sectionCurrent(link.href)
                   ? "text-primary-ink after:scale-x-100"
                   : "text-foreground/70 hover:text-primary-ink after:scale-x-0 group-hover:after:scale-x-100"
               )}
@@ -307,7 +334,7 @@ export const Navbar = ({ showWriting = false }: { showWriting?: boolean }) => {
         </nav>
 
         {/* Mobile toggle */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <ModeToggle />
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
@@ -334,10 +361,11 @@ export const Navbar = ({ showWriting = false }: { showWriting?: boolean }) => {
                   <Link
                     key={link.href}
                     href={sectionHref(link.href)}
-                    onClick={() => setIsOpen(false)}
+                    onClick={(e) => goToSection(e, link.href)}
+                    aria-current={sectionCurrent(link.href)}
                     className={cn(
                       "select-none block py-4 px-6 text-lg font-medium hover:text-primary-ink hover:bg-accent/50 hover:pl-8 transition-all border-b border-border/40 last:border-0",
-                      activeSection === link.href ? "text-primary-ink" : "text-foreground/80"
+                      sectionCurrent(link.href) ? "text-primary-ink" : "text-foreground/80"
                     )}
                   >
                     {t(link.key as "about" | "skills" | "projects" | "experience" | "contact")}
