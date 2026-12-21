@@ -155,7 +155,8 @@
     "rights": "All rights reserved.",
     "caption_light": "Made with music and stars",
     "caption_dark": "Under the moon, between sunflowers and stars",
-    "full_name": "Pham Hoang Phuc"
+    "full_name": "Pham Hoang Phuc",
+    "writing": "Writing"
   },
   "easter_egg": {
     "konami": "You found the secret!",
@@ -180,5 +181,13 @@
     "back": "Back to Writing",
     "toc": "On this page",
     "skip_to_article": "Skip to the article"
+  },
+  "writing_preview": {
+    "label": "Writing",
+    "heading": "Notes from my work",
+    "intro": "A few notes on accessibility and front-end work.",
+    "read": "Read the article",
+    "all": "All writing",
+    "language_chip": "English"
   }
 }

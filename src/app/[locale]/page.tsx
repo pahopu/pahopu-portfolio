@@ -4,10 +4,11 @@ import { Experience } from "@/components/sections/experience";
 import { Hero } from "@/components/sections/hero";
 import { Projects } from "@/components/sections/projects";
 import { Skills } from "@/components/sections/skills";
+import { WritingPreview } from "@/components/sections/writing-preview";
 import { IllustrationDefs } from "@/components/illustrations/defs";
 import { PublishedWritingProvider } from "@/components/providers/published-writing";
 import { Footer } from "@/components/shared/footer";
-import { publishedSlugs } from "@/content/writing";
+import { publishedSlugs, showWritingInNav } from "@/content/writing";
 import { setRequestLocale } from "next-intl/server";
 
 export default async function Home({
@@ -29,9 +30,10 @@ export default async function Home({
           <Projects />
         </PublishedWritingProvider>
         <Experience />
+        <WritingPreview />
         <ContactSection />
       </main>
-      <Footer />
+      <Footer showWriting={showWritingInNav()} />
     </div>
   );
 }

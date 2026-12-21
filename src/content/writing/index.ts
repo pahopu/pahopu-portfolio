@@ -76,6 +76,15 @@ export function publishedSlugs(articles: Article[] = ARTICLES): string[] {
   return articles.filter((a) => a.published).map((a) => a.slug);
 }
 
+/** The home page teaser: published articles only (never a draft, even in dev), newest first, capped. */
+export const WRITING_PREVIEW_MAX = 3;
+export function previewArticles(articles: Article[] = ARTICLES, max = WRITING_PREVIEW_MAX): Article[] {
+  return visibleArticles(
+    articles.filter((a) => a.published),
+    false,
+  ).slice(0, max);
+}
+
 export function headingId(text: string): string {
   return text
     .toLowerCase()

@@ -155,7 +155,8 @@
     "rights": "Bản quyền được bảo lưu.",
     "caption_light": "Làm bằng âm nhạc và những vì sao",
     "caption_dark": "Dưới ánh trăng, giữa hoa hướng dương và những vì sao",
-    "full_name": "Phạm Hoàng Phúc"
+    "full_name": "Phạm Hoàng Phúc",
+    "writing": "Bài viết"
   },
   "project_content": {
     "uv-portal": {
@@ -672,5 +673,13 @@
     "back": "Quay lại Bài viết",
     "toc": "Trong bài viết",
     "skip_to_article": "Chuyển đến nội dung bài viết"
+  },
+  "writing_preview": {
+    "label": "Bài viết",
+    "heading": "Ghi chép từ công việc",
+    "intro": "Vài ghi chép về khả năng tiếp cận và công việc front-end.",
+    "read": "Đọc bài viết",
+    "all": "Tất cả bài viết",
+    "language_chip": "Bài viết bằng tiếng Anh"
   }
 }

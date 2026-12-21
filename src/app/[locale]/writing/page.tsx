@@ -1,7 +1,7 @@
 import { ArticleMeta } from "@/components/writing/article-meta";
 import { DraftBadge } from "@/components/writing/draft-badge";
 import { Footer } from "@/components/shared/footer";
-import { visibleNow } from "@/content/writing";
+import { showWritingInNav, visibleNow } from "@/content/writing";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/structured-data";
@@ -89,7 +89,7 @@ export default async function WritingPage({ params }: Props) {
           </ul>
         </div>
       </div>
-      <Footer />
+      <Footer showWriting={showWritingInNav()} />
     </div>
   );
 }

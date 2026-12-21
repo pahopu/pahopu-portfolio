@@ -6,6 +6,7 @@ import { HERO_SOCIALS } from "@/constants";
 import { useKonamiCode } from "@/hooks/use-konami-code";
 import { cn } from "@/lib/utils";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Code2, Copyright, type LucideIcon } from "lucide-react";
+import { Link as LocaleLink } from "@/i18n/navigation";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
@@ -18,7 +19,7 @@ const KONAMI_DISPLAY: KonamiKey[] = [
   { char: "B" }, { char: "A" },
 ];
 
-export const Footer = () => {
+export const Footer = ({ showWriting = false }: { showWriting?: boolean }) => {
   const t = useTranslations("footer");
   const currentYear = new Date().getFullYear();
   const { step } = useKonamiCode();
@@ -91,6 +92,14 @@ export const Footer = () => {
 
           {/* Social links */}
           <div className="flex items-center gap-3">
+            {showWriting && (
+              <LocaleLink
+                href="/writing"
+                className="select-none flex min-h-11 items-center rounded-md px-2 text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-primary-ink focus-visible:ring-[3px] focus-visible:ring-ring/60"
+              >
+                {t("writing")}
+              </LocaleLink>
+            )}
             {HERO_SOCIALS.map((social, index) => (
               <Link
                 key={index}

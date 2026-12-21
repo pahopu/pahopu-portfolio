@@ -3,7 +3,7 @@ import { ArticleMeta } from "@/components/writing/article-meta";
 import { DraftBadge } from "@/components/writing/draft-badge";
 import { TableOfContents } from "@/components/writing/table-of-contents";
 import { Footer } from "@/components/shared/footer";
-import { findVisibleArticle, ARTICLES, draftsAllowed, visibleNow } from "@/content/writing";
+import { findVisibleArticle, ARTICLES, draftsAllowed, showWritingInNav, visibleNow } from "@/content/writing";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { buildArticleJsonLd, SITE_URL, serializeJsonLd } from "@/lib/structured-data";
@@ -108,7 +108,7 @@ export default async function ArticlePage({ params }: Props) {
           </article>
         </div>
       </div>
-      <Footer />
+      <Footer showWriting={showWritingInNav()} />
     </div>
   );
 }
