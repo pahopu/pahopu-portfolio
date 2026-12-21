@@ -83,6 +83,7 @@
     "dialog_challenge": "Thách thức",
     "dialog_solution": "Giải pháp kỹ thuật",
     "dialog_impact": "Tác động chính",
+    "dialog_lessons": "Điều tôi sẽ làm khác đi",
     "dialog_context": "Bối cảnh",
     "dialog_did": "Tôi đã làm",
     "dialog_result": "Kết quả",
@@ -92,13 +93,12 @@
     "meta_status": "Trạng thái",
     "meta_stack": "Công nghệ chính",
     "role_frontend": "Lập trình viên Front-End",
+    "role_lead_a11y": "Front-End lead (PIC), kiểm thử screen reader",
     "team_of": "Nhóm {count} người",
     "team_solo": "Làm một mình",
     "status_private": "Dự án riêng tư",
     "status_unreleased": "Chưa phát hành",
     "status_academic": "Đồ án",
-    "subtitle_academic_team": "Đồ án nhóm",
-    "subtitle_academic_solo": "Đồ án cá nhân",
     "present": "nay",
     "contact_me": "Liên hệ với tôi",
     "view_code": "Xem code",
@@ -167,7 +167,13 @@
         "overview": {
           "challenge": "Người khiếm thị cần kiểm tra mức dùng nước, thanh toán và thông báo ngay trong ứng dụng họ đã quen dùng, không cần giao diện hình ảnh, trong khi dịch vụ giọng nói giới hạn lượng văn bản có thể đọc trong một lần.",
           "solution": "Cổng Vue 3 chạy trong WebView, tạo văn bản đọc từ dữ liệu, giao tiếp với app qua một message bridge nhỏ, quản lý focus của screen reader trên cả hai nền tảng và cắt văn bản dài thành các đoạn câu nằm trong giới hạn của dịch vụ.",
-          "impact": "Xây dựng và kiểm thử một cổng ưu tiên screen reader trên dev và staging, với Android TalkBack và iPhone VoiceOver; nội dung dài trước đây báo lỗi đọc nay đã đọc được. Lối vào cho người khiếm thị chưa được phát hành."
+          "impact": "Xây dựng và kiểm thử một cổng ưu tiên screen reader trên dev và staging, với Android TalkBack và iPhone VoiceOver. Lối vào cho người khiếm thị chưa được phát hành.",
+          "impactPoints": [
+            "Checklist screen reader 28 mục được rút còn 20 mục áp dụng được.",
+            "20 màn hình được kiểm tra bằng dữ liệu thật của đối tác.",
+            "Văn bản dài: trang điều khoản đầy đủ từ khoảng 107 đoạn xuống khoảng 11, và một thông báo thử khoảng 25.000 ký tự nay đã đọc được.",
+            "Khoảng im lặng 6–7 giây giữa các đoạn được loại bỏ nhờ chuẩn bị đoạn kế tiếp trong khi đoạn hiện tại đang phát."
+          ]
         },
         "diagram": {
           "title": "Quy trình đọc tự động (read-aloud)",
@@ -177,7 +183,39 @@
             "Tách và gộp đoạn",
             "Bridge với app",
             "Dịch vụ giọng nói"
-          ]
+          ],
+          "timeline": {
+            "title": "Cổng focus của VoiceOver",
+            "steps": [
+              {
+                "label": "App đặt focus vào “Đọc màn hình này”."
+              },
+              {
+                "label": "Cổng thông tin đánh dấu các vùng còn lại là inert và aria-hidden."
+              },
+              {
+                "label": "Cổng được mở, header và nút Quay lại được tạo lại.",
+                "time": "Khoảng 400 ms sau"
+              },
+              {
+                "label": "Nút Quay lại nhập vào thứ tự vuốt."
+              }
+            ]
+          },
+          "compare": {
+            "title": "Số đoạn cần đọc của trang điều khoản đầy đủ",
+            "unit": "đoạn",
+            "rows": [
+              {
+                "label": "Trước",
+                "text": "khoảng 107"
+              },
+              {
+                "label": "Sau",
+                "text": "khoảng 11"
+              }
+            ]
+          }
         },
         "modules": [
           {
@@ -220,6 +258,11 @@
               "result": "Người vận hành xuất bản và kiểm soát cổng từ các trang quản trị trên dev và staging."
             }
           }
+        ],
+        "lessons": [
+          "Kiểm thử trên Android sớm hơn và nhiều hơn. Cách focus trên Android khác iPhone: thường focus vào khung bao quanh và khung WebView bên ngoài.",
+          "Kiểm thử bản sửa thời gian của VoiceOver trên nhiều hơn một chiếc iPhone. Giới hạn đã biết: chỉ thử trên một iPhone, biên khoảng 100 ms.",
+          "Ghi lại các giới hạn chấp nhận được ngay trong lúc làm. Giới hạn đã biết: trên Android, khi chạm tay vào nút Lưu trong lúc con trỏ vẫn còn trong ô nhập, một lỗi hiện ra nhưng TalkBack không đọc."
         ]
       }
     },
@@ -238,11 +281,36 @@
           "impact": "Giao một sản phẩm đa cổng với UX nhất quán, phân quyền theo từng người dùng và Statistics Dashboard đầy đủ tính năng, là công cụ phân tích chính cho cả ba nhóm người dùng."
         },
         "diagram": {
-          "title": "Kiến trúc 3 cổng",
+          "title": "Ba cổng trên một nền tảng dùng chung",
           "nodes": [
-            "Cổng Admin",
-            "Cổng Doctor",
-            "Cổng Provider"
+            {
+              "label": "Cổng Admin",
+              "items": [
+                "Dashboard thống kê"
+              ]
+            },
+            {
+              "label": "Cổng Doctor",
+              "items": [
+                "Dashboard thống kê"
+              ]
+            },
+            {
+              "label": "Cổng Provider",
+              "items": [
+                "Dashboard thống kê"
+              ]
+            }
+          ],
+          "bases": [
+            {
+              "label": "Phân quyền theo loại người dùng",
+              "sub": "CASL"
+            },
+            {
+              "label": "Nền tảng dùng chung",
+              "sub": "Vuetify 3 · UnoCSS · Pinia"
+            }
           ]
         },
         "modules": [
@@ -357,12 +425,39 @@
           "impact": "Giảm bundle size và cải thiện thời gian tải cho các module chính, đảm bảo UI nhất quán và tăng tốc độ phát triển tính năng mới."
         },
         "diagram": {
-          "title": "Lõi dùng chung",
+          "title": "Ba site trên một thư viện dùng chung",
           "nodes": [
-            "Admin",
-            "POS",
-            "CRM"
-          ]
+            {
+              "label": "Admin",
+              "items": [
+                "Bảng lương",
+                "Affiliate Hub",
+                "Lucky Draw"
+              ]
+            },
+            {
+              "label": "POS",
+              "items": [
+                "Quy tắc hoa hồng",
+                "Góc nhìn khách hàng 360°",
+                "Lịch hẹn"
+              ]
+            },
+            {
+              "label": "CRM",
+              "items": [
+                "Chi tiết ticket",
+                "Luồng trạng thái"
+              ]
+            }
+          ],
+          "bases": [
+            {
+              "label": "Thư viện component dùng chung",
+              "sub": "Component UI và logic nghiệp vụ dùng chung cho cả ba site"
+            }
+          ],
+          "note": "Ô nét đứt là các module chỉ tải khi cần: code splitting giữ bundle của mỗi site chỉ gồm module của riêng nó, và các module không phụ thuộc lẫn nhau."
         },
         "modules": [
           {

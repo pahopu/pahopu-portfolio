@@ -51,6 +51,8 @@ export const HERO_SOCIALS = [
 export interface ProjectMeta {
   /** Work role (company projects). Academic projects show the team instead. */
   role?: "frontend";
+  /** A second role held on the same project, shown under `role`. */
+  roleExtra?: "lead_a11y";
   /** Known team size: a number, or "solo". */
   team?: number | "solo";
   /** "YYYY-MM" or "YYYY"; no `end` means ongoing. */
@@ -98,9 +100,16 @@ export const PROJECTS = [
           "Reduced bundle size and improved load times for key modules, ensured UI consistency, and accelerated development speed for new features.",
       },
       diagram: {
-        type: "hub-spoke" as const,
-        title: "Shared Core",
-        nodes: [{ label: "Admin" }, { label: "POS" }, { label: "CRM" }],
+        type: "sites" as const,
+        title: "Three sites on one shared library",
+        lazyItems: true,
+        nodes: [
+          { label: "Admin", items: ["Payroll engine", "Affiliate Hub", "Lucky Draw"] },
+          { label: "POS", items: ["Commission rules", "360° Customer View", "Appointment Calendar"] },
+          { label: "CRM", items: ["Ticket details", "Status flow"] },
+        ],
+        bases: [{ label: "Shared component library", sub: "UI components and business logic used by all three sites" }],
+        note: "Dashed boxes are modules loaded on demand: code splitting keeps each site's bundle to its own modules, and the modules do not depend on each other.",
       },
       modules: [
         {
@@ -184,9 +193,17 @@ export const PROJECTS = [
           "Delivered a cohesive multi-portal product with consistent UX, permission-aware feature access, and a full-featured Statistics Dashboard as the primary analytical tool for all three user groups.",
       },
       diagram: {
-        type: "hub-spoke" as const,
-        title: "3-Portal Architecture",
-        nodes: [{ label: "Admin Portal" }, { label: "Doctor Portal" }, { label: "Provider Portal" }],
+        type: "sites" as const,
+        title: "Three portals on one shared base",
+        nodes: [
+          { label: "Admin Portal", items: ["Statistics dashboard"] },
+          { label: "Doctor Portal", items: ["Statistics dashboard"] },
+          { label: "Provider Portal", items: ["Statistics dashboard"] },
+        ],
+        bases: [
+          { label: "Permission gating per user type", sub: "CASL" },
+          { label: "Shared base", sub: "Vuetify 3 · UnoCSS · Pinia" },
+        ],
       },
       modules: [
         {
@@ -226,7 +243,7 @@ export const PROJECTS = [
   /* --- PROJECT 3: UNI-VOICE WATER PORTAL --- */
   {
     id: "uv-portal",
-    meta: { role: "frontend", period: { start: "2026-03" }, status: "unreleased", stack: ["Vue 3", "TypeScript", "WebView bridge"] } as ProjectMeta,
+    meta: { role: "frontend", roleExtra: "lead_a11y", period: { start: "2026-03" }, status: "unreleased", stack: ["Vue 3", "TypeScript", "WebView bridge"] } as ProjectMeta,
     title: "Uni-Voice — Water Portal for Blind Users",
     description:
       "Voice-first portal inside a blind-user mobile app for a water utility: usage, payments and notices read aloud. Not yet released.",
@@ -247,7 +264,13 @@ export const PROJECTS = [
         solution:
           "A Vue 3 portal in a WebView that builds the spoken text from the data, talks to the app through a small message bridge, manages screen-reader focus on both platforms, and cuts long texts into sentence pieces within the service limits.",
         impact:
-          "Built and tested a screen-reader-first portal on dev and staging, with Android TalkBack and iPhone VoiceOver; long-form content that previously failed with a read error now reads. The blind-user entry point is not released yet.",
+          "Built and tested a screen-reader-first portal on dev and staging, with Android TalkBack and iPhone VoiceOver. The blind-user entry point is not released yet.",
+        impactPoints: [
+          "A 28-item screen-reader checklist narrowed to the 20 items that apply.",
+          "20 screens checked with real partner data.",
+          "Long text: the full terms page went from about 107 pieces to about 11, and a test notice of roughly 25,000 characters now reads.",
+          "About 6 to 7 seconds of silence between pieces removed by preparing the next piece while the current one plays.",
+        ],
       },
       diagram: {
         type: "pipeline" as const,
@@ -259,7 +282,29 @@ export const PROJECTS = [
           { label: "App bridge" },
           { label: "Speech service" },
         ],
+        timeline: {
+          title: "VoiceOver focus gate",
+          steps: [
+            { label: "The app places focus on “Read this screen”." },
+            { label: "The portal marks the other regions inert and aria-hidden." },
+            { label: "The gate is released and the header and Back button are recreated.", time: "About 400 ms later" },
+            { label: "Back joins the swipe order." },
+          ],
+        },
+        compare: {
+          title: "Pieces to read on the full terms page",
+          unit: "pieces",
+          rows: [
+            { label: "Before", value: 107, text: "about 107" },
+            { label: "After", value: 11, text: "about 11" },
+          ],
+        },
       },
+      lessons: [
+        "Test on Android earlier and more. Its focus behaviour differs from iPhone: it often focuses the surrounding box and the outer WebView frame.",
+        "Test the VoiceOver timing fix on more than one iPhone. Known limit: tested on one iPhone, with a margin of about 100 ms.",
+        "Write down accepted limits as I go. Known limit: on Android, touching the Save button with a finger while the cursor is still in the field shows an error that TalkBack does not read.",
+      ],
       modules: [
         {
           id: "a11y-ui",

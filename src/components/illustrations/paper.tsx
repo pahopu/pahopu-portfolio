@@ -67,7 +67,7 @@ export const Scene = ({ children, kind, tech, dot = "var(--ill-accent)" }: Scene
       data-testid="project-art-scene"
       viewBox="0 12 400 186"
       preserveAspectRatio="xMidYMid meet"
-      className="absolute inset-x-0 top-0 w-full h-[calc(100%-3.25rem)]"
+      className="art-scene absolute inset-x-0 top-0 w-full h-[calc(100%-3.25rem)]"
       aria-hidden
       focusable="false"
       fill="none"
@@ -78,7 +78,7 @@ export const Scene = ({ children, kind, tech, dot = "var(--ill-accent)" }: Scene
     </svg>
     <div
       data-testid="project-art-chip"
-      className="absolute bottom-2 left-3 z-10 rounded-lg px-2.5 py-1 text-left shadow-md"
+      className="art-chip absolute bottom-2 left-3 z-10 rounded-lg px-2.5 py-1 text-left shadow-md"
       style={{ background: "var(--ill-paper)", color: "var(--ill-ink)" }}
     >
       <div className="text-[11px] leading-4 font-mono uppercase tracking-wider" style={{ color: "var(--ill-ink-2)" }}>{kind}</div>

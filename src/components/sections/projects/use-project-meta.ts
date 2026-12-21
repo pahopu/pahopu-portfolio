@@ -8,7 +8,7 @@ const formatMonth = (value: string, locale: string) => {
   );
 };
 
-/** Translated role/period/status/team facts for a project plus the one-line subtitle built from them. */
+/** Translated role/period/status/team facts for a project. */
 export const useProjectMeta = ({ meta }: { meta: ProjectMeta }) => {
   const t = useTranslations("projects");
   const locale = useLocale();
@@ -21,15 +21,14 @@ export const useProjectMeta = ({ meta }: { meta: ProjectMeta }) => {
   const role = meta.role ? t(`role_${meta.role}`) : undefined;
   const team =
     meta.team === undefined ? undefined : meta.team === "solo" ? t("team_solo") : t("team_of", { count: meta.team });
-  const lead =
-    role ?? (meta.team === "solo" ? t("subtitle_academic_solo") : t("subtitle_academic_team"));
+  const roleExtra = meta.roleExtra ? t(`role_${meta.roleExtra}`) : undefined;
 
   return {
     role,
+    roleExtra,
     team,
     period,
     status: t(`status_${meta.status}`),
     stack: meta.stack,
-    subtitle: [lead, period, meta.stack.join(", ")].join(" · "),
   };
 };

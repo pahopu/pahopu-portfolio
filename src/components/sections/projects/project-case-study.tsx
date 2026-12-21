@@ -1,38 +1,26 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   ArrowRight,
   Box,
   CheckCircle2,
-  Cpu,
-  Database,
-  Gamepad2,
   Layers,
   LayoutDashboard,
   Lightbulb,
   MapPin,
-  RefreshCw,
-  Search,
+  Route,
   ShoppingCart,
   Target,
   Users,
   Zap,
 } from "lucide-react";
+import type { CaseDiagram } from "@/lib/localize-content";
+import { CaseStudyDiagram } from "./case-study-diagrams";
 
 /* --- INTERFACES --- */
-
-interface ArchitectureDiagram {
-  type: "hub-spoke" | "pipeline" | "layers";
-  title: string;
-  nodes: {
-    label: string;
-    sub?: string;
-  }[];
-}
 
 interface CaseStudyModule {
   id: string;
@@ -52,8 +40,12 @@ interface CaseStudyProps {
       challenge: string;
       solution: string;
       impact: string;
+      /** Verified facts shown as a list under the impact sentence. */
+      impactPoints?: string[];
     };
-    diagram?: ArchitectureDiagram;
+    diagram?: CaseDiagram;
+    /** "What I would do differently": short lessons, only where the work supports them. */
+    lessons?: string[];
     modules: CaseStudyModule[];
   };
 }
@@ -89,200 +81,32 @@ const getIcon = (name: string) => {
   }
 };
 
-/* --- COMPONENT: DIAGRAM RENDERER --- */
-
-const DiagramRenderer = ({ data }: { data: ArchitectureDiagram }) => {
-  /* --- STYLE 1: HUB & SPOKE (ERP) --- */
-  if (data.type === "hub-spoke") {
-    return (
-      <div className="w-full h-48 bg-muted/30 rounded-xl border border-dashed border-primary/20 flex items-center justify-center relative overflow-hidden">
-        {/* Background Grid */}
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] bg-size-[16px_16px]" />
-
-        <div className="flex items-center gap-2 sm:gap-6 z-10 px-4">
-          {/* Left/Top Nodes */}
-          <div className="flex flex-col gap-2">
-            {data.nodes.slice(0, 3).map((node, i) => (
-              <Badge
-                key={i}
-                variant="outline"
-                className="bg-background py-1 justify-center min-w-[70px]"
-              >
-                {node.label}
-              </Badge>
-            ))}
-          </div>
-
-          {/* Connection Lines */}
-          <div className="flex flex-col items-center">
-            <div className="h-px w-4 sm:w-8 bg-primary/40" />
-            <div className="w-2 h-2 rounded-full bg-primary" />
-            <div className="h-px w-4 sm:w-8 bg-primary/40" />
-          </div>
-
-          {/* Center Core */}
-          <div className="p-3 bg-background border rounded-lg shadow-sm text-center min-w-[100px]">
-            <span className="text-xs font-bold text-primary-ink block">
-              {data.title}
-            </span>
-            <span className="text-xs text-muted-foreground">
-              Core Logic
-            </span>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  /* --- STYLE 2: PIPELINE (AI / IMAGE LENS) --- */
-  if (data.type === "pipeline") {
-    return (
-      <div className="w-full py-6 bg-muted/30 rounded-xl border border-dashed border-primary/20 flex flex-col items-center justify-center relative overflow-hidden">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-5 bg-[linear-gradient(45deg,#3b82f6_1px,transparent_1px)] bg-size-[12px_12px]" />
-
-        <div className="z-10 flex flex-col sm:flex-row items-center gap-2 overflow-x-auto max-w-full px-4">
-          {data.nodes.map((node, i) => (
-            <div
-              key={i}
-              className="flex flex-col sm:flex-row items-center gap-2"
-            >
-              {/* Node Card */}
-              <div className="flex flex-col items-center gap-1 bg-background border p-3 rounded-lg shadow-xs min-w-[100px]">
-                <div className="p-1.5 rounded-full bg-primary/10 text-primary-ink">
-                  {i === 0 ? (
-                    <Search size={16} />
-                  ) : i === 1 ? (
-                    <Cpu size={16} />
-                  ) : i === 2 ? (
-                    <Database size={16} />
-                  ) : (
-                    <CheckCircle2 size={16} />
-                  )}
-                </div>
-                <span className="text-xs font-bold">{node.label}</span>
-                <span className="text-xs text-muted-foreground">
-                  {node.sub}
-                </span>
-              </div>
-
-              {/* Arrow Connector */}
-              {i < data.nodes.length - 1 && (
-                <ArrowRight
-                  className="text-muted-foreground/40 rotate-90 sm:rotate-0"
-                  size={20}
-                />
-              )}
-            </div>
-          ))}
-        </div>
-        <p className="text-xs text-muted-foreground mt-4 font-mono uppercase tracking-widest">
-          {data.title}
-        </p>
-      </div>
-    );
-  }
-
-  /* --- STYLE 3: LAYERS (GAME ENGINE / MARIO) --- */
-  if (data.type === "layers") {
-    return (
-      <div className="w-full py-6 bg-muted/30 rounded-xl border border-dashed border-primary/20 flex flex-col items-center justify-center relative overflow-hidden">
-        {/* Background Stripes */}
-        <div className="absolute inset-0 opacity-5 bg-[linear-gradient(to_bottom,#3b82f6_1px,transparent_1px)] bg-size-[100%_20px]" />
-
-        <div className="z-10 flex flex-col gap-1 w-full max-w-[280px]">
-          {data.nodes.map((node, i) => (
-            <div
-              key={i}
-              className="w-full bg-background border border-b-4 border-b-muted border-x-border p-2 rounded-md text-center shadow-xs flex items-center justify-center gap-2 relative top-0 hover:-top-1 transition-all"
-            >
-              {i === 0 && <Gamepad2 className="w-4 h-4 text-orange-500" />}
-              {i === 1 && <RefreshCw className="w-4 h-4 text-blue-500" />}
-              {i === 2 && <Cpu className="w-4 h-4 text-green-500" />}
-              <div>
-                <div className="text-xs font-bold">{node.label}</div>
-                <div className="text-xs text-muted-foreground">
-                  {node.sub}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-        <p className="text-xs text-muted-foreground mt-4 font-mono uppercase tracking-widest">
-          {data.title}
-        </p>
-      </div>
-    );
-  }
-
-  return null;
-};
-
 /* --- COMPONENT: MAIN CASE STUDY --- */
 
-const FADE_PX = 28;
-
-/** Tab strip that scrolls sideways on narrow screens: snaps to tabs and fades the edge that has more. */
-const useScrollEdges = (deps: unknown[]) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [edges, setEdges] = useState({ start: false, end: false });
-
-  const update = useCallback(() => {
-    const el = ref.current;
-    if (!el) return;
-    const start = el.scrollLeft > 2;
-    const end = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
-    setEdges((prev) => (prev.start === start && prev.end === end ? prev : { start, end }));
-  }, []);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(el);
-    return () => observer.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [update, ...deps]);
-
-  return { ref, edges, update };
-};
+const TAB_CLASS =
+  "min-h-11 md:min-h-9 py-2 flex-1 basis-[calc(50%-0.25rem)] whitespace-normal text-center leading-tight md:basis-auto md:flex-none md:whitespace-nowrap";
 
 export const ProjectCaseStudy = ({ data }: CaseStudyProps) => {
   const t = useTranslations("projects");
   const [activeTab, setActiveTab] = useState("overview");
-  const { ref: tabsListRef, edges, update } = useScrollEdges([data.modules.length]);
 
-  useEffect(() => {
-    const list = tabsListRef.current;
-    if (!list) return;
-    const active = list.querySelector('[data-state="active"]') as HTMLElement | null;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    active?.scrollIntoView({ inline: "nearest", block: "nearest", behavior: reduce ? "auto" : "smooth" });
-  }, [activeTab, tabsListRef]);
-
-  const fade = (on: boolean) => (on ? `${FADE_PX}px` : "0px");
-  const mask =
-    edges.start || edges.end
-      ? `linear-gradient(to right, transparent 0, #000 ${fade(edges.start)}, #000 calc(100% - ${fade(edges.end)}), transparent 100%)`
-      : undefined;
+  // Radix activates a tab on mouse-down and on focus; a bare click event (assistive-tech activation,
+  // scripted clicks) would otherwise leave the tab unchanged.
+  const select = (value: string) => () => setActiveTab(value);
 
   return (
     <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full flex flex-col flex-1 min-h-0">
-      {/* --- SECTION: TABS NAVIGATION --- */}
+      {/* --- SECTION: TABS NAVIGATION: every tab stays visible, wrapping to a second row on narrow screens --- */}
       <div className="shrink-0 py-3">
         <TabsList
-          ref={tabsListRef}
           aria-label={t("dialog_sections")}
-          onScroll={update}
-          style={{ maskImage: mask, WebkitMaskImage: mask }}
-          className="flex w-full h-auto justify-start overflow-x-auto snap-x snap-mandatory scroll-px-8 p-1 gap-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex h-auto w-full flex-wrap justify-start p-1 gap-1"
         >
-          <TabsTrigger value="overview" className="py-2 min-h-11 md:min-h-9 shrink-0 snap-start">
+          <TabsTrigger value="overview" onClick={select("overview")} className={TAB_CLASS}>
             {t("dialog_overview")}
           </TabsTrigger>
           {data.modules?.map((mod) => (
-            <TabsTrigger key={mod.id} value={mod.id} className="py-2 min-h-11 md:min-h-9 shrink-0 snap-start">
+            <TabsTrigger key={mod.id} value={mod.id} onClick={select(mod.id)} className={TAB_CLASS}>
               {mod.name}
             </TabsTrigger>
           ))}
@@ -304,10 +128,10 @@ export const ProjectCaseStudy = ({ data }: CaseStudyProps) => {
           </div>
 
           {/* 2. Solution & Impact Grid */}
-          <div className="grid sm:grid-cols-2 gap-4">
+          <div className={`grid gap-4 ${data.overview.impactPoints ? "" : "sm:grid-cols-2"}`}>
             <div className="p-4 rounded-lg border bg-card">
               <h3 className="font-semibold mb-2 text-sm flex items-center gap-2">
-                <Lightbulb className="h-4 w-4 text-yellow-500" /> {t("dialog_solution")}
+                <Lightbulb className="h-4 w-4 text-primary-ink" /> {t("dialog_solution")}
               </h3>
               <p
                 className="text-sm text-muted-foreground"
@@ -318,7 +142,7 @@ export const ProjectCaseStudy = ({ data }: CaseStudyProps) => {
             </div>
             <div className="p-4 rounded-lg border bg-card">
               <h3 className="font-semibold mb-2 text-sm flex items-center gap-2">
-                <Zap className="h-4 w-4 text-[#5B8FE8]" /> {t("dialog_impact")}
+                <Zap className="h-4 w-4 text-primary-ink" /> {t("dialog_impact")}
               </h3>
               <p
                 className="text-sm text-muted-foreground"
@@ -326,11 +150,38 @@ export const ProjectCaseStudy = ({ data }: CaseStudyProps) => {
                   __html: formatText(data.overview.impact),
                 }}
               />
+              {data.overview.impactPoints && (
+                <ul className="mt-3 space-y-2">
+                  {data.overview.impactPoints.map((point) => (
+                    <li key={point} className="flex items-start gap-2 text-sm text-muted-foreground">
+                      <CheckCircle2 aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-primary-ink" />
+                      <span dangerouslySetInnerHTML={{ __html: formatText(point) }} />
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
 
           {/* 3. Architecture Diagram (Conditional Render) */}
-          {data.diagram && <DiagramRenderer data={data.diagram} />}
+          {data.diagram && <CaseStudyDiagram data={data.diagram} />}
+
+          {/* 4. Lessons (only where the work supports them) */}
+          {data.lessons && data.lessons.length > 0 && (
+            <div className="p-4 rounded-lg border bg-card" data-testid="case-study-lessons">
+              <h3 className="font-semibold mb-2 text-sm flex items-center gap-2">
+                <Route className="h-4 w-4 text-primary-ink" /> {t("dialog_lessons")}
+              </h3>
+              <ul className="space-y-2">
+                {data.lessons.map((lesson) => (
+                  <li key={lesson} className="flex items-start gap-2 text-sm text-muted-foreground">
+                    <ArrowRight aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-primary-ink" />
+                    <span>{lesson}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </TabsContent>
 
         {/* --- TAB CONTENT: DYNAMIC MODULES --- */}

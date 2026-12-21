@@ -32,12 +32,14 @@ const scrollToContact = () => {
   document.getElementById("contact")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
 };
 
-/* The illustration as a slim banner: the scene is scaled to the dialog width and cropped to its middle band. */
-const Banner = ({ project }: { project: Project }) => (
-  <div aria-hidden className="relative h-20 md:h-28 shrink-0 overflow-hidden border-b" data-testid="case-study-banner">
-    <div className="absolute inset-x-0 top-1/2 -translate-y-[46%] aspect-[400/260]">
-      <ProjectImage id={project.id} title={project.title} image={project.image} />
-    </div>
+/* The whole illustration as a thumbnail beside the title: the scene's art area is 400x186, so nothing is cropped. */
+const Art = ({ project }: { project: Project }) => (
+  <div
+    aria-hidden
+    data-testid="case-study-art"
+    className="relative aspect-[400/186] overflow-hidden rounded-xl border [&_.art-chip]:hidden [&_.art-scene]:h-full"
+  >
+    <ProjectImage id={project.id} title={project.title} image={project.image} />
   </div>
 );
 
@@ -46,8 +48,8 @@ const InfoStrip = ({ project }: { project: Project }) => {
   const info = useProjectMeta(project);
   const StatusIcon = STATUS_ICON[project.meta.status];
 
-  const fields: { key: string; label: string; value: string; icon?: ReactNode }[] = [];
-  if (info.role) fields.push({ key: "role", label: t("meta_role"), value: info.role });
+  const fields: { key: string; label: string; value: string; extra?: string; icon?: ReactNode }[] = [];
+  if (info.role) fields.push({ key: "role", label: t("meta_role"), value: info.role, extra: info.roleExtra });
   if (info.team) fields.push({ key: "team", label: t("meta_team"), value: info.team });
   fields.push({ key: "period", label: t("meta_period"), value: info.period });
   fields.push({ key: "status", label: t("meta_status"), value: info.status, icon: <StatusIcon className="h-3.5 w-3.5" /> });
@@ -55,18 +57,21 @@ const InfoStrip = ({ project }: { project: Project }) => {
   return (
     <dl
       data-testid="case-study-info"
-      className="grid grid-cols-2 md:grid-cols-[auto_auto_auto_1fr] gap-x-6 gap-y-2 text-sm"
+      className="grid grid-cols-2 md:flex md:flex-wrap gap-x-6 gap-y-2 text-sm"
     >
       {fields.map((f) => (
         <div key={f.key} className="min-w-0">
           <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{f.label}</dt>
-          <dd className="flex items-center gap-1.5 font-medium">
-            {f.icon}
-            {f.value}
+          <dd className="font-medium">
+            <span className="flex items-center gap-1.5">
+              {f.icon}
+              {f.value}
+            </span>
+            {f.extra && <span className="block">{f.extra}</span>}
           </dd>
         </div>
       ))}
-      <div className="col-span-2 md:col-span-1 min-w-0">
+      <div className="col-span-2 md:col-span-1 min-w-0 md:basis-full">
         <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{t("meta_stack")}</dt>
         <dd className="mt-0.5 flex flex-wrap gap-1.5">
           {info.stack.map((tag) => (
@@ -80,6 +85,7 @@ const InfoStrip = ({ project }: { project: Project }) => {
   );
 };
 
+/** Previous/next project: an icon button on small screens, icon plus the project name from md up. */
 const NavButton = ({
   direction,
   project,
@@ -97,14 +103,15 @@ const NavButton = ({
       type="button"
       variant="ghost"
       onClick={() => onSelect(project.id)}
+      aria-label={`${label} ${project.title}`}
       data-testid={`case-study-${direction}`}
-      className={`h-11 min-w-0 max-w-full md:max-w-60 gap-2 rounded-lg px-3 ${
-        direction === "prev" ? "justify-start text-left" : "flex-row-reverse justify-start text-right"
+      className={`size-11 shrink-0 rounded-full border p-0 md:border-transparent md:h-11 md:w-auto md:min-w-0 md:max-w-60 md:gap-2 md:rounded-lg md:px-3 ${
+        direction === "prev" ? "md:justify-start md:text-left" : "md:flex-row-reverse md:justify-start md:text-right"
       }`}
     >
-      <Icon className="h-4 w-4 shrink-0" aria-hidden />
-      <span className="min-w-0 flex flex-col leading-tight">
-        <span className="text-xs font-normal text-muted-foreground">{label}</span>
+      <Icon className="h-5 w-5 shrink-0 md:h-4 md:w-4" aria-hidden />
+      <span className="hidden min-w-0 flex-col leading-tight md:flex">
+        <span className="text-xs font-normal text-muted-foreground">{label}</span>{" "}
         <span className="truncate text-sm">{project.title}</span>
       </span>
     </Button>
@@ -131,7 +138,6 @@ export const ProjectCaseStudyModal = ({ project: opener, children }: CaseStudyMo
   const project = projects[index];
   const prev = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
-  const { subtitle } = useProjectMeta(project);
 
   const handleOpenChange = useCallback(
     (open: boolean) => {
@@ -145,8 +151,7 @@ export const ProjectCaseStudyModal = ({ project: opener, children }: CaseStudyMo
   return (
     <ResponsiveModal
       title={project.title}
-      description={subtitle}
-      banner={<Banner project={project} />}
+      art={<Art project={project} />}
       meta={<InfoStrip project={project} />}
       content={
         <>
@@ -160,13 +165,13 @@ export const ProjectCaseStudyModal = ({ project: opener, children }: CaseStudyMo
       onOpenChange={handleOpenChange}
       className="case-dialog"
       footer={({ close }) => (
-        <nav aria-label={t("nav_label")} className="grid grid-cols-2 gap-2 md:flex md:items-center md:justify-between md:gap-3">
-          <div className="min-w-0 md:flex-1">
+        <nav aria-label={t("nav_label")} className="flex items-center gap-2 md:justify-between md:gap-3">
+          <div className="md:min-w-0 md:flex-1">
             <NavButton direction="prev" project={prev} onSelect={setActiveId} />
           </div>
-          <div className="order-last col-span-2 flex gap-2 md:order-none md:col-span-1 md:justify-center">
+          <div className="flex min-w-0 flex-1 gap-2 md:flex-none md:justify-center">
             {project.links.github && (
-              <Button asChild variant="outline" size="sm" className="flex-1 md:flex-none gap-2">
+              <Button asChild variant="outline" className="h-11 flex-1 gap-2 md:h-9 md:flex-none">
                 <a href={project.links.github} target="_blank" rel="noopener noreferrer">
                   <Github className="h-4 w-4" /> {t("view_code")}
                 </a>
@@ -174,8 +179,7 @@ export const ProjectCaseStudyModal = ({ project: opener, children }: CaseStudyMo
             )}
             <Button
               type="button"
-              size="sm"
-              className="flex-1 md:flex-none gap-2"
+              className="h-11 flex-1 gap-2 md:h-9 md:flex-none"
               onClick={() => {
                 close();
                 afterModalClosed(scrollToContact);
@@ -184,7 +188,7 @@ export const ProjectCaseStudyModal = ({ project: opener, children }: CaseStudyMo
               <MessageCircle className="h-4 w-4" /> {t("contact_me")}
             </Button>
           </div>
-          <div className="min-w-0 flex justify-end md:flex-1">
+          <div className="flex justify-end md:min-w-0 md:flex-1">
             <NavButton direction="next" project={next} onSelect={setActiveId} />
           </div>
         </nav>
