@@ -12,7 +12,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:e2e:drafts": "E2E_DRAFTS=1 playwright test"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

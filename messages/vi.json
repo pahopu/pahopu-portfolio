@@ -20,7 +20,8 @@
     "switch_locale": "Chuyển sang Tiếng Anh (EN)",
     "theme_switch": "Đổi giao diện",
     "theme_to_dark": "Chuyển sang CONGB812 (tối)",
-    "theme_to_light": "Chuyển sang CONGBDAY (sáng)"
+    "theme_to_light": "Chuyển sang CONGBDAY (sáng)",
+    "writing": "Bài viết"
   },
   "hero": {
     "headline": "Xin chào, tôi là Phúc",
@@ -558,5 +559,19 @@
     "title": "Lạc giữa các vì sao",
     "body": "Trang này trôi đi đâu mất rồi. Mình đưa bạn về trang chủ nhé.",
     "cta": "Về trang chủ"
+  },
+  "writing": {
+    "seo_title": "Bài viết",
+    "seo_description": "Các bài viết của Phạm Hoàng Phúc về phát triển front-end và kiểm thử khả năng tiếp cận.",
+    "list_title": "Bài viết",
+    "list_description": "Ghi chép từ công việc front-end và khả năng tiếp cận của mình.",
+    "draft": "Bản nháp",
+    "draft_note": "Bản xem trước. Bài viết này chưa được đăng và không hiển thị trên trang chính thức.",
+    "read_time": "{minutes} phút đọc",
+    "language_en": "Tiếng Anh",
+    "english_only_note": "Bài viết này được viết bằng tiếng Anh.",
+    "back": "Quay lại Bài viết",
+    "toc": "Trong bài viết",
+    "skip_to_article": "Chuyển đến nội dung bài viết"
   }
 }

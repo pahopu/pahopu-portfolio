@@ -29,6 +29,7 @@ jobs:
 
       - run: pnpm run build
         env:
+          NEXT_PUBLIC_E2E_DRAFT_FIXTURE: "1"
           NEXT_PUBLIC_EMAILJS_SERVICE_ID: dummy
           NEXT_PUBLIC_EMAILJS_TEMPLATE_ID: dummy
           NEXT_PUBLIC_EMAILJS_PUBLIC_KEY: dummy
@@ -36,6 +37,13 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
 
       - run: pnpm run test:e2e
+
+      # Draft preview needs its own build (NEXT_PUBLIC_SHOW_DRAFTS is inlined at build time)
+      - run: pnpm run test:e2e:drafts
+        env:
+          NEXT_PUBLIC_EMAILJS_SERVICE_ID: dummy
+          NEXT_PUBLIC_EMAILJS_TEMPLATE_ID: dummy
+          NEXT_PUBLIC_EMAILJS_PUBLIC_KEY: dummy
 
       - uses: actions/upload-artifact@v4
         if: failure()

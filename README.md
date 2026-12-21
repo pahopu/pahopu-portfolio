@@ -26,6 +26,7 @@ Personal portfolio of **Pham Hoang Phuc**, built with **Next.js 16**, **TypeScri
 - **Custom SVG project illustrations** — each project has a hand-crafted illustration instead of a screenshot
 - **Interactive case study modal** — per-project deep dive with STAR-format modules and architecture diagrams
 - **i18n** — English / Vietnamese via `next-intl`, with `sitemap.xml`/`robots.txt` covering both locales
+- **Writing** — typed articles (`src/content/writing/`) rendered at `/[locale]/writing` and `/[locale]/writing/[slug]`, with a table of contents, reading time and draft gating (see [Writing](#writing))
 - **Functional contact form** — EmailJS + React Hook Form, no backend required
 - **Easter eggs** — Konami code, shake (mobile), typing sequence, logo click burst — all respect `prefers-reduced-motion`
 - **Security headers** — CSP, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` set via `next.config.ts`
@@ -58,7 +59,7 @@ Personal portfolio of **Pham Hoang Phuc**, built with **Next.js 16**, **TypeScri
 │   └── images/               # Project assets
 ├── src/
 │   ├── app/
-│   │   ├── [locale]/         # Next.js App Router with locale segment
+│   │   ├── [locale]/         # Next.js App Router with locale segment (home, writing/)
 │   │   ├── sitemap.ts        # /sitemap.xml — both locales, hreflang alternates
 │   │   └── robots.ts         # /robots.txt
 │   ├── components/
@@ -68,6 +69,7 @@ Personal portfolio of **Pham Hoang Phuc**, built with **Next.js 16**, **TypeScri
 │   │   │   └── deferred-widgets.tsx  # Lazy-loads the Spotify launcher & easter egg (no SSR)
 │   │   └── ui/                  # shadcn/ui primitives
 │   ├── constants/              # All content data (projects, skills, experience, socials)
+│   ├── content/writing/        # Writing articles as typed data + draft gating
 │   ├── hooks/                   # useKonamiCode, useTypingSequence, useMediaQuery
 │   ├── i18n/                     # next-intl routing & request config
 │   └── lib/                        # utils (cn, prefersReducedMotion), spotify (track IDs + embed URLs)
@@ -117,6 +119,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `pnpm lint` | ESLint |
 | `pnpm test` | Run the Vitest unit suite |
 | `pnpm test:e2e` | Run the Playwright E2E suite (builds + serves the app, needs `pnpm exec playwright install chromium` once) |
+| `pnpm test:e2e:drafts` | Run only the draft-preview E2E spec against a build made with `NEXT_PUBLIC_SHOW_DRAFTS=1` |
 
 CI (`.github/workflows/ci.yml`) runs lint, unit tests, build, and the E2E suite on every push/PR to `main`.
 
@@ -130,7 +133,23 @@ Beyond page-load smoke checks, the suite locks in the accessibility/UX fixes fro
 - **`theme.spec.ts`** — default follows `prefers-color-scheme`, the choice persists across reloads, the toggle's label/tooltip names the target theme (EN/VI), per-theme caption and scroll-progress head, and boat/stars stop moving under `prefers-reduced-motion`.
 - **`music-player.spec.ts`** — no Spotify request before the click, no autoplay, the right track per theme and a swap on theme change, `Esc`/close dismissal with focus returned, credit link, strict CSP (`frame-src https://open.spotify.com`), no audio files shipped.
 - **`a11y.spec.ts`** — axe (WCAG 2 A/AA, including colour contrast) on both themes, both locales, with the player panel open, and on the 404 page.
+- **`writing.spec.ts` / `writing-drafts.spec.ts`** — the published article (both locales, `lang="en"` body, JSON-LD, sitemap, canonical, axe in both themes, mobile table scroll) and the draft gating via a fixture draft: 404 in a normal build, previewable with a badge under `NEXT_PUBLIC_SHOW_DRAFTS=1`.
 - **`smoke.spec.ts`** — both locales render, the locale switcher navigates correctly, `sitemap.xml`/`robots.txt` are served.
+
+## Writing
+
+Articles are typed data, not MDX: one file per article in `src/content/writing/` (blocks: `heading`, `paragraph`, `list`, `table`; inline runs for **bold**, *italic* and `code`), registered in `ARTICLES` in `src/content/writing/index.ts`. Reading time is computed (200 words/min). Articles are English-only; the Vietnamese pages show the same text with a short note and `lang="en"` on the body.
+
+**Publish or unpublish** — flip `published` in the article file.
+
+- `published: true` — the article appears in the Writing list, the nav (the *Writing* link shows as soon as at least one article is published), `sitemap.xml`, and gets Article JSON-LD, canonical and Open Graph metadata.
+- `published: false` — a draft. In a production build it is hidden everywhere: not in the list, nav, sitemap or JSON-LD, and its URL returns 404 (so does `/writing` itself while nothing is public).
+
+**Preview a draft** — drafts are visible, with a *Draft* badge and `noindex`, in `pnpm dev`, or in a build made with `NEXT_PUBLIC_SHOW_DRAFTS=1` (for example `NEXT_PUBLIC_SHOW_DRAFTS=1 pnpm build && pnpm start`). The flag is inlined at build time, so never set it on the production deployment. A draft never changes the nav link, sitemap or JSON-LD, even in preview.
+
+**Adding an article** — copy `screen-reader-testing-webview.ts`, change the slug/title/description/date/blocks, and add it to `ARTICLES`. Start with `published: false` and flip it when ready.
+
+**Tests** — gating is unit-tested with fixtures (`src/content/writing/index.test.ts`, `src/lib/sitemap-entries.test.ts`) and end to end with a draft fixture article that exists only when `NEXT_PUBLIC_E2E_DRAFT_FIXTURE=1` (set by the Playwright config and CI, never in production).
 
 ## Content Model
 

@@ -49,3 +49,26 @@ export function buildStructuredData(locale: string, description: string) {
     ],
   };
 }
+
+/** Article JSON-LD. Returns null for an unpublished article: drafts never enter structured data. */
+export function buildArticleJsonLd(
+  article: { slug: string; title: string; description: string; date: string; language: string; published: boolean },
+  locale: string,
+) {
+  if (!article.published) return null;
+  const url = `${SITE_URL}/${locale}/writing/${article.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: article.title,
+    description: article.description,
+    datePublished: article.date,
+    dateModified: article.date,
+    inLanguage: article.language,
+    url,
+    mainEntityOfPage: url,
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": PERSON_ID },
+  };
+}

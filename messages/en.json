@@ -20,7 +20,8 @@
     "switch_locale": "Switch to Vietnamese (VI)",
     "theme_switch": "Switch theme",
     "theme_to_dark": "Switch to CONGB812 (dark)",
-    "theme_to_light": "Switch to CONGBDAY (light)"
+    "theme_to_light": "Switch to CONGBDAY (light)",
+    "writing": "Writing"
   },
   "hero": {
     "headline": "Hi, I'm Phuc",
@@ -162,5 +163,19 @@
     "title": "Lost in the stars",
     "body": "This page drifted off somewhere. Let's get you back home.",
     "cta": "Back to home"
+  },
+  "writing": {
+    "seo_title": "Writing",
+    "seo_description": "Articles by Pham Hoang Phuc on front-end development and accessibility testing.",
+    "list_title": "Writing",
+    "list_description": "Notes from my front-end and accessibility work.",
+    "draft": "Draft",
+    "draft_note": "Draft preview. This article is not published and is hidden from the live site.",
+    "read_time": "{minutes} min read",
+    "language_en": "English",
+    "english_only_note": "This article is written in English.",
+    "back": "Back to Writing",
+    "toc": "On this page",
+    "skip_to_article": "Skip to the article"
   }
 }

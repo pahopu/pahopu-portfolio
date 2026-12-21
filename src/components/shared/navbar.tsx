@@ -5,6 +5,7 @@ import { StarDeco } from "@/components/shared/album-star";
 import { getCv } from "@/lib/cv";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 
@@ -41,7 +42,7 @@ const LogoBadge = () => (
   </div>
 );
 
-export const Navbar = () => {
+export const Navbar = ({ showWriting = false }: { showWriting?: boolean }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
@@ -50,6 +51,13 @@ export const Navbar = () => {
   const cv = getCv(locale);
 
   const t = useTranslations("nav");
+
+  // Section links are anchors on the home page; from any other page (Writing) they lead back to it.
+  const pathname = usePathname();
+  const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
+  const sectionHref = (href: string) => (isHome ? href : `/${locale}${href}`);
+  const writingHref = `/${locale}/writing`;
+  const writingActive = pathname === writingHref || pathname.startsWith(`${writingHref}/`);
 
   // Star colours follow the active theme, read when each star is spawned
   const { resolvedTheme } = useTheme();
@@ -64,11 +72,17 @@ export const Navbar = () => {
 
   const switchLocale = () => {
     const next = locale === "en" ? "vi" : "en";
-    window.location.href = `/${next}`;
+    // Stay on the same page (e.g. a Writing article) in the other language
+    const rest = isHome ? "" : window.location.pathname.slice(`/${locale}`.length);
+    window.location.href = `/${next}${rest}`;
   };
 
   const handleLogoClick = (e: React.MouseEvent) => {
     e.preventDefault();
+    if (!isHome) {
+      window.location.href = `/${locale}`;
+      return;
+    }
     const clickX = e.clientX;
     const clickY = e.clientY;
     const reduceMotion = prefersReducedMotion();
@@ -244,7 +258,7 @@ export const Navbar = () => {
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
-              href={link.href}
+              href={sectionHref(link.href)}
               className={cn(
                 "select-none text-sm font-medium transition-colors relative group",
                 "after:absolute after:-bottom-0.5 after:left-0 after:h-0.5 after:rounded-full after:bg-primary",
@@ -257,6 +271,23 @@ export const Navbar = () => {
               {t(link.key as "about" | "skills" | "projects" | "experience" | "contact")}
             </Link>
           ))}
+
+          {showWriting && (
+            <Link
+              href={writingHref}
+              aria-current={writingActive ? "page" : undefined}
+              className={cn(
+                "select-none text-sm font-medium transition-colors relative group",
+                "after:absolute after:-bottom-0.5 after:left-0 after:h-0.5 after:rounded-full after:bg-primary",
+                "after:transition-transform after:duration-300 after:origin-left",
+                writingActive
+                  ? "text-primary-ink after:scale-x-100"
+                  : "text-foreground/70 hover:text-primary-ink after:scale-x-0 group-hover:after:scale-x-100"
+              )}
+            >
+              {t("writing")}
+            </Link>
+          )}
 
           <div className="flex items-center gap-4">
             <button
@@ -302,7 +333,7 @@ export const Navbar = () => {
                 {NAV_LINKS.map((link) => (
                   <Link
                     key={link.href}
-                    href={link.href}
+                    href={sectionHref(link.href)}
                     onClick={() => setIsOpen(false)}
                     className={cn(
                       "select-none block py-4 px-6 text-lg font-medium hover:text-primary-ink hover:bg-accent/50 hover:pl-8 transition-all border-b border-border/40 last:border-0",
@@ -312,6 +343,19 @@ export const Navbar = () => {
                     {t(link.key as "about" | "skills" | "projects" | "experience" | "contact")}
                   </Link>
                 ))}
+                {showWriting && (
+                  <Link
+                    href={writingHref}
+                    onClick={() => setIsOpen(false)}
+                    aria-current={writingActive ? "page" : undefined}
+                    className={cn(
+                      "select-none block py-4 px-6 text-lg font-medium hover:text-primary-ink hover:bg-accent/50 hover:pl-8 transition-all border-b border-border/40 last:border-0",
+                      writingActive ? "text-primary-ink" : "text-foreground/80"
+                    )}
+                  >
+                    {t("writing")}
+                  </Link>
+                )}
               </div>
 
               <div className="mt-auto p-6 border-t flex flex-col gap-3">

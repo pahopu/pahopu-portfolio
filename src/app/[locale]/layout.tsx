@@ -3,6 +3,7 @@ import { DynamicFavicon } from "@/components/shared/dynamic-favicon";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { Navbar } from "@/components/shared/navbar";
 import { ScrollProgress } from "@/components/shared/scroll-progress";
+import { showWritingInNav } from "@/content/writing";
 import { routing } from "@/i18n/routing";
 import { buildStructuredData, fullName, SITE_URL, serializeJsonLd } from "@/lib/structured-data";
 import { cn } from "@/lib/utils";
@@ -152,7 +153,7 @@ export default async function LocaleLayout({
           >
             <DynamicFavicon />
             <ScrollProgress />
-            <Navbar />
+            <Navbar showWriting={showWritingInNav()} />
             <main className="pt-16 min-h-screen text-foreground">{children}</main>
             <DeferredWidgets />
           </ThemeProvider>

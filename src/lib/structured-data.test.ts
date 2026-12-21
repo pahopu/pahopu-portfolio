@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildStructuredData, serializeJsonLd } from "./structured-data";
+import { buildArticleJsonLd, buildStructuredData, serializeJsonLd } from "./structured-data";
 
 describe("serializeJsonLd", () => {
   it("escapes < so the payload cannot break out of the script tag", () => {
@@ -28,5 +28,30 @@ describe("buildStructuredData", () => {
       sameAs: ["https://github.com/pahopu", "https://www.linkedin.com/in/pahopu"],
     });
     expect(site).toMatchObject({ inLanguage: locale, url: `https://pahopu-portfolio.vercel.app/${locale}` });
+  });
+});
+
+describe("buildArticleJsonLd", () => {
+  const article = {
+    slug: "post",
+    title: "Title",
+    description: "Desc",
+    date: "2026-12-21",
+    language: "en",
+    published: false,
+  };
+
+  it("emits nothing for a draft", () => {
+    expect(buildArticleJsonLd(article, "en")).toBeNull();
+  });
+
+  it("describes a published article", () => {
+    expect(buildArticleJsonLd({ ...article, published: true }, "vi")).toMatchObject({
+      "@type": "Article",
+      headline: "Title",
+      datePublished: "2026-12-21",
+      inLanguage: "en",
+      url: "https://pahopu-portfolio.vercel.app/vi/writing/post",
+    });
   });
 });
