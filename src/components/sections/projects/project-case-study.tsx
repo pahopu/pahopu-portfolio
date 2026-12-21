@@ -17,6 +17,8 @@ import {
   Users,
   Zap,
 } from "lucide-react";
+import { useIsArticlePublished } from "@/components/providers/published-writing";
+import { Link } from "@/i18n/navigation";
 import type { CaseDiagram } from "@/lib/localize-content";
 import { CaseStudyDiagram } from "./case-study-diagrams";
 
@@ -46,6 +48,8 @@ interface CaseStudyProps {
     diagram?: CaseDiagram;
     /** "What I would do differently": short lessons, only where the work supports them. */
     lessons?: string[];
+    /** Slug of a Writing article about this work; the link shows only once that article is published. */
+    writeup?: string;
     modules: CaseStudyModule[];
   };
 }
@@ -89,6 +93,7 @@ const TAB_CLASS =
 export const ProjectCaseStudy = ({ data }: CaseStudyProps) => {
   const t = useTranslations("projects");
   const [activeTab, setActiveTab] = useState("overview");
+  const writeupPublished = useIsArticlePublished(data.writeup);
 
   // Radix activates a tab on mouse-down and on focus; a bare click event (assistive-tech activation,
   // scripted clicks) would otherwise leave the tab unchanged.
@@ -180,6 +185,16 @@ export const ProjectCaseStudy = ({ data }: CaseStudyProps) => {
                   </li>
                 ))}
               </ul>
+              {writeupPublished && (
+                <Link
+                  href={`/writing/${data.writeup}`}
+                  data-testid="case-study-writeup"
+                  className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-primary-ink underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background"
+                >
+                  {t("read_writeup")}
+                  <ArrowRight aria-hidden className="h-4 w-4" />
+                </Link>
+              )}
             </div>
           )}
         </TabsContent>

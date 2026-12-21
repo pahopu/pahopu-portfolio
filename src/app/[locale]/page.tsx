@@ -5,7 +5,9 @@ import { Hero } from "@/components/sections/hero";
 import { Projects } from "@/components/sections/projects";
 import { Skills } from "@/components/sections/skills";
 import { IllustrationDefs } from "@/components/illustrations/defs";
+import { PublishedWritingProvider } from "@/components/providers/published-writing";
 import { Footer } from "@/components/shared/footer";
+import { publishedSlugs } from "@/content/writing";
 import { setRequestLocale } from "next-intl/server";
 
 export default async function Home({
@@ -23,7 +25,9 @@ export default async function Home({
         <Hero />
         <About />
         <Skills />
-        <Projects />
+        <PublishedWritingProvider slugs={publishedSlugs()}>
+          <Projects />
+        </PublishedWritingProvider>
         <Experience />
         <ContactSection />
       </main>

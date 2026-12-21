@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 const IDS = ["erp", "carelink", "uv-portal", "uni-voice", "image-lens", "mario"];
@@ -332,8 +332,14 @@ test.describe("case study content", () => {
     await expect(lessons).toContainText("TalkBack does not read");
     await expect(dialog.getByTestId("case-study-info")).toContainText("Front-End lead (PIC), screen-reader testing");
 
-    // the write-up link is only shown for a published article: none is published yet
-    await expect(dialog.getByRole("link", { name: /write-up/i })).toHaveCount(0);
+    // the write-up link points at the published article
+    await expect(dialog.getByRole("link", { name: "Read the write-up" })).toHaveAttribute(
+      "href",
+      "/en/writing/screen-reader-testing-webview",
+    );
+    await dialog.getByRole("link", { name: "Read the write-up" }).click();
+    await expect(page).toHaveURL(/\/en\/writing\/screen-reader-testing-webview$/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Testing a WebView");
   });
 
   test("only the Water Portal has lessons and the extra role", async ({ page }) => {
@@ -341,6 +347,7 @@ test.describe("case study content", () => {
     for (const id of IDS.filter((i) => i !== "uv-portal")) {
       const dialog = await openCaseStudy(page, "en", id);
       await expect(dialog.getByTestId("case-study-lessons"), id).toHaveCount(0);
+      await expect(dialog.getByTestId("case-study-writeup"), id).toHaveCount(0);
       await expect(dialog.getByTestId("case-study-info"), id).not.toContainText("lead (PIC)");
       await page.keyboard.press("Escape");
       await expect(dialog).toBeHidden();
@@ -443,6 +450,17 @@ test.describe("case study dialog (Vietnamese)", () => {
     const mario = await openCaseStudy(page, "vi", "image-lens");
     await expect(mario.getByRole("link", { name: "Xem code" })).toBeVisible();
     await expect(mario.getByTestId("case-study-info")).toContainText("Nhóm 4 người");
+
+    // Water Portal: lessons, the extra role and the write-up link, translated
+    await page.keyboard.press("Escape");
+    const water = await openCaseStudy(page, "vi", "uv-portal");
+    await expect(water.getByRole("heading", { level: 3, name: "Điều tôi sẽ làm khác đi" })).toBeVisible();
+    await expect(water.getByTestId("case-study-info")).toContainText("Front-End lead (PIC), kiểm thử screen reader");
+    await expect(water.getByRole("link", { name: "Đọc bài viết (bằng tiếng Anh)" })).toHaveAttribute(
+      "href",
+      "/vi/writing/screen-reader-testing-webview",
+    );
+    await expect(water.getByRole("figure", { name: "Cổng focus của VoiceOver" })).toBeVisible();
   });
 });
 

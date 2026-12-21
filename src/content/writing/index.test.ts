@@ -6,6 +6,7 @@ import {
   findVisibleArticle,
   hasPublishedArticles,
   headingId,
+  publishedSlugs,
   readingTimeMinutes,
   visibleArticles,
 } from "./index";
@@ -29,6 +30,11 @@ describe("draft gating", () => {
   it("hides unpublished articles from the list when drafts are not allowed", () => {
     expect(visibleArticles([draft], false)).toEqual([]);
     expect(visibleArticles([draft, live], false).map((a) => a.slug)).toEqual(["live"]);
+  });
+
+  it("lists only published slugs for links from other pages (a draft is never linked)", () => {
+    expect(publishedSlugs([draft, live])).toEqual(["live"]);
+    expect(publishedSlugs([draft])).toEqual([]);
   });
 
   it("shows drafts when drafts are allowed, newest first", () => {

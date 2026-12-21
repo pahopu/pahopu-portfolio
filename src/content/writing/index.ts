@@ -71,6 +71,11 @@ export function readingTimeMinutes(article: Pick<Article, "blocks">): number {
 export const visibleNow = () => visibleArticles(ARTICLES, draftsAllowed());
 export const showWritingInNav = () => hasPublishedArticles(ARTICLES);
 
+/** Slugs of the articles that are published; other pages link to an article only if its slug is in here. */
+export function publishedSlugs(articles: Article[] = ARTICLES): string[] {
+  return articles.filter((a) => a.published).map((a) => a.slug);
+}
+
 export function headingId(text: string): string {
   return text
     .toLowerCase()
