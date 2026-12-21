@@ -94,7 +94,7 @@ const CONFETTI: Piece[] = [
   // mobile-safe (top/bottom bands) — also shown on desktop
   { shape: "rect", color: "#FFE566", pos: "top-10 left-24", rot: 25, delay: 0 },
   { shape: "dot", color: "#F5B8CC", pos: "top-5 left-[38%]", rot: 0, delay: 0.7 },
-  { shape: "tri", color: "#C8E645", pos: "top-9 right-[34%]", rot: -20, delay: 1.2 },
+  { shape: "tri", color: "#C8E645", pos: "top-9 right-[50%] xl:right-[34%]", rot: -20, delay: 1.2 },
   { shape: "squig", color: "#FF8C42", pos: "bottom-40 right-8", rot: 10, delay: 0.4 },
   { shape: "rect", color: "#F5B8CC", pos: "bottom-20 left-[58%]", rot: -35, delay: 1.6 },
   { shape: "dot", color: "#FFE566", pos: "bottom-44 left-6", rot: 0, delay: 2.1 },
@@ -129,15 +129,15 @@ const Confetti = ({ piece }: { piece: Piece }) => (
 export const HeroDaySky = () => (
   <div className="absolute inset-0 pointer-events-none select-none" aria-hidden>
     {/* Sun, top-right, partly tucked behind the near cloud */}
-    <div className="absolute top-0 right-1 w-16 h-16 xl:top-[3%] xl:right-[5%] xl:w-36 xl:h-36">
+    <div className="absolute top-0 right-14 w-24 h-24 xl:top-[3%] xl:right-[5%] xl:w-36 xl:h-36">
       <Sun className="w-full h-full" />
     </div>
 
     {/* Layered paper clouds, two depths: near = bigger/faster, far = smaller/slower */}
-    <div className="absolute bottom-0 left-0 cloud-near opacity-90">
-      <Cloud className="w-48 h-24 xl:w-96 xl:h-48" satellite />
+    <div className="absolute -bottom-3 -left-4 xl:bottom-0 xl:left-0 cloud-near opacity-90">
+      <Cloud className="w-44 h-22 xl:w-96 xl:h-48" satellite />
     </div>
-    <div className="absolute top-0 right-0 xl:top-[10%] xl:-right-4 cloud-near" style={{ animationDuration: "75s", animationDelay: "-20s" }}>
+    <div className="absolute top-12 -right-3 xl:top-[10%] xl:-right-4 cloud-near" style={{ animationDuration: "75s", animationDelay: "-20s" }}>
       <Cloud className="w-32 h-16 xl:w-72 xl:h-36" flip satellite />
     </div>
     <div className="hidden xl:block absolute top-[10%] left-[3%] cloud-far opacity-70">
@@ -153,9 +153,9 @@ export const HeroDaySky = () => (
     </div>
 
     {/* Paper plane drifting slowly — the day counterpart of the night paper boat */}
-    <div className="absolute bottom-14 left-2 xl:bottom-auto xl:top-[42%] xl:left-[1.5%]">
+    <div className="absolute bottom-[5.5rem] left-1 xl:bottom-auto xl:top-[42%] xl:left-[1.5%]">
       <div className="plane-drift">
-        <PaperPlane className="w-24 sm:w-32 xl:w-60 h-auto" />
+        <PaperPlane className="w-20 sm:w-32 xl:w-60 h-auto" />
       </div>
     </div>
 
@@ -168,7 +168,7 @@ export const HeroDaySky = () => (
     <Star size={28} color="#FFE566" opacity={0.8} className="hidden xl:block bottom-[14%] left-[22%] animate-float" style={{ animationDuration: "4.1s", animationDelay: "0.4s" }} />
 
     {/* Sparkles */}
-    <Sparkle size={16} className="top-10 right-[30%] xl:top-[20%] xl:right-[22%]" delay={0.2} />
+    <Sparkle size={16} className="top-12 right-[40%] xl:top-[20%] xl:right-[22%]" delay={0.2} />
     <Sparkle size={12} color="#FFE566" className="hidden xl:block top-[52%] left-[16%]" delay={1.3} />
     <Sparkle size={14} className="hidden xl:block top-[60%] right-[3%]" delay={2.1} />
     <Sparkle size={11} color="#FFE566" className="bottom-16 left-[42%] xl:bottom-[24%] xl:left-[30%]" delay={0.9} />
