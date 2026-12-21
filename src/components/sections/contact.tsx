@@ -208,7 +208,7 @@ export const ContactSection = () => {
                       </label>
                       <Input
                         {...register("user_name", { required: true })}
-                        placeholder="John Doe"
+                        placeholder={t("name_placeholder")}
                         disabled={isSubmitting}
                         className={`bg-background/50 focus:bg-background transition-colors ${
                           errors.user_name
@@ -226,7 +226,7 @@ export const ContactSection = () => {
                           required: true,
                           pattern: /^\S+@\S+$/i,
                         })}
-                        placeholder="john@example.com"
+                        placeholder={t("email_placeholder")}
                         type="email"
                         disabled={isSubmitting}
                         className={`bg-background/50 focus:bg-background transition-colors ${

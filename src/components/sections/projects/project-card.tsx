@@ -68,7 +68,7 @@ export const ProjectCard = ({ project: sourceProject, index, placement }: Projec
       data-testid="project-card"
       data-project-id={project.id}
       className={cn(
-        "flex flex-col h-full overflow-hidden p-0 gap-0 transition-all duration-300 border bg-card hover:shadow-lg",
+        "relative flex flex-col h-full overflow-hidden p-0 gap-0 transition-all duration-300 border bg-card hover:shadow-lg",
         accent,
         placement,
         project.featured ? "lg:grid lg:grid-cols-2 lg:gap-0" : ""
@@ -79,10 +79,10 @@ export const ProjectCard = ({ project: sourceProject, index, placement }: Projec
         className={cn(
           "relative w-full overflow-hidden bg-muted border-b",
           project.featured
-            ? "h-48 md:h-64 lg:h-full lg:border-b-0 lg:border-r"
+            ? "h-32 md:h-64 lg:h-full lg:border-b-0 lg:border-r"
             : isAcademic
-              ? "aspect-video lg:aspect-auto lg:h-48"
-              : "aspect-video"
+              ? "h-32 md:h-auto md:aspect-video lg:aspect-auto lg:h-48"
+              : "h-32 md:h-auto md:aspect-video"
         )}
       >
         <ProjectImage
@@ -95,18 +95,18 @@ export const ProjectCard = ({ project: sourceProject, index, placement }: Projec
       {/* --- SECTION: DETAILS --- */}
       <div className="flex flex-col flex-1">
         {/* Header */}
-        <CardHeader className="pb-2 pt-4 md:pt-5">
+        <CardHeader className="pb-1 pt-2.5 max-md:gap-1.5 max-md:px-4 md:pb-2 md:pt-5">
           <div className="flex items-start justify-between gap-2">
-            <CardTitle className="text-xl group-hover:text-primary-ink transition-colors">
+            <CardTitle className="text-lg md:text-xl group-hover:text-primary-ink transition-colors">
               {project.title}
             </CardTitle>
             {isAcademic && (
-              <Badge variant="secondary" className="gap-1 shrink-0 bg-blue-500/10 text-blue-ink border-blue-500/20">
+              <Badge variant="secondary" className="gap-1 shrink-0 bg-blue-500/10 text-blue-ink border-blue-500/20 max-md:absolute max-md:top-2 max-md:right-2 max-md:z-10 max-md:bg-card max-md:shadow-sm">
                 <GraduationCap className="h-3 w-3" /> {t("academic_badge")}
               </Badge>
             )}
             {project.links.demo === null && project.links.github === null && (
-              <Badge variant="secondary" className="gap-1 shrink-0">
+              <Badge variant="secondary" className="gap-1 shrink-0 max-md:absolute max-md:top-2 max-md:right-2 max-md:z-10 max-md:bg-card max-md:shadow-sm">
                 <Lock className="h-3 w-3" /> {t("private_badge")}
               </Badge>
             )}
@@ -117,9 +117,9 @@ export const ProjectCard = ({ project: sourceProject, index, placement }: Projec
         </CardHeader>
 
         {/* Content */}
-        <CardContent className="flex flex-1 flex-col pb-3 md:pb-4">
+        <CardContent className="flex flex-1 flex-col pb-1.5 max-md:px-4 md:pb-4">
           {project.achievements && (
-            <ul className="mb-3 space-y-1.5 text-sm text-muted-foreground">
+            <ul className="mb-2 space-y-1 md:mb-3 md:space-y-1.5 text-sm text-muted-foreground">
               {project.achievements.slice(0, MAX_HIGHLIGHTS[size]).map((item, i) => (
                 <li key={i} className="flex items-start gap-2">
                   <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary-ink shrink-0" />
@@ -148,8 +148,8 @@ export const ProjectCard = ({ project: sourceProject, index, placement }: Projec
         </CardContent>
 
         {/* Footer Actions */}
-        <CardFooter className="pt-0 mt-auto pb-4 md:pb-5">
-          <div className="flex flex-wrap gap-3 w-full pt-3 border-t">
+        <CardFooter className="pt-0 mt-auto pb-2.5 max-md:px-4 md:pb-5">
+          <div className="flex flex-wrap gap-2 md:gap-3 w-full pt-1.5 md:pt-3 md:border-t">
             {/* GitHub */}
             {project.links.github && (
               <Button asChild variant="outline" size="sm" className="gap-2">

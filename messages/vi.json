@@ -39,8 +39,8 @@
     "heading": "Hồ sơ kỹ thuật",
     "subheading": "Lập trình viên Front-End cho hệ thống nghiệp vụ lớn, phần mềm y tế và các sản phẩm ưu tiên khả năng tiếp cận.",
     "mindset_label": "Tư duy kỹ sư",
-    "bio_1": "Tôi là Lập trình viên Front-End chuyên xây dựng các hệ thống nghiệp vụ lớn. Tại DVA, tôi xây dựng DIVA ERP phục vụ 2.700+ nhân viên, và hiện đang xây dựng CareLink, một SaaS y tế.",
-    "bio_2": "Tôi đặt khả năng tiếp cận lên hàng đầu: với Uni-Voice, cổng thông tin dành cho người khiếm thị, tôi kiểm tra các màn hình bằng Android TalkBack và iPhone VoiceOver. Tôi làm việc này với Vue 3, TypeScript và React.",
+    "bio_1": "Tôi là Lập trình viên Front-End cho các hệ thống nghiệp vụ lớn. Tại DVA tôi xây dựng DIVA ERP, và hiện tôi xây dựng CareLink, một SaaS y tế.",
+    "bio_2": "Tôi đặt khả năng tiếp cận lên hàng đầu: với Uni-Voice, cổng thông tin cho người khiếm thị, tôi kiểm thử bằng Android TalkBack và iPhone VoiceOver. Tôi làm việc với Vue 3, TypeScript và React.",
     "edu_label": "Học vấn & Thành tích",
     "edu_line": "Cử nhân Khoa học Máy tính — Đại học Công nghệ Thông tin, 2020–2024 · GPA 9.14 / 10.0",
     "awards_line": "Học bổng xuất sắc (top 8% sinh viên, 2020–2023); Giấy khen Sinh viên 5 tốt",
@@ -128,14 +128,16 @@
     "send_btn": "Gửi",
     "sending_btn": "Đang gửi...",
     "sent_btn": "Đã gửi",
-    "subject_placeholder": "Đề xuất dự án / Trao đổi kỹ thuật",
-    "message_placeholder": "Hãy kể về dự án của bạn...",
+    "subject_placeholder": "Bạn muốn trao đổi về điều gì?",
+    "message_placeholder": "Viết tin nhắn của bạn tại đây...",
     "error_msg": "Có lỗi xảy ra. Vui lòng thử lại hoặc email trực tiếp.",
     "validation_msg": "Vui lòng điền đầy đủ các trường bắt buộc.",
     "response_note": "Tôi thường phản hồi trong vòng 24 giờ.",
     "download_cv": "Tải CV",
     "talk_line": "Rất vui được trao đổi về Vue, khả năng tiếp cận và các hệ thống front-end lớn.",
-    "location": "TP. Hồ Chí Minh (UTC+7)"
+    "location": "TP. Hồ Chí Minh (UTC+7)",
+    "name_placeholder": "Họ và tên của bạn",
+    "email_placeholder": "ban@example.com"
   },
   "player": {
     "picks": "♪ nhạc của pahopu",
@@ -631,16 +633,17 @@
   "experience_content": {
     "spring-knowledge-global": {
       "highlights": {
-        "0": "Xây dựng CareLink — SaaS y tế B2B với 3 cổng Vue 3 (Admin, Provider, Doctor) gồm Statistics Dashboard, quản lý Provider và pipeline xuất PDF/Excel thông minh.",
-        "1": "Xây dựng cổng thông tin ngành nước ưu tiên giọng nói (Vue 3, WebView bridge, Amazon Polly) cho ứng dụng di động của người khiếm thị, với xử lý focus cho screen reader trên iOS và Android; đã kiểm thử bằng Android TalkBack và iPhone VoiceOver (checklist 28 mục rút còn 20 mục áp dụng, 20 màn hình kiểm tra với dữ liệu thật của đối tác).",
-        "2": "Thiết kế quy trình đọc văn bản dài giúp thông báo 25.000 ký tự và điều khoản pháp lý đọc được trong giới hạn của speech API.",
-        "3": "Mở rộng hai web app quản trị (điểm vào WebView, hiển thị theo từng app, từ điển) và duy trì hệ thống quản trị bản đồ hiểm hoạ.",
-        "4": "Dẫn dắt việc đổi thương hiệu MedLink → CareLink trên cả 3 cổng, bao gồm i18n, dark mode và cập nhật các component dùng chung."
+        "0": "Xây dựng cổng thông tin ngành nước ưu tiên giọng nói cho người khiếm thị (Vue 3, WebView bridge, Amazon Polly), xử lý focus cho screen reader trên iOS và Android.",
+        "1": "Kiểm thử bằng Android TalkBack và iPhone VoiceOver: checklist 28 mục rút còn 20 mục áp dụng, kiểm tra 20 màn hình với dữ liệu thật của đối tác.",
+        "2": "Xây dựng quy trình đọc to văn bản dài: thông báo và điều khoản pháp lý 25.000 ký tự nay đọc được trong giới hạn của speech API.",
+        "3": "Xây dựng CareLink, SaaS y tế B2B với 3 cổng Vue 3 (Admin, Provider, Doctor): Statistics Dashboard, quản lý Provider và xuất PDF/Excel.",
+        "4": "Dẫn dắt việc đổi thương hiệu MedLink → CareLink trên cả 3 cổng: i18n, dark mode và component dùng chung.",
+        "5": "Mở rộng hai web app quản trị (điểm vào WebView, hiển thị theo từng app, từ điển) và duy trì hệ thống quản trị bản đồ hiểm hoạ."
       }
     },
     "dva-holdings": {
       "highlights": {
-        "0": "Xây dựng DIVA ERP — hệ thống doanh nghiệp quy mô lớn (Admin, POS, CRM) với thư viện component dùng chung và tối ưu code-splitting.",
+        "0": "Xây dựng DIVA ERP, hệ thống doanh nghiệp quy mô lớn (Admin, POS, CRM) với thư viện component dùng chung và tối ưu code-splitting.",
         "1": "Chịu trách nhiệm end-to-end 4 module cốt lõi: Payroll Engine, Affiliate Hub, 360° Customer View và Smart Appointment Calendar.",
         "2": "Bàn giao hệ thống gamification Lucky Draw với phần thưởng theo hạng và sự kiện có thể cấu hình."
       }

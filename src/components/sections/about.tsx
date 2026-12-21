@@ -63,14 +63,8 @@ export const About = () => {
                 <div className="h-px flex-1 bg-border" />
               </div>
 
-              {/* Bio text — 2-col on md+ */}
-              <div className="grid md:grid-cols-2 gap-4 mb-4">
-                <p className="text-muted-foreground leading-relaxed">{t("bio_1")}</p>
-                <p className="text-muted-foreground leading-relaxed">{t("bio_2")}</p>
-              </div>
-
               {/* Stats strip */}
-              <div className="grid grid-cols-3 gap-4 py-5 mb-5 border-y border-border">
+              <div className="grid grid-cols-3 gap-4 pb-5 mb-5 border-b border-border">
                 {/* ERP reach */}
                 <div className="flex flex-col items-center text-center gap-2">
                   <span className="p-2 rounded-xl bg-primary/15 text-primary-ink">
@@ -97,6 +91,12 @@ export const About = () => {
                   <div className="text-3xl font-extrabold text-[#1B2E6E] dark:text-primary-ink leading-none">{t("projects_number")}</div>
                   <div className="text-xs text-muted-foreground uppercase tracking-widest leading-tight">{t("projects_label")}</div>
                 </div>
+              </div>
+
+              {/* Bio text — 2-col on md+ */}
+              <div className="grid md:grid-cols-2 gap-4 mb-5">
+                <p className="text-muted-foreground leading-relaxed">{t("bio_1")}</p>
+                <p className="text-muted-foreground leading-relaxed">{t("bio_2")}</p>
               </div>
 
               {/* Edu / Awards divider */}

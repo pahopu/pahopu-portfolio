@@ -654,11 +654,12 @@ export const EXPERIENCE = [
     period: "Mar 2026 – Present",
     current: true,
     highlights: [
-      "Built CareLink — a B2B healthcare SaaS with 3 Vue 3 portals (Admin, Provider, Doctor) featuring Statistics Dashboards, Provider management, and smart PDF/Excel export pipelines.",
-      "Built a voice-first water-utility portal (Vue 3, WebView bridge, Amazon Polly) for the blind-user mobile app, with screen-reader focus handling on iOS and Android; tested with Android TalkBack and iPhone VoiceOver (28-item checklist narrowed to 20 applicable items, 20 screens checked with real partner data).",
-      "Designed a long-text read-aloud pipeline that made 25,000-character notices and legal texts readable within speech-API limits.",
+      "Built a voice-first water-utility portal for blind users (Vue 3, WebView bridge, Amazon Polly) with screen-reader focus handling on iOS and Android.",
+      "Tested it with Android TalkBack and iPhone VoiceOver: a 28-item checklist narrowed to 20, checked on 20 screens with real partner data.",
+      "Built a long-text read-aloud pipeline: 25,000-character notices and legal texts now fit speech-API limits.",
+      "Built CareLink, a B2B healthcare SaaS: 3 Vue 3 portals (Admin, Provider, Doctor) with statistics dashboards, Provider management and PDF/Excel export.",
+      "Led the MedLink → CareLink rebrand across all 3 portals: i18n, dark mode and shared components.",
       "Extended two admin web apps (WebView entry points, per-app visibility, dictionaries) and maintained a hazard-map admin system.",
-      "Led the MedLink → CareLink rebrand across all 3 portals including i18n, dark mode, and shared component updates.",
     ],
   },
   {
@@ -667,9 +668,9 @@ export const EXPERIENCE = [
     period: "May 2024 – Feb 2026",
     current: false,
     highlights: [
-      "Built DIVA ERP — a large-scale enterprise system (Admin, POS, CRM) with shared component library and code-splitting optimizations.",
-      "Owned 4 core modules end-to-end: Payroll Engine, Affiliate Hub, 360° Customer View, and Smart Appointment Calendar.",
-      "Delivered Lucky Draw gamification system with tier-based rewards and configurable events.",
+      "Built DIVA ERP, a large-scale enterprise system (Admin, POS, CRM) with a shared component library and code-splitting optimizations.",
+      "Owned 4 core modules end-to-end: Payroll Engine, Affiliate Hub, 360° Customer View and Smart Appointment Calendar.",
+      "Delivered the Lucky Draw gamification system with tier-based rewards and configurable events.",
     ],
   },
 ];

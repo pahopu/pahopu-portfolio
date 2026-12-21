@@ -25,7 +25,7 @@ export const Projects = () => {
   const t = useTranslations("projects");
 
   return (
-    <section id="projects" className="relative w-full py-14 md:py-20 overflow-hidden">
+    <section id="projects" className="relative w-full py-8 md:py-20 overflow-hidden">
       {/* --- BACKGROUND --- */}
       <div className="absolute inset-0 -z-10 bg-background" />
       <div className="dark:hidden absolute -top-32 -right-32 -z-10 w-[600px] h-[600px] bg-[#5B8FE8]/12 blur-[120px] rounded-full pointer-events-none" />
@@ -40,7 +40,7 @@ export const Projects = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-10 text-center"
+          className="mb-5 text-center md:mb-10"
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/15 border border-primary/25 text-primary-ink font-semibold text-sm mb-4">
             <FolderOpen className="h-3.5 w-3.5" /> {t("label")}
@@ -48,13 +48,13 @@ export const Projects = () => {
           <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
             {t("heading")}
           </h2>
-          <p className="mt-4 text-muted-foreground text-lg max-w-2xl mx-auto">
+          <p className="mt-3 text-muted-foreground text-sm md:mt-4 md:text-lg md:leading-7 max-w-2xl mx-auto">
             {t("subheading")}
           </p>
         </motion.div>
 
         {/* --- GRID --- */}
-        <div className="grid gap-6 md:gap-8 md:grid-cols-2 lg:grid-cols-6" data-testid="projects-grid">
+        <div className="grid gap-3 md:gap-8 md:grid-cols-2 lg:grid-cols-6" data-testid="projects-grid">
           {PROJECTS.map((project, index) => (
             <ProjectCard
               key={project.id}
