@@ -1,6 +1,7 @@
 "use client";
 
 import { PaperBoat } from "@/components/shared/paper-boat";
+import { cn } from "@/lib/utils";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 
 /* The star-shaped head used in the light (CONGBDAY) theme */
@@ -26,7 +27,16 @@ export const ScrollProgress = () => {
   const headOpacity = useTransform(scaleX, [0, 0.015], [0, 1]);
 
   return (
-    <div data-testid="scroll-progress" className="fixed top-0 inset-x-0 z-100 h-1 pointer-events-none" aria-hidden>
+    <div
+      data-testid="scroll-progress"
+      className={cn(
+        "fixed top-0 inset-x-0 z-100 h-1 pointer-events-none transition-[opacity,visibility] duration-150 motion-reduce:transition-none",
+        /* It describes the page behind a modal, so it steps aside while any dialog, sheet or drawer is open
+           instead of drawing across the overlay and the modal's top edge. Hidden (not removed): no layout shift. */
+        "[body:has([role=dialog][data-state=open])_&]:invisible [body:has([role=dialog][data-state=open])_&]:opacity-0",
+      )}
+      aria-hidden
+    >
       <motion.div className="absolute inset-0 bg-primary origin-left" style={{ scaleX }} />
       {/* Head hangs from the tip of the bar: a star in light (CONGBDAY), a tiny paper boat in dark (CONGB812) */}
       <motion.div

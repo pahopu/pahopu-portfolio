@@ -477,9 +477,10 @@ for (const scheme of ["light", "dark"] as const) {
 }
 
 test.describe("case study Before / After bars (Vietnamese, forced colors)", () => {
-  test.use({ viewport: { width: 390, height: 844 }, forcedColors: "active" });
+  test.use({ viewport: { width: 390, height: 844 } });
 
-  test("the fill stays inside the track and keeps a colour different from the track", async ({ page }) => {
+  test("the fill keeps a colour different from the track and the track keeps a visible outline", async ({ page }) => {
+    await page.emulateMedia({ forcedColors: "active" });
     await load(page, "vi");
     const dialog = await openCaseStudy(page, "vi", "uv-portal");
     const fills = dialog.getByTestId("compare-fill");
@@ -492,6 +493,59 @@ test.describe("case study Before / After bars (Vietnamese, forced colors)", () =
     ]);
     expect(fillBg).not.toBe(trackBg);
     expect(trackBorder).not.toBe(trackBg);
+  });
+});
+
+/* The page scroll-progress bar describes the page behind a modal, so it must not draw over an open dialog or sheet */
+for (const [name, viewport] of [["desktop", { width: 1440, height: 900 }], ["mobile sheet", { width: 390, height: 844 }]] as const) {
+  test.describe(`page scroll progress while a case study is open (${name})`, () => {
+    test.use({ viewport });
+
+    test("is hidden while the dialog is open and returns, with the same value, after closing", async ({ page }) => {
+      await load(page, "en");
+      const bar = page.getByTestId("scroll-progress");
+      const fill = bar.locator("> div").first();
+      const card = page.locator('[data-testid="project-card"][data-project-id="erp"]');
+      await card.scrollIntoViewIfNeeded();
+      await expect(bar).toBeVisible();
+      // the bar's fill width is (scroll position / scrollable height) of the viewport width, once the spring settles
+      const shown = () =>
+        fill.evaluate((el) => {
+          const max = document.documentElement.scrollHeight - innerHeight;
+          return Math.abs(el.getBoundingClientRect().width - (scrollY / max) * innerWidth);
+        });
+      await expect.poll(shown).toBeLessThan(2);
+      expect(await fill.evaluate((el) => el.getBoundingClientRect().width)).toBeGreaterThan(10);
+
+      const dialog = await openCaseStudy(page, "en", "erp");
+      await expect(bar).toBeHidden();
+      // nothing of it is drawn on top of the dialog's top edge
+      const top = await dialog.evaluate((el) => el.getBoundingClientRect().top);
+      expect(top).toBeGreaterThanOrEqual(0);
+
+      await page.keyboard.press("Escape");
+      await expect(dialog).toBeHidden();
+      await expect(bar).toBeVisible();
+      await expect.poll(shown).toBeLessThan(2);
+      expect(await fill.evaluate((el) => el.getBoundingClientRect().width)).toBeGreaterThan(10);
+    });
+  });
+}
+
+test.describe("page scroll progress under the mobile menu sheet", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("is hidden while the menu is open and visible again after closing", async ({ page }) => {
+    await load(page, "en");
+    const bar = page.getByTestId("scroll-progress");
+    await page.mouse.wheel(0, 600);
+    await expect(bar).toBeVisible();
+    await page.getByRole("button", { name: "Open menu" }).click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await expect(bar).toBeHidden();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toBeHidden();
+    await expect(bar).toBeVisible();
   });
 });
 
