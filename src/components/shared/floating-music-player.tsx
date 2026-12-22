@@ -51,6 +51,27 @@ export const FloatingMusicPlayer = () => {
 
   const close = useCallback(() => setIsExpanded(false), []);
 
+  // On small screens the docked pill would sit on top of the contact fields (the form is as wide as the
+  // screen), so it steps aside while the form is on screen. Still reachable: it returns on focus.
+  const [overForm, setOverForm] = useState(false);
+  useEffect(() => {
+    const form = document.querySelector("#contact form");
+    if (!form || typeof IntersectionObserver === "undefined") return;
+    const small = window.matchMedia("(max-width: 767px)");
+    let visible = false;
+    const sync = () => setOverForm(visible && small.matches);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(form);
+    small.addEventListener("change", sync);
+    return () => {
+      observer.disconnect();
+      small.removeEventListener("change", sync);
+    };
+  }, []);
+
   // Offer a fallback if the embed never reports `load` (blocked, offline, slow network)
   useEffect(() => {
     if (!hasOpened || isLoaded) return;
@@ -118,7 +139,12 @@ export const FloatingMusicPlayer = () => {
       style={{ x: dragX, y: dragY }}
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
-      className={cn("fixed z-40 flex gap-2.5", CORNER_CLASS[corner])}
+      data-over-form={overForm && !isExpanded ? "" : undefined}
+      className={cn(
+        "fixed z-40 flex gap-2.5 transition-opacity duration-200",
+        CORNER_CLASS[corner],
+        overForm && !isExpanded && "pointer-events-none opacity-0 focus-within:pointer-events-auto focus-within:opacity-100"
+      )}
     >
       {/* Pill — also the drag handle */}
       <motion.button

@@ -31,7 +31,7 @@ async function stubEmailJs(page: Page) {
 async function fillForm(page: Page) {
   const form = page.locator("#contact form");
   await form.getByPlaceholder("Your name").fill("Test Person");
-  await form.getByPlaceholder("you@example.com").fill("test@example.com");
+  await form.getByPlaceholder("you@email.com").fill("test@example.com");
   await form.locator("input").nth(3).fill("Hello"); // subject (after name, email, honeypot)
   await form.locator("textarea").fill("A real message");
   return form;

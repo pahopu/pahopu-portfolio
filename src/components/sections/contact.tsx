@@ -107,7 +107,7 @@ export const ContactSection = () => {
           className="grid md:grid-cols-2 gap-12 lg:gap-24 items-start"
         >
           {/* Left column */}
-          <div className="space-y-8">
+          <div className="min-w-0 space-y-8">
             <motion.div variants={HERO_ANIMATION.item} className="space-y-4">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/15 border border-primary/25 text-primary-ink font-semibold text-sm">
                 <Mail className="h-3.5 w-3.5" /> {t("label")}
@@ -124,18 +124,19 @@ export const ContactSection = () => {
             <motion.div variants={HERO_ANIMATION.item} className="space-y-4 font-medium">
               <Link
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="select-none flex items-center gap-4 p-4 rounded-xl border bg-card/50 hover:bg-primary/5 hover:border-primary/30 transition-all group"
+                className="select-none flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl border bg-card/50 hover:bg-primary/5 hover:border-primary/30 transition-all group"
               >
-                <div className="p-3 rounded-lg bg-primary/10 text-[#1B2E6E] dark:text-primary group-hover:scale-110 transition-transform">
+                <div className="p-3 shrink-0 rounded-lg bg-primary/10 text-[#1B2E6E] dark:text-primary group-hover:scale-110 transition-transform">
                   <Mail className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm text-muted-foreground">{t("email_prompt")}</p>
-                  <p className="font-semibold text-foreground group-hover:text-primary-ink transition-colors">
-                    {CONTACT_EMAIL}
+                  <p className="text-[13px] min-[380px]:text-sm sm:text-base [overflow-wrap:anywhere] font-semibold text-foreground group-hover:text-primary-ink transition-colors">
+                    {CONTACT_EMAIL.split("@")[0]}
+                    <wbr />@{CONTACT_EMAIL.split("@")[1]}
                   </p>
                 </div>
-                <ArrowRight className="w-4 h-4 ml-auto text-muted-foreground group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 ml-auto shrink-0 text-muted-foreground group-hover:translate-x-1 transition-transform" />
               </Link>
 
               <div className="flex gap-4">
@@ -179,17 +180,17 @@ export const ContactSection = () => {
           </div>
 
           {/* Right column — form */}
-          <motion.div variants={HERO_ANIMATION.item}>
+          <motion.div variants={HERO_ANIMATION.item} className="min-w-0">
             <MotionCard className="border-primary/20 bg-linear-to-br from-primary/5 via-card to-card relative overflow-hidden shadow-lg">
 
-              <CardHeader>
+              <CardHeader className="max-sm:px-4">
                 <CardTitle className="flex items-center gap-2 text-[#1B2E6E] dark:text-primary">
                   <MessageSquare className="w-5 h-5" /> {t("send_label")}
                 </CardTitle>
                 <CardDescription>{t("response_note")}</CardDescription>
               </CardHeader>
 
-              <CardContent>
+              <CardContent className="max-sm:px-4">
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                   {/* Honeypot: visually hidden, unreachable by keyboard and screen readers. */}
                   <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -201,7 +202,7 @@ export const ContactSection = () => {
                       {...register("website")}
                     />
                   </div>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
                       <label className="text-xs font-bold uppercase text-muted-foreground tracking-wider">
                         {t("name_label")}
