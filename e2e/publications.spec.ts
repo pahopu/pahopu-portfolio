@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const DOI = "https://doi.org/10.5815/ijitcs.2026.01.07";
+const WRITEUP = "/writing/car-price-prediction-real-listings";
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 
 const PARTS = [
@@ -13,11 +14,13 @@ for (const locale of ["en", "vi"]) {
   for (const { path, selector } of PARTS) {
     const url = `/${locale}${path}`;
 
-    test(`${url} links the paper by DOI, in a new tab`, async ({ page }) => {
+    test(`${url} links the paper by DOI in a new tab, and its write-up`, async ({ page }) => {
       await page.goto(url);
-      const link = page.locator(selector).getByRole("link");
-      await expect(link).toHaveCount(1);
-      await expect(link).toHaveAttribute("href", DOI);
+      const links = page.locator(selector).getByRole("link");
+      await expect(links).toHaveCount(2);
+      const writeup = locale === "en" ? "Plain-language write-up" : "Bài giải thích dễ hiểu (tiếng Anh)";
+      await expect(page.locator(selector).getByRole("link", { name: writeup })).toHaveAttribute("href", `/${locale}${WRITEUP}`);
+      const link = page.locator(selector).locator(`a[href="${DOI}"]`);
       await expect(link).toHaveAttribute("target", "_blank");
       await expect(link).toHaveAttribute("rel", "noopener noreferrer");
       await expect(link).toContainText(locale === "en" ? "opens in a new tab" : "mở trong tab mới");

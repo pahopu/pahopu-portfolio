@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { carPricePredictionRealListings as PAPER } from "../src/content/writing/car-price-prediction-real-listings";
 import { screenReaderTestingWebview as REAL } from "../src/content/writing/screen-reader-testing-webview";
 
 // Normal build: the e2e builds also hold a draft fixture article, which must never reach the home page.
@@ -18,7 +19,7 @@ test.describe("home Writing teaser", () => {
   test.skip(!REAL.published, "the article is currently unpublished");
 
   for (const { locale, label, read, all, chip } of LOCALES) {
-    test(`/${locale} lists the published article and links to it`, async ({ page }) => {
+    test(`/${locale} lists the published articles and links to them`, async ({ page }) => {
       await load(page, `/${locale}`);
       const block = page.locator("#writing-preview");
       await expect(block).toHaveCount(1);
@@ -31,22 +32,25 @@ test.describe("home Writing teaser", () => {
       expect(h2s[i + 1]).toBe("contact");
 
       const cards = block.getByTestId("writing-preview-card");
-      await expect(cards).toHaveCount(1); // the draft fixture and any other draft stay out
-      await expect(cards.getByRole("heading", { level: 3 })).toHaveText(REAL.title);
-      await expect(cards.getByText(chip, { exact: true })).toBeVisible();
-      await expect(cards.locator("time")).toHaveAttribute("datetime", REAL.date);
-
-      const link = cards.getByRole("link");
-      await expect(link).toHaveCount(1);
-      await expect(link).toHaveAccessibleName(`${read}: ${REAL.title}`);
-      await expect(link).toHaveAttribute("href", `/${locale}/writing/${REAL.slug}`);
+      await expect(cards).toHaveCount(2); // the draft fixture and any other draft stay out
+      // newest first
+      await expect(cards.getByRole("heading", { level: 3 })).toHaveText([PAPER.title, REAL.title]);
+      for (const [index, article] of [PAPER, REAL].entries()) {
+        const card = cards.nth(index);
+        await expect(card.getByText(chip, { exact: true })).toBeVisible();
+        await expect(card.locator("time")).toHaveAttribute("datetime", article.date);
+        const link = card.getByRole("link");
+        await expect(link).toHaveCount(1);
+        await expect(link).toHaveAccessibleName(`${read}: ${article.title}`);
+        await expect(link).toHaveAttribute("href", `/${locale}/writing/${article.slug}`);
+      }
       await expect(block.getByRole("link", { name: all })).toHaveAttribute("href", `/${locale}/writing`);
       await expect(page.locator("body")).not.toContainText("E2E draft fixture");
     });
 
     test(`/${locale} the whole card opens the article`, async ({ page }) => {
       await load(page, `/${locale}`);
-      const card = page.locator("#writing-preview").getByTestId("writing-preview-card");
+      const card = page.locator("#writing-preview").getByTestId("writing-preview-card").filter({ hasText: REAL.title });
       await card.scrollIntoViewIfNeeded();
       // click the description by coordinates: the link's overlay sits on top, so a locator click is "intercepted"
       const box = (await card.locator("p").last().boundingBox())!;
@@ -67,7 +71,7 @@ test.describe("home Writing teaser", () => {
 
     test(`/${locale} the card shows a focus ring when tabbed to`, async ({ page }) => {
       await load(page, `/${locale}`);
-      const link = page.locator("#writing-preview").getByTestId("writing-preview-card").getByRole("link");
+      const link = page.locator("#writing-preview").getByTestId("writing-preview-card").filter({ hasText: REAL.title }).getByRole("link");
       await link.focus();
       await page.keyboard.press("Shift+Tab");
       await page.keyboard.press("Tab");

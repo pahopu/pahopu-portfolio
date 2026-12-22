@@ -1,8 +1,9 @@
+import { PublishedWritingProvider } from "@/components/providers/published-writing";
 import { PublicationCard } from "@/components/publications/publication";
 import { ArticleMeta } from "@/components/writing/article-meta";
 import { DraftBadge } from "@/components/writing/draft-badge";
 import { Footer } from "@/components/shared/footer";
-import { showWritingInNav, visibleNow } from "@/content/writing";
+import { publishedSlugs, showWritingInNav, visibleNow } from "@/content/writing";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/structured-data";
@@ -89,7 +90,9 @@ export default async function WritingPage({ params }: Props) {
             ))}
           </ul>
 
-          <PublicationCard />
+          <PublishedWritingProvider slugs={publishedSlugs()}>
+            <PublicationCard />
+          </PublishedWritingProvider>
         </div>
       </div>
       <Footer showWriting={showWritingInNav()} />

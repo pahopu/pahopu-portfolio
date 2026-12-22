@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { carPricePaper } from "../publications";
 import { e2eDraftFixture } from "./e2e-draft-fixture";
 import {
   ARTICLES,
@@ -71,6 +72,18 @@ describe("shipped articles", () => {
       const ids = a.blocks.flatMap((b) => (b.type === "heading" ? [headingId(b.text)] : []));
       expect(new Set(ids).size).toBe(ids.length);
     }
+  });
+
+  it("ships two published articles, newest first", () => {
+    expect(publishedSlugs().sort()).toEqual(["car-price-prediction-real-listings", "screen-reader-testing-webview"]);
+    expect(visibleArticles(ARTICLES, false).map((a) => a.slug)).toEqual([
+      "car-price-prediction-real-listings",
+      "screen-reader-testing-webview",
+    ]);
+  });
+
+  it("the paper's write-up slug points at a published article", () => {
+    expect(publishedSlugs()).toContain(carPricePaper.writeup);
   });
 
   it("the e2e draft fixture is never published", () => {

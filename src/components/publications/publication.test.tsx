@@ -1,9 +1,15 @@
-import { render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import en from "../../../messages/en.json";
 import vi_ from "../../../messages/vi.json";
+import { PublishedWritingProvider } from "@/components/providers/published-writing";
 import { PublicationCard, PublicationCitation } from "./publication";
+
+// next-intl's Link needs the Next runtime; a plain anchor is enough here
+vi.mock("@/i18n/navigation", () => ({
+  Link: (props: React.ComponentProps<"a">) => <a {...props} />,
+}));
 
 const DOI = "https://doi.org/10.5815/ijitcs.2026.01.07";
 
@@ -43,5 +49,27 @@ describe.each(cases)("publication ($locale)", ({ locale, messages, label, headin
     expect(screen.getByRole("heading", { level: 3 })).toHaveTextContent("Car Price Analysis");
     expect(screen.getByRole("article")).toHaveTextContent(`Computer Science ${full}`);
     expectDoiLink();
+  });
+});
+
+describe("the plain-language write-up link", () => {
+  const show = (slugs: string[]) =>
+    render(
+      <NextIntlClientProvider locale="en" messages={en}>
+        <PublishedWritingProvider slugs={slugs}>
+          <PublicationCitation />
+          <PublicationCard />
+        </PublishedWritingProvider>
+      </NextIntlClientProvider>,
+    );
+
+  it("appears in both places only while the article is published", () => {
+    show([]);
+    expect(screen.queryByRole("link", { name: "Plain-language write-up" })).toBeNull();
+    cleanup();
+    show(["car-price-prediction-real-listings"]);
+    const links = screen.getAllByRole("link", { name: "Plain-language write-up" });
+    expect(links).toHaveLength(2);
+    for (const link of links) expect(link.getAttribute("href")).toContain("/writing/car-price-prediction-real-listings");
   });
 });

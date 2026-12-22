@@ -1,3 +1,4 @@
+import { carPricePredictionRealListings } from "./car-price-prediction-real-listings";
 import { e2eDraftFixture } from "./e2e-draft-fixture";
 import { screenReaderTestingWebview } from "./screen-reader-testing-webview";
 import type { Article } from "./types";
@@ -7,6 +8,7 @@ export type { Article, Block, Inline, Run } from "./types";
 /** Every article, published or not. Never render this list directly: go through the helpers below. */
 export const ARTICLES: Article[] = [
   screenReaderTestingWebview,
+  carPricePredictionRealListings,
   // An unpublished article that exists only in the e2e builds (NEXT_PUBLIC_E2E_DRAFT_FIXTURE=1), so the
   // draft gating is tested end to end without depending on which real article happens to be a draft.
   // The literal env read lets the bundler drop it from every other build.

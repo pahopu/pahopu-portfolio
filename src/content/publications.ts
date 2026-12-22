@@ -12,4 +12,6 @@ export const carPricePaper = {
   date: "2026-02-08",
   doi: "10.5815/ijitcs.2026.01.07",
   href: "https://doi.org/10.5815/ijitcs.2026.01.07",
+  /** Slug of the article that explains the paper in plain language. */
+  writeup: "car-price-prediction-real-listings",
 } as const;

@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { carPricePredictionRealListings as PAPER } from "../src/content/writing/car-price-prediction-real-listings";
 import { screenReaderTestingWebview as REAL } from "../src/content/writing/screen-reader-testing-webview";
 
 // Normal build. The e2e builds also contain a draft fixture article (NEXT_PUBLIC_E2E_DRAFT_FIXTURE=1),
@@ -191,4 +192,60 @@ test.describe("the published article", () => {
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/#article-body$/);
   });
+});
+
+test.describe("the car price article", () => {
+  const PATH = `/en/writing/${PAPER.slug}`;
+
+  test("is listed above the first article, and reachable from the paper card", async ({ page }) => {
+    await page.goto("/en/writing");
+    await expect(page.getByRole("listitem").getByRole("heading", { level: 2 })).toHaveText([PAPER.title, REAL.title]);
+    await page
+      .locator('section[aria-labelledby="publications-heading"]')
+      .getByRole("link", { name: "Plain-language write-up" })
+      .click();
+    await expect(page).toHaveURL(new RegExp(`${PATH}$`));
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(PAPER.title);
+  });
+
+  test("returns 200, with Article JSON-LD and both locales in the sitemap", async ({ page, request }) => {
+    const res = await page.goto(PATH);
+    expect(res?.status()).toBe(200);
+    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(blocks.map((b) => JSON.parse(b)).find((d) => d["@type"] === "Article")).toMatchObject({
+      headline: PAPER.title,
+      description: PAPER.description,
+      datePublished: PAPER.date,
+      url: `${SITE}${PATH}`,
+    });
+    const sitemap = await (await request.get("/sitemap.xml")).text();
+    for (const locale of ["en", "vi"]) expect(sitemap).toContain(`<loc>${SITE}/${locale}/writing/${PAPER.slug}</loc>`);
+  });
+
+  test("on mobile both tables become cards, with nothing scrolling sideways", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(PATH);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    const tables = page.getByRole("table");
+    await expect(tables).toHaveCount(2);
+    for (const table of await tables.all()) {
+      expect(await table.locator("tbody tr").first().evaluate((el) => getComputedStyle(el).display)).toBe("block");
+      expect(await table.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+    }
+    await expect(tables.nth(1).getByText("Tuned", { exact: true }).locator("visible=true")).not.toHaveCount(0);
+  });
+
+  for (const scheme of ["light", "dark"] as const) {
+    test.describe(`axe (${scheme})`, () => {
+      test.use({ colorScheme: scheme, contextOptions: { reducedMotion: "reduce" } });
+
+      for (const width of [1280, 390]) {
+        test(`@${width}px has no WCAG A/AA violations`, async ({ page }) => {
+          await page.setViewportSize({ width, height: 844 });
+          await page.goto(PATH);
+          await audit(page);
+        });
+      }
+    });
+  }
 });

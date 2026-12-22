@@ -24,9 +24,9 @@ export default async function Home({
       <IllustrationDefs />
       <main className="flex-1 flex flex-col items-center w-full">
         <Hero />
-        <About />
-        <Skills />
         <PublishedWritingProvider slugs={publishedSlugs()}>
+          <About />
+          <Skills />
           <Projects />
         </PublishedWritingProvider>
         <Experience />

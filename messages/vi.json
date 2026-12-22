@@ -687,6 +687,7 @@
     "heading": "Công bố khoa học",
     "external": "Liên kết ngoài",
     "new_tab": "(mở trong tab mới)",
+    "writeup": "Bài giải thích dễ hiểu (tiếng Anh)",
     "venue_short": "{journal} (được Scopus lập chỉ mục), tập {volume}, số {issue}, tr. {pages}, {year}",
     "venue_full": "{journal} ({short}, được Scopus lập chỉ mục), {publisher}, tập {volume}, số {issue}, tr. {pages}",
     "contribution": "Đồng tác giả: thu thập dữ liệu, chọn và tinh chỉnh mô hình, biểu đồ đánh giá."

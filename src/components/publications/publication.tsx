@@ -1,5 +1,9 @@
+"use client";
+
+import { useIsArticlePublished } from "@/components/providers/published-writing";
 import { Badge } from "@/components/ui/badge";
 import { carPricePaper as paper } from "@/content/publications";
+import { Link } from "@/i18n/navigation";
 import { ExternalLink, FileText } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Fragment, type ReactNode } from "react";
@@ -20,6 +24,19 @@ const DoiLink = ({ children, className }: { children: ReactNode; className?: str
   );
 };
 
+/** Link to the article about the paper, only while that article is published. */
+const WriteupLink = ({ className }: { className?: string }) => {
+  const t = useTranslations("publications");
+  return (
+    <Link
+      href={`/writing/${paper.writeup}`}
+      className={`rounded-sm underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60 ${className ?? ""}`}
+    >
+      {t("writeup")}
+    </Link>
+  );
+};
+
 const Authors = () =>
   paper.authors.map((name, i) => (
     <Fragment key={name}>
@@ -33,6 +50,7 @@ const venue = { volume: paper.volume, issue: paper.issue, pages: paper.pages };
 /** Compact entry in the About section's Education & Awards block. */
 export const PublicationCitation = () => {
   const t = useTranslations("publications");
+  const hasWriteup = useIsArticlePublished(paper.writeup);
 
   return (
     <div data-testid="about-publication" className="flex items-start gap-3 text-sm text-muted-foreground">
@@ -45,6 +63,12 @@ export const PublicationCitation = () => {
           <Authors />. <cite lang="en">{paper.title}</cite>.{" "}
           {t("venue_short", { journal: paper.journalShort, ...venue, year: paper.date.slice(0, 4) })}.{" "}
           <DoiLink className="text-primary-ink font-medium whitespace-nowrap">DOI</DoiLink>
+          {hasWriteup && (
+            <>
+              {" · "}
+              <WriteupLink className="text-primary-ink font-medium" />
+            </>
+          )}
         </p>
         <p>{t("contribution")}</p>
       </div>
@@ -56,6 +80,7 @@ export const PublicationCitation = () => {
 export const PublicationCard = () => {
   const t = useTranslations("publications");
   const locale = useLocale();
+  const hasWriteup = useIsArticlePublished(paper.writeup);
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(
     new Date(`${paper.date}T00:00:00Z`),
   );
@@ -82,6 +107,11 @@ export const PublicationCard = () => {
           <time dateTime={paper.date}>{date}</time>
         </p>
         <p className="mt-4 leading-relaxed text-foreground/85">{t("contribution")}</p>
+        {hasWriteup && (
+          <p className="mt-3">
+            <WriteupLink className="inline-flex min-h-11 items-center font-bold text-primary-ink" />
+          </p>
+        )}
       </article>
     </section>
   );
