@@ -189,5 +189,14 @@
     "read": "Read the article",
     "all": "All writing",
     "language_chip": "English"
+  },
+  "publications": {
+    "label": "Publication",
+    "heading": "Publications",
+    "external": "External",
+    "new_tab": "(opens in a new tab)",
+    "venue_short": "{journal} vol. {volume} no. {issue}, pp. {pages}, {year}",
+    "venue_full": "{journal}, {publisher}, vol. {volume}, no. {issue}, pp. {pages}",
+    "contribution": "Co-author: data crawling, model selection and tuning, evaluation charts."
   }
 }

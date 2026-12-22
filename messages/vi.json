@@ -681,5 +681,14 @@
     "read": "Đọc bài viết",
     "all": "Tất cả bài viết",
     "language_chip": "Bài viết bằng tiếng Anh"
+  },
+  "publications": {
+    "label": "Công bố khoa học",
+    "heading": "Công bố khoa học",
+    "external": "Liên kết ngoài",
+    "new_tab": "(mở trong tab mới)",
+    "venue_short": "{journal}, tập {volume}, số {issue}, tr. {pages}, {year}",
+    "venue_full": "{journal}, {publisher}, tập {volume}, số {issue}, tr. {pages}",
+    "contribution": "Đồng tác giả: thu thập dữ liệu, chọn và tinh chỉnh mô hình, biểu đồ đánh giá."
   }
 }

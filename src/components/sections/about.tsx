@@ -13,6 +13,7 @@ import {
   UserRound,
   Users,
 } from "lucide-react";
+import { PublicationCitation } from "@/components/publications/publication";
 import { SectionDecor } from "@/components/shared/section-decor";
 import { useTranslations } from "next-intl";
 
@@ -128,6 +129,9 @@ export const About = () => {
                   </span>
                   <span>{t("awards_line")}</span>
                 </div>
+              </div>
+              <div className="mt-4 pt-4 border-t border-border">
+                <PublicationCitation />
               </div>
             </CardContent>
           </MotionCard>

@@ -1,3 +1,4 @@
+import { PublicationCard } from "@/components/publications/publication";
 import { ArticleMeta } from "@/components/writing/article-meta";
 import { DraftBadge } from "@/components/writing/draft-badge";
 import { Footer } from "@/components/shared/footer";
@@ -87,6 +88,8 @@ export default async function WritingPage({ params }: Props) {
               </li>
             ))}
           </ul>
+
+          <PublicationCard />
         </div>
       </div>
       <Footer showWriting={showWritingInNav()} />
