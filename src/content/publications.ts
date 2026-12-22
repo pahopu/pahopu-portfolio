@@ -3,7 +3,7 @@ export const carPricePaper = {
   title: "Car Price Analysis Using Data Collected from an Online Sales Platform",
   authors: ["Bui Quang Phu", "Pham Hoang Phuc", "Pham The Son"],
   owner: "Pham Hoang Phuc",
-  journal: "International Journal of Information Technology and Computer Science (IJITCS)",
+  journal: "International Journal of Information Technology and Computer Science",
   journalShort: "IJITCS",
   publisher: "MECS Press",
   volume: 18,

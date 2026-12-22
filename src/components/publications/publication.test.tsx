@@ -8,11 +8,11 @@ import { PublicationCard, PublicationCitation } from "./publication";
 const DOI = "https://doi.org/10.5815/ijitcs.2026.01.07";
 
 const cases = [
-  { locale: "en", messages: en, label: "Publication", heading: "Publications", newTab: "(opens in a new tab)" },
-  { locale: "vi", messages: vi_, label: "Công bố khoa học", heading: "Công bố khoa học", newTab: "(mở trong tab mới)" },
+  { locale: "en", messages: en, label: "Publication", heading: "Publications", newTab: "(opens in a new tab)", short: "IJITCS (Scopus-indexed) vol. 18", full: "(IJITCS, Scopus-indexed), MECS Press" },
+  { locale: "vi", messages: vi_, label: "Công bố khoa học", heading: "Công bố khoa học", newTab: "(mở trong tab mới)", short: "IJITCS (được Scopus lập chỉ mục), tập 18", full: "(IJITCS, được Scopus lập chỉ mục), MECS Press" },
 ] as const;
 
-describe.each(cases)("publication ($locale)", ({ locale, messages, label, heading, newTab }) => {
+describe.each(cases)("publication ($locale)", ({ locale, messages, label, heading, newTab, short, full }) => {
   const wrap = (node: React.ReactNode) =>
     render(
       <NextIntlClientProvider locale={locale} messages={messages}>
@@ -33,6 +33,7 @@ describe.each(cases)("publication ($locale)", ({ locale, messages, label, headin
     expect(screen.getByText(label)).toBeInTheDocument();
     expect(container.querySelector("strong")).toHaveTextContent("Pham Hoang Phuc");
     expect(container).toHaveTextContent("Bui Quang Phu, Pham Hoang Phuc, Pham The Son");
+    expect(container).toHaveTextContent(short);
     expectDoiLink();
   });
 
@@ -40,6 +41,7 @@ describe.each(cases)("publication ($locale)", ({ locale, messages, label, headin
     wrap(<PublicationCard />);
     expect(screen.getByRole("heading", { level: 2, name: heading })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 3 })).toHaveTextContent("Car Price Analysis");
+    expect(screen.getByRole("article")).toHaveTextContent(`Computer Science ${full}`);
     expectDoiLink();
   });
 });

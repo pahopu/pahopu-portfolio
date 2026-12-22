@@ -78,7 +78,7 @@ export const PublicationCard = () => {
           <Authors />
         </p>
         <p className="mt-2 text-sm text-muted-foreground">
-          {t("venue_full", { journal: paper.journal, publisher: paper.publisher, ...venue })} ·{" "}
+          {t("venue_full", { journal: paper.journal, short: paper.journalShort, publisher: paper.publisher, ...venue })} ·{" "}
           <time dateTime={paper.date}>{date}</time>
         </p>
         <p className="mt-4 leading-relaxed text-foreground/85">{t("contribution")}</p>

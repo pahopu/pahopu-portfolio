@@ -195,8 +195,8 @@
     "heading": "Publications",
     "external": "External",
     "new_tab": "(opens in a new tab)",
-    "venue_short": "{journal} vol. {volume} no. {issue}, pp. {pages}, {year}",
-    "venue_full": "{journal}, {publisher}, vol. {volume}, no. {issue}, pp. {pages}",
+    "venue_short": "{journal} (Scopus-indexed) vol. {volume} no. {issue}, pp. {pages}, {year}",
+    "venue_full": "{journal} ({short}, Scopus-indexed), {publisher}, vol. {volume}, no. {issue}, pp. {pages}",
     "contribution": "Co-author: data crawling, model selection and tuning, evaluation charts."
   }
 }
