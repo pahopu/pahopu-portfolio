@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 const IDS = ["erp", "carelink", "uv-portal", "uni-voice", "image-lens", "mario"];
@@ -11,12 +11,27 @@ async function load(page: Page, locale: Locale) {
   await page.waitForLoadState("networkidle");
 }
 
+/* Waits for the finite CSS animations and transitions inside the element (dialog zoom/fade, drawer slide, tab fade),
+   so that measurements and axe's contrast check never sample a half-open state. */
+async function animationsFinished(el: Locator) {
+  await el.evaluate((node) =>
+    Promise.all(
+      node
+        .getAnimations({ subtree: true })
+        .filter((a) => a.effect?.getComputedTiming().endTime !== Infinity)
+        .map((a) => a.finished.catch(() => {})),
+    ),
+  );
+}
+
 async function openCaseStudy(page: Page, locale: Locale, id: string) {
   const card = page.locator(`[data-testid="project-card"][data-project-id="${id}"]`);
   await card.scrollIntoViewIfNeeded();
   await card.getByRole("button", { name: OPEN_LABEL[locale] }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("tablist")).toBeVisible();
+  await animationsFinished(dialog);
   return dialog;
 }
 
@@ -134,11 +149,10 @@ test.describe("case study dialog (desktop)", () => {
     await expect(dialog).not.toContainText('"');
   });
 
-  test("dialog fits its content: no dead area below the overview, never taller than 90vh", async ({ page }) => {
-    await load(page, "en");
-    for (const id of IDS) {
+  for (const id of IDS) {
+    test(`dialog fits its content: no dead area below the overview, never taller than 90vh (${id})`, async ({ page }) => {
+      await load(page, "en");
       const dialog = await openCaseStudy(page, "en", id);
-      await page.waitForTimeout(500); // open animation
       const m = await dialog.evaluate((el) => {
         const panel = el.querySelector<HTMLElement>('[role="tabpanel"]')!;
         const scroller = panel.parentElement!;
@@ -152,8 +166,8 @@ test.describe("case study dialog (desktop)", () => {
       if (!m.overflowing) expect(m.slack, `${id} dead space`).toBeLessThanOrEqual(40);
       await page.keyboard.press("Escape");
       await expect(dialog).toBeHidden();
-    }
-  });
+    });
+  }
 });
 
 test.describe("case study dialog (mobile sheet)", () => {
@@ -288,11 +302,10 @@ for (const [label, width, height] of [["desktop", 1440, 900], ["mobile", 390, 84
       expect(seen.size).toBe(4);
     });
 
-    test("the illustration shows the whole scene: no crop, readable size", async ({ page }) => {
-      await load(page, "en");
-      for (const id of IDS) {
+    for (const id of IDS) {
+      test(`the illustration shows the whole scene: no crop, readable size (${id})`, async ({ page }) => {
+        await load(page, "en");
         const dialog = await openCaseStudy(page, "en", id);
-        await page.waitForTimeout(500); // open animation
         const art = dialog.getByTestId("case-study-art");
         const ab = (await art.boundingBox())!;
         expect(ab.width, `${id} art width`).toBeGreaterThanOrEqual(width >= 768 ? 250 : 120);
@@ -303,8 +316,8 @@ for (const [label, width, height] of [["desktop", 1440, 900], ["mobile", 390, 84
         await expect(art.getByTestId("project-art-chip")).toBeHidden();
         await page.keyboard.press("Escape");
         await expect(dialog).toBeHidden();
-      }
-    });
+      });
+    }
   });
 }
 
@@ -397,9 +410,9 @@ test.describe("case study content", () => {
 test.describe("case study diagrams at 390px", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test("no diagram or panel overflows sideways and diagram text is at least 12px", async ({ page }) => {
-    await load(page, "en");
-    for (const id of IDS) {
+  for (const id of IDS) {
+    test(`no diagram or panel overflows sideways and diagram text is at least 12px (${id})`, async ({ page }) => {
+      await load(page, "en");
       const dialog = await openCaseStudy(page, "en", id);
       const fig = dialog.getByTestId("case-study-diagram");
       await fig.scrollIntoViewIfNeeded();
@@ -419,8 +432,8 @@ test.describe("case study diagrams at 390px", () => {
       expect(m.right, `${id} inside viewport`).toBeLessThanOrEqual(m.vw);
       await page.getByRole("button", { name: "Close" }).click();
       await expect(dialog).toBeHidden();
-    }
-  });
+    });
+  }
 });
 
 /* The Before / After bars: the fill must sit inside the track's border with a gap, never painted over its rounded ends */
@@ -590,19 +603,27 @@ test.describe("case study dialog (Vietnamese)", () => {
   });
 });
 
+/* One test per project: each opens a dialog and runs axe twice, which on a slow CI runner does not fit six times
+   into one test timeout. The number is the module tab audited besides the overview. */
+const AXE_TABS = [["erp", 1], ["carelink", 1], ["uv-portal", 2], ["uni-voice", 1], ["image-lens", 1], ["mario", 1]] as const;
+
 for (const scheme of ["light", "dark"] as const) {
   for (const locale of ["en", "vi"] as const) {
     for (const [width, height] of [[1440, 900], [390, 844]]) {
       test.describe(`axe: open case study (${scheme}, ${locale}, ${width}px)`, () => {
         test.use({ colorScheme: scheme, viewport: { width, height }, contextOptions: { reducedMotion: "reduce" } });
 
-        test("no WCAG A/AA violations on the overview (diagram included) and a module tab of every project", async ({ page }) => {
-          await load(page, locale);
-          for (const [id, tab] of [["erp", 1], ["carelink", 1], ["uv-portal", 2], ["uni-voice", 1], ["image-lens", 1], ["mario", 1]] as const) {
+        for (const [id, tab] of AXE_TABS) {
+          test(`no WCAG A/AA violations on the overview (diagram included) and a module tab: ${id}`, async ({ page }) => {
+            test.setTimeout(60_000);
+            await load(page, locale);
             const dialog = await openCaseStudy(page, locale, id);
             for (const index of [0, tab]) {
-              await dialog.getByRole("tab").nth(index).click();
-              await page.waitForTimeout(150);
+              const trigger = dialog.getByRole("tab").nth(index);
+              await trigger.click();
+              await expect(trigger).toHaveAttribute("aria-selected", "true");
+              await expect(dialog.getByRole("tabpanel")).toBeVisible();
+              await animationsFinished(dialog);
               // scoped to the open dialog: the page behind the overlay is covered by the audits in a11y.spec.ts
               const { violations } = await new AxeBuilder({ page }).include("[role=dialog]").withTags(TAGS).analyze();
               expect(
@@ -611,8 +632,8 @@ for (const scheme of ["light", "dark"] as const) {
             }
             await dialog.getByRole("button", { name: locale === "en" ? "Close" : "Đóng" }).first().click();
             await expect(dialog).toBeHidden();
-          }
-        });
+          });
+        }
       });
     }
   }
