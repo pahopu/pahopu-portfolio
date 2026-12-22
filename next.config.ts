@@ -28,6 +28,13 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.join(__dirname),
   },
+  async redirects() {
+    // Old CV URLs, still linked from outside. Vercel names a download after the file, so the files carry the name.
+    return [
+      { source: "/files/resume.pdf", destination: "/files/Pham_Hoang_Phuc_CV.pdf", permanent: true },
+      { source: "/files/resume-vi.pdf", destination: "/files/Pham_Hoang_Phuc_CV_VI.pdf", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

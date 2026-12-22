@@ -6,13 +6,13 @@ const LOCALES = [
   {
     locale: "en",
     name: "Pham Hoang Phuc",
-    cv: { label: "Download CV", href: "/files/resume.pdf", file: "Pham_Hoang_Phuc_CV.pdf" },
+    cv: { label: "Download CV", href: "/files/Pham_Hoang_Phuc_CV.pdf", file: "Pham_Hoang_Phuc_CV.pdf" },
     a11yGroup: "Accessibility & Quality",
   },
   {
     locale: "vi",
     name: "Phạm Hoàng Phúc",
-    cv: { label: "Tải CV", href: "/files/resume-vi.pdf", file: "Pham_Hoang_Phuc_CV_VI.pdf" },
+    cv: { label: "Tải CV", href: "/files/Pham_Hoang_Phuc_CV_VI.pdf", file: "Pham_Hoang_Phuc_CV_VI.pdf" },
     a11yGroup: "Tiếp cận & Chất lượng",
   },
 ] as const;

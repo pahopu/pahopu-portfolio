@@ -1,8 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const CASES = [
-  { locale: "en", label: "Download CV", href: "/files/resume.pdf", file: "Pham_Hoang_Phuc_CV.pdf" },
-  { locale: "vi", label: "Tải CV", href: "/files/resume-vi.pdf", file: "Pham_Hoang_Phuc_CV_VI.pdf" },
+  { locale: "en", label: "Download CV", href: "/files/Pham_Hoang_Phuc_CV.pdf", file: "Pham_Hoang_Phuc_CV.pdf" },
+  { locale: "vi", label: "Tải CV", href: "/files/Pham_Hoang_Phuc_CV_VI.pdf", file: "Pham_Hoang_Phuc_CV_VI.pdf" },
 ] as const;
 
 async function expectPdf(page: Page, href: string) {
@@ -45,5 +45,13 @@ test("no CV link on the page points at the other language's file", async ({ page
     const other = CASES.find((o) => o !== c)!;
     await page.goto(`/${c.locale}`);
     await expect(page.locator(`a[href="${other.href}"]`)).toHaveCount(0);
+  }
+});
+
+test("old CV URLs redirect permanently to the new files", async ({ page }) => {
+  for (const [old, c] of [["/files/resume.pdf", CASES[0]], ["/files/resume-vi.pdf", CASES[1]]] as const) {
+    const res = await page.request.get(old, { maxRedirects: 0 });
+    expect(res.status()).toBe(308);
+    expect(res.headers()["location"]).toBe(c.href);
   }
 });
