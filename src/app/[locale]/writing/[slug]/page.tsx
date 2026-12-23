@@ -72,7 +72,7 @@ export default async function ArticlePage({ params }: Props) {
           </Link>
 
           <article className="mt-4">
-            <header>
+            <header className="enter enter-header">
               {!article.published && (
                 <div className="mb-4 flex flex-wrap items-center gap-3">
                   <DraftBadge />

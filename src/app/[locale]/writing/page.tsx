@@ -3,6 +3,7 @@ import { PublicationCard } from "@/components/publications/publication";
 import { ArticleMeta } from "@/components/writing/article-meta";
 import { DraftBadge } from "@/components/writing/draft-badge";
 import { Footer } from "@/components/shared/footer";
+import { Reveal } from "@/components/shared/reveal";
 import { publishedSlugs, showWritingInNav, visibleNow } from "@/content/writing";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -10,6 +11,7 @@ import { SITE_URL } from "@/lib/structured-data";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import type { CSSProperties } from "react";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -59,12 +61,14 @@ export default async function WritingPage({ params }: Props) {
     <div className="flex min-h-[calc(100vh-4rem)] flex-col">
       <div className="container mx-auto w-full flex-1 px-4 py-12 md:py-16">
         <div className="mx-auto max-w-[68ch]">
-          <h1 className="text-4xl font-bold md:text-5xl">{t("list_title")}</h1>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t("list_description")}</p>
+          <header className="enter enter-header">
+            <h1 className="text-4xl font-bold md:text-5xl">{t("list_title")}</h1>
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t("list_description")}</p>
+          </header>
 
           <ul className="mt-10 space-y-6">
-            {articles.map((article) => (
-              <li key={article.slug}>
+            {articles.map((article, index) => (
+              <li key={article.slug} className="enter" style={{ "--enter-delay": `${index * 0.12}s` } as CSSProperties}>
                 <article className="rounded-2xl border border-border bg-card p-6 transition-colors focus-within:border-primary-ink hover:border-primary-ink">
                   {!article.published && (
                     <div className="mb-3">
@@ -91,7 +95,9 @@ export default async function WritingPage({ params }: Props) {
           </ul>
 
           <PublishedWritingProvider slugs={publishedSlugs()}>
-            <PublicationCard />
+            <Reveal>
+              <PublicationCard />
+            </Reveal>
           </PublishedWritingProvider>
         </div>
       </div>

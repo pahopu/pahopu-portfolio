@@ -165,6 +165,23 @@
   .ill-hover, .group:hover .ill-hover { transform: none; }
 }
 
+/* Entrance on page load, matching the scroll reveal (see components/shared/reveal.tsx): 0.5s ease-out,
+   rising 30px unless `--enter-y` says otherwise. CSS, so server-rendered text never waits for JavaScript.
+   It never starts at opacity 0, which would hide the element from Largest Contentful Paint. */
+@keyframes enter {
+  from { opacity: var(--enter-from, 0.01); transform: translateY(var(--enter-y, 30px)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter { animation: enter 0.5s ease-out var(--enter-delay, 0s) backwards; }
+  /* page and article titles stay readable from the first frame */
+  .enter-header { --enter-from: 0.2; --enter-y: 20px; }
+}
+
+@media print {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

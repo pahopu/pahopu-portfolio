@@ -119,3 +119,58 @@ test.describe("home Writing teaser", () => {
     });
   }
 });
+
+/** The lowest opacity between an element and the root: 0 while an entrance still hides it. */
+const opacityOf = (page: Page, selector: string) =>
+  page.locator(selector).evaluateAll((els) =>
+    els.map((el) => {
+      let o = 1;
+      for (let n: Element | null = el; n; n = n.parentElement) o *= Number(getComputedStyle(n).opacity);
+      return o;
+    }),
+  );
+const PARTS = "#writing-preview [data-reveal]";
+
+test.describe("home Writing teaser entrance", () => {
+  test.skip(!REAL.published, "the article is currently unpublished");
+
+  test("the heading, cards and link stay hidden until scrolled to, then reveal", async ({ page }) => {
+    await load(page, "/en");
+    // heading block, two cards, "All writing"
+    await expect.poll(() => opacityOf(page, PARTS)).toEqual([0, 0, 0, 0]);
+    await page.locator("#writing-preview").evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await expect.poll(() => opacityOf(page, PARTS)).toEqual([1, 1, 1, 1]);
+  });
+
+  test("a direct load at the section's anchor shows it", async ({ page }) => {
+    await load(page, "/en#writing-preview");
+    await expect.poll(() => opacityOf(page, PARTS)).toEqual([1, 1, 1, 1]);
+  });
+
+  test("it is visible after going to /writing and back", async ({ page }) => {
+    await load(page, "/en");
+    await page.locator("#writing-preview").getByRole("link", { name: "All writing" }).click();
+    await expect(page).toHaveURL(/\/en\/writing$/);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/en$/);
+    await page.locator("#writing-preview").evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await expect.poll(() => opacityOf(page, PARTS)).toEqual([1, 1, 1, 1]);
+  });
+
+  test.describe("with reduced motion", () => {
+    test.use({ contextOptions: { reducedMotion: "reduce" } });
+    test("nothing is ever hidden", async ({ page }) => {
+      await load(page, "/en");
+      expect(await opacityOf(page, PARTS)).toEqual([1, 1, 1, 1]);
+    });
+  });
+
+  test.describe("without JavaScript", () => {
+    test.use({ javaScriptEnabled: false });
+    test("the server-rendered block is visible", async ({ page }) => {
+      await page.goto("/en");
+      expect(await opacityOf(page, PARTS)).toEqual([1, 1, 1, 1]);
+      await expect(page.locator("#writing-preview")).toContainText(REAL.title);
+    });
+  });
+});

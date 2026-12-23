@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/shared/reveal";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { previewArticles, readingTimeMinutes, type Article } from "@/content/writing";
@@ -69,7 +70,7 @@ export const WritingPreview = ({ articles = previewArticles() }: { articles?: Ar
     >
       <div className="container relative z-10 mx-auto max-w-5xl px-4 md:px-6">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:gap-10">
-          <div className="text-center lg:pt-2 lg:text-left">
+          <Reveal y={20} className="text-center lg:pt-2 lg:text-left">
             <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/15 px-4 py-1.5 text-sm font-semibold text-primary-ink">
               <PenLine className="h-3.5 w-3.5" aria-hidden /> {t("label")}
             </div>
@@ -77,17 +78,19 @@ export const WritingPreview = ({ articles = previewArticles() }: { articles?: Ar
               {t("heading")}
             </h2>
             <p className="mt-2 text-sm text-muted-foreground md:text-base">{t("intro")}</p>
-          </div>
+          </Reveal>
 
           <div>
             <ul className="space-y-3">
-              {articles.map((article) => (
+              {articles.map((article, index) => (
                 <li key={article.slug}>
-                  <ArticleCard article={article} />
+                  <Reveal delay={index * 0.12}>
+                    <ArticleCard article={article} />
+                  </Reveal>
                 </li>
               ))}
             </ul>
-            <div className="mt-1 text-center lg:text-right">
+            <Reveal delay={articles.length * 0.12} className="mt-1 text-center lg:text-right">
               <Link
                 href="/writing"
                 className={cn(
@@ -97,7 +100,7 @@ export const WritingPreview = ({ articles = previewArticles() }: { articles?: Ar
               >
                 {t("all")} <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
-            </div>
+            </Reveal>
           </div>
         </div>
       </div>

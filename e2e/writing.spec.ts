@@ -249,3 +249,60 @@ test.describe("the car price article", () => {
     });
   }
 });
+
+test.describe("entrance motion", () => {
+  const animation = (el: Element) => {
+    const s = getComputedStyle(el);
+    return `${s.animationName} ${s.animationDuration} ${s.animationDelay}`;
+  };
+  const PUBLICATIONS = 'section[aria-labelledby="publications-heading"]';
+
+  test("the list page: header on load, cards staggered", async ({ page }) => {
+    await page.goto("/en/writing");
+    expect(await page.locator("h1").locator("..").evaluate(animation)).toBe("enter 0.5s 0s");
+    const cards = page.locator("main li");
+    expect(await cards.nth(0).evaluate(animation)).toBe("enter 0.5s 0s");
+    expect(await cards.nth(1).evaluate(animation)).toBe("enter 0.5s 0.12s");
+  });
+
+  test("the publication card reveals on scroll", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 500 });
+    await page.goto("/en/writing");
+    await page.waitForLoadState("networkidle");
+    const wrapper = page.locator(PUBLICATIONS).locator("..");
+    await expect(wrapper).toHaveCSS("opacity", "0");
+    await page.locator(PUBLICATIONS).scrollIntoViewIfNeeded();
+    await expect(wrapper).toHaveCSS("opacity", "1");
+  });
+
+  test("an article only animates its header, never the text", async ({ page }) => {
+    await page.goto(`/en/writing/${REAL.slug}`);
+    expect(await page.locator("article header").evaluate(animation)).toBe("enter 0.5s 0s");
+    // the title is painted from the first frame, so LCP is not held back
+    expect(Number(await page.locator("article header").evaluate((el) => getComputedStyle(el).getPropertyValue("--enter-from")))).toBe(0.2);
+    const body = await page.locator("#article-body, #article-body *").evaluateAll((els) =>
+      els.filter((el) => getComputedStyle(el).animationName !== "none" || getComputedStyle(el).opacity !== "1").length,
+    );
+    expect(body).toBe(0);
+  });
+
+  test.describe("with reduced motion", () => {
+    test.use({ contextOptions: { reducedMotion: "reduce" } });
+    test("nothing animates or hides", async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 500 });
+      await page.goto("/en/writing");
+      await page.waitForLoadState("networkidle");
+      expect(await page.locator("main li").nth(1).evaluate(animation)).toMatch(/^none /);
+      await expect(page.locator(PUBLICATIONS).locator("..")).toHaveCSS("opacity", "1");
+    });
+  });
+
+  test.describe("without JavaScript", () => {
+    test.use({ javaScriptEnabled: false });
+    test("the list is visible", async ({ page }) => {
+      await page.goto("/en/writing");
+      await expect(page.locator(PUBLICATIONS).locator("..")).toHaveCSS("opacity", "1");
+      await expect(page.locator("main li").nth(0)).toHaveCSS("opacity", "1");
+    });
+  });
+});
