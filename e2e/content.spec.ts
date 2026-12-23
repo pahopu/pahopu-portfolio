@@ -53,11 +53,12 @@ test.describe("skills", () => {
 
       const chips = await page.locator("#skills li").count();
       expect(chips).toBeGreaterThanOrEqual(24);
-      expect(chips).toBeLessThanOrEqual(28);
+      expect(chips).toBeLessThanOrEqual(29);
 
-      for (const gone of ["Axios", "Next.js", "Framer Motion", "shadcn/ui", "Vercel"]) {
+      for (const gone of ["Axios", "Framer Motion", "shadcn/ui", "Vercel"]) {
         await expect(page.locator("#skills").getByText(gone, { exact: true })).toHaveCount(0);
       }
+      await expect(page.locator('[data-group="frontend"]').getByText("Next.js", { exact: true })).toBeVisible();
       // OpenCV/Keras only live in the small CS group
       await expect(page.locator('[data-group="cs"]').getByText("Keras", { exact: true })).toBeVisible();
     });

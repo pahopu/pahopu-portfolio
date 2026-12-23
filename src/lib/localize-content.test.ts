@@ -11,7 +11,7 @@ type ProjectOverrideShape = {
   };
 };
 
-const uvPortal = PROJECTS.find((p) => p.id === "uv-portal")!;
+const uvPortal = PROJECTS.find((p) => p.id === "uv-portal") as Extract<(typeof PROJECTS)[number], { caseStudy: object }>;
 const skg = EXPERIENCE.find((e) => e.company === "Spring Knowledge Global")!;
 
 describe("localizeProject", () => {
@@ -47,6 +47,8 @@ describe("Vietnamese coverage", () => {
     const vp = viProjects[id];
     expect(vp, `missing project_content.${id}`).toBeDefined();
     expect(vp.achievements).toHaveLength(en.achievements.length);
+    // Short cards (the portfolio itself) have no case study to translate
+    if (!en.caseStudy) return;
     const nodes = vp.caseStudy.diagram.nodes;
     expect(nodes).toHaveLength(en.caseStudy.diagram!.nodes.length);
     nodes.forEach((node, i) => {

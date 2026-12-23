@@ -9,16 +9,15 @@ import { SectionDecor } from "@/components/shared/section-decor";
 
 /**
  * Grid placement keeps every row full: 2 columns on tablets, 6 on wide screens.
- * Featured project spans the full row, the next three are thirds, and the last two
- * (the academic projects) are halves. An odd trailing card spans both tablet columns.
+ * Featured project spans the full row and the other six are thirds.
+ * An odd trailing card spans both tablet columns.
  */
-const THIRDS = 3;
 const getPlacement = (project: (typeof PROJECTS)[number], index: number, total: number) => {
   if (project.featured) return "md:col-span-2 lg:col-span-6";
   const position = index - 1; // featured card sits first
   const isLast = index === total - 1;
   const tabletSpan = isLast && position % 2 === 0 ? "md:col-span-2" : "";
-  return `${tabletSpan} ${position < THIRDS ? "lg:col-span-2" : "lg:col-span-3"}`.trim();
+  return `${tabletSpan} lg:col-span-2`.trim();
 };
 
 export const Projects = () => {

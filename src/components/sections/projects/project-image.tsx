@@ -193,6 +193,33 @@ const HazardMapScene = () => (
   </Scene>
 );
 
+/* ---------- This portfolio: a browser window split into a day half and a night half ---------- */
+const PortfolioScene = () => (
+  <Scene kind="Personal Site" tech="Next.js" dot="var(--ill-a2)">
+    <rect x="70" y="24" width="260" height="156" rx="12" fill="url(#ill-paper)" filter="url(#ill-shadow)" strokeWidth="1" style={{ stroke: "var(--ill-edge)" }} />
+    <path d="M200 50H318V168H200Z" style={fill("blue")} />
+    <path d="M70 50H330" strokeWidth="1.5" style={ink} />
+    {[86, 98, 110].map((x, i) => (
+      <circle key={x} cx={x} cy={37} r="4" strokeWidth="1" style={{ ...fill(["a1", "accent", "a2"][i]), ...ink }} />
+    ))}
+
+    {/* day half: sun and text lines */}
+    <circle cx="112" cy="84" r="16" strokeWidth="1.5" style={{ ...fill("accent"), ...ink }} />
+    <Line x={94} y={116} w={80} />
+    <Line x={94} y={128} w={56} />
+    <rect x="94" y="142" width="46" height="16" rx="8" strokeWidth="1.5" style={{ ...fill("a1"), ...ink }} />
+
+    {/* night half: moon, stars and a paper boat */}
+    <path d="M292 66A16 16 0 1 0 304 94A13 13 0 0 1 292 66Z" style={fill("paper")} />
+    <path d={SPARKLE} transform="translate(230 76) scale(0.5)" style={fill("accent")} />
+    <path d={SPARKLE} transform="translate(258 100) scale(0.35)" style={fill("paper")} />
+    <g className="ill-float" strokeWidth="1.5" style={ink}>
+      <path d="M224 140H300L284 158H240Z" style={fill("paper")} />
+      <path d="M262 112L286 140H238Z" style={fill("paper-shade")} />
+    </g>
+  </Scene>
+);
+
 /* ---------- Image Lens: an eye-lens over a grid of photos ---------- */
 const PHOTOS = [
   { x: 74, y: 38, tone: "a1", rot: -3 },
@@ -287,6 +314,7 @@ export const ProjectImage = ({ id, title, image }: ProjectImageProps) => {
     case "carelink": return <CareLinkScene />;
     case "uv-portal": return <WaterPortalScene />;
     case "uni-voice": return <HazardMapScene />;
+    case "portfolio": return <PortfolioScene />;
     case "image-lens": return <ImageLensScene />;
     case "mario": return <MarioScene />;
     default:

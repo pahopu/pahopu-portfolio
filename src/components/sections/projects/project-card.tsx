@@ -13,7 +13,7 @@ import {
 import { PROJECTS } from "@/constants";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
-import { ExternalLink, Eye, Github, GraduationCap, Lock } from "lucide-react";
+import { ExternalLink, Eye, Github, GraduationCap, Lock, User } from "lucide-react";
 import Link from "next/link";
 import { ProjectCaseStudyModal } from "./project-case-study-modal";
 import { ProjectImage } from "./project-image";
@@ -46,7 +46,8 @@ export const ProjectCard = ({ project: sourceProject, index, placement }: Projec
   const t = useTranslations("projects");
   const accent = CARD_ACCENTS[index % CARD_ACCENTS.length];
   const isAcademic = "academic" in project && project.academic;
-  // The row of three (neither the featured card nor the academic pair) is the tightest
+  const isPersonal = "personal" in project && project.personal;
+  // Work and personal cards (neither featured nor academic) show the least
   const size = !project.featured && !isAcademic ? "compact" : "regular";
   const tags = project.tags.slice(0, MAX_TAGS[size]);
   const hiddenTags = project.tags.length - tags.length;
@@ -103,6 +104,11 @@ export const ProjectCard = ({ project: sourceProject, index, placement }: Projec
             {isAcademic && (
               <Badge variant="secondary" className="gap-1 shrink-0 bg-blue-500/10 text-blue-ink border-blue-500/20 max-md:absolute max-md:top-2 max-md:right-2 max-md:z-10 max-md:bg-card max-md:shadow-sm">
                 <GraduationCap className="h-3 w-3" /> {t("academic_badge")}
+              </Badge>
+            )}
+            {isPersonal && (
+              <Badge variant="secondary" className="gap-1 shrink-0 max-md:absolute max-md:top-2 max-md:right-2 max-md:z-10 max-md:bg-card max-md:shadow-sm">
+                <User className="h-3 w-3" /> {t("personal_badge")}
               </Badge>
             )}
             {project.links.demo === null && project.links.github === null && (
@@ -167,7 +173,7 @@ export const ProjectCard = ({ project: sourceProject, index, placement }: Projec
               </Button>
             )}
 
-            {project.caseStudy ? (
+            {sourceProject.caseStudy ? (
               <ProjectCaseStudyModal project={sourceProject}>
                 <Button variant="default" size="sm" className="gap-2">
                   <Eye className="h-4 w-4" /> {t("case_study")}

@@ -29,12 +29,13 @@ test.describe("smoke", () => {
   test("projects grid keeps the intended order and at most 2 highlights per card", async ({ page }) => {
     await page.goto("/en");
     const cards = page.getByTestId("project-card");
-    await expect(cards).toHaveCount(6);
+    await expect(cards).toHaveCount(7);
     await expect(cards.evaluateAll((els) => els.map((el) => el.getAttribute("data-project-id")))).resolves.toEqual([
       "erp",
       "carelink",
       "uv-portal",
       "uni-voice",
+      "portfolio",
       "image-lens",
       "mario",
     ]);

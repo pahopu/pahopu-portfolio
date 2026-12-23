@@ -27,7 +27,7 @@
     "headline": "Xin chào, tôi là Phúc",
     "role": "Lập trình viên Front-End",
     "foundation": "Nền tảng Khoa học Máy tính vững chắc",
-    "tagline": "Tôi xây dựng các ứng dụng web hiệu suất cao và có thể mở rộng. Dù chuyên sâu về hệ sinh thái React & Vue, tôi luôn sẵn sàng thích nghi với bất kỳ yêu cầu nào của dự án.",
+    "tagline": "Tôi xây dựng front-end Vue 3 cho các hệ thống ERP và y tế, và cũng làm việc với React. Tôi quan tâm đến khả năng tiếp cận: tôi đã dùng screen reader để kiểm thử một cổng thông tin cho người khiếm thị.",
     "proof": "2+ năm · Vue 3 / React · ERP, y tế, khả năng tiếp cận",
     "cta_contact": "Liên hệ ngay",
     "cta_projects": "Xem dự án",
@@ -73,6 +73,7 @@
     "subheading": "Các công trình thể hiện chuyên môn về hệ thống quy mô lớn, kỹ thuật phần mềm và ứng dụng KHMT.",
     "private_badge": "Riêng tư",
     "academic_badge": "Đồ án",
+    "personal_badge": "Dự án cá nhân",
     "internal_label": "Hệ thống nội bộ doanh nghiệp",
     "case_study": "Xem chi tiết",
     "live_demo": "Xem Demo",
@@ -505,6 +506,14 @@
         ]
       }
     },
+    "portfolio": {
+      "title": "Trang portfolio này",
+      "description": "Chính trang bạn đang xem: một dự án cá nhân làm bằng Next.js, TypeScript và Tailwind CSS.",
+      "achievements": [
+        "Tiếng Anh và tiếng Việt, giao diện sáng và tối, deploy trên Vercel.",
+        "Test khả năng tiếp cận bằng Playwright và axe chạy trong CI."
+      ]
+    },
     "image-lens": {
       "title": "Image Lens — Tìm kiếm ảnh bằng AI",
       "description": "Truy xuất ảnh theo nội dung (CBIR): tìm ảnh tương tự từ một ảnh truy vấn, trích xuất đặc trưng bằng deep learning.",
@@ -664,7 +673,7 @@
     "seo_title": "Bài viết",
     "seo_description": "Các bài viết của Phạm Hoàng Phúc về phát triển front-end và kiểm thử khả năng tiếp cận.",
     "list_title": "Bài viết",
-    "list_description": "Ghi chép từ công việc front-end và khả năng tiếp cận của mình.",
+    "list_description": "Ghi chép về khả năng tiếp cận, công việc front-end và một bài nghiên cứu.",
     "draft": "Bản nháp",
     "draft_note": "Bản xem trước. Bài viết này chưa được đăng và không hiển thị trên trang chính thức.",
     "read_time": "{minutes} phút đọc",
@@ -677,7 +686,7 @@
   "writing_preview": {
     "label": "Bài viết",
     "heading": "Ghi chép từ công việc",
-    "intro": "Vài ghi chép về khả năng tiếp cận và công việc front-end.",
+    "intro": "Ghi chép về khả năng tiếp cận, công việc front-end và một bài nghiên cứu.",
     "read": "Đọc bài viết",
     "all": "Tất cả bài viết",
     "language_chip": "Bài viết bằng tiếng Anh"

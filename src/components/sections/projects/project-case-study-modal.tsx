@@ -12,7 +12,8 @@ import { ProjectCaseStudy } from "./project-case-study";
 import { ProjectImage } from "./project-image";
 import { useProjectMeta } from "./use-project-meta";
 
-type Project = (typeof PROJECTS)[number];
+// Only projects with a case study reach the dialog
+type Project = Extract<(typeof PROJECTS)[number], { caseStudy: object }>;
 
 const STATUS_ICON = { private: Lock, unreleased: Clock, academic: GraduationCap } as const;
 
@@ -131,7 +132,7 @@ export const ProjectCaseStudyModal = ({ project: opener, children }: CaseStudyMo
 
   const projects = useMemo(
     () =>
-      PROJECTS.filter((p) => p.caseStudy).map((p) => localizeProject(p, messages.project_content?.[p.id]) as Project),
+      PROJECTS.filter((p): p is Project => Boolean(p.caseStudy)).map((p) => localizeProject(p, messages.project_content?.[p.id]) as Project),
     [messages]
   );
   const index = Math.max(0, projects.findIndex((p) => p.id === activeId));

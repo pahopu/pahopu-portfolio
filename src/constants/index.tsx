@@ -430,7 +430,24 @@ export const PROJECTS = [
     },
   },
 
-  /* --- PROJECT 5: IMAGE LENS --- */
+  /* --- PROJECT 5: THIS PORTFOLIO --- */
+  {
+    id: "portfolio",
+    title: "This Portfolio Website",
+    description:
+      "The site you are reading: a personal project built with Next.js, TypeScript and Tailwind CSS.",
+    image: "",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "next-intl", "Playwright", "axe", "Vercel"],
+    links: { demo: null, github: "https://github.com/pahopu/pahopu-portfolio" },
+    achievements: [
+      "English and Vietnamese, light and dark themes, deployed on Vercel.",
+      "Playwright and axe accessibility tests run in CI.",
+    ],
+    featured: false,
+    personal: true,
+  },
+
+  /* --- PROJECT 6: IMAGE LENS --- */
   {
     id: "image-lens",
     meta: { team: 4, period: { start: "2023" }, status: "academic", stack: ["Python", "Flask", "OpenCV"] } as ProjectMeta,
@@ -508,7 +525,7 @@ export const PROJECTS = [
     },
   },
 
-  /* --- PROJECT 6: MARIO CLONE --- */
+  /* --- PROJECT 7: MARIO CLONE --- */
   {
     id: "mario",
     meta: { team: "solo", period: { start: "2023" }, status: "academic", stack: ["C++", "DirectX 10", "Game Engine"] } as ProjectMeta,
@@ -604,6 +621,7 @@ export const SKILLS = [
     id: "frontend",
     items: [
       { name: "JavaScript (ES6+)", icon: "javascript" },
+      { name: "Next.js", icon: "nextdotjs" },
       { name: "Pinia", icon: "pinia" },
       { name: "Vuetify", icon: "vuetify" },
       { name: "Quasar", icon: "quasar" },
