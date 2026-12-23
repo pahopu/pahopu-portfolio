@@ -256,14 +256,41 @@ test.describe("entrance motion", () => {
     return `${s.animationName} ${s.animationDuration} ${s.animationDelay}`;
   };
   const PUBLICATIONS = 'section[aria-labelledby="publications-heading"]';
+  // The computed animation name proves nothing: another stylesheet can define keyframes of the same name.
+  // So pause the running animation at its start and read what it actually does to the element.
+  const firstFrame = (el: Element) => {
+    const [a] = el.getAnimations();
+    if (!a) return null;
+    a.pause();
+    a.currentTime = 0;
+    const s = getComputedStyle(el);
+    const frame = { opacity: Number(s.opacity), y: new DOMMatrix(s.transform).m42 };
+    a.finish();
+    return frame;
+  };
 
   test("the list page: header on load, cards staggered", async ({ page }) => {
     await page.goto("/en/writing");
-    expect(await page.locator("h1").locator("..").evaluate(animation)).toBe("enter 0.5s 0s");
+    expect(await page.locator("h1").locator("..").evaluate(animation)).toBe("page-enter 0.6s 0s");
     const cards = page.locator("main li");
-    expect(await cards.nth(0).evaluate(animation)).toBe("enter 0.5s 0s");
-    expect(await cards.nth(1).evaluate(animation)).toBe("enter 0.5s 0.12s");
+    expect(await cards.nth(0).evaluate(animation)).toBe("page-enter 0.6s 0s");
+    expect(await cards.nth(1).evaluate(animation)).toBe("page-enter 0.6s 0.12s");
   });
+
+  for (const [path, selector, frame] of [
+    ["/en/writing", "main header", { opacity: 0.2, y: 30 }],
+    ["/en/writing", "main li", { opacity: 0.01, y: 40 }],
+    [`/en/writing/${REAL.slug}`, "article header", { opacity: 0.2, y: 30 }],
+  ] as const) {
+    test(`${selector} on ${path} really starts lower and faded`, async ({ page }) => {
+      // long enough that the animation is still there when we look
+      await page.addInitScript(() =>
+        document.addEventListener("animationstart", (e) => (e.target as Element).getAnimations().forEach((a) => a.pause()), true),
+      );
+      await page.goto(path);
+      expect(await page.locator(selector).first().evaluate(firstFrame)).toEqual(frame);
+    });
+  }
 
   test("the publication card reveals on scroll", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 500 });
@@ -277,7 +304,7 @@ test.describe("entrance motion", () => {
 
   test("an article only animates its header, never the text", async ({ page }) => {
     await page.goto(`/en/writing/${REAL.slug}`);
-    expect(await page.locator("article header").evaluate(animation)).toBe("enter 0.5s 0s");
+    expect(await page.locator("article header").evaluate(animation)).toBe("page-enter 0.6s 0s");
     // the title is painted from the first frame, so LCP is not held back
     expect(Number(await page.locator("article header").evaluate((el) => getComputedStyle(el).getPropertyValue("--enter-from")))).toBe(0.2);
     const body = await page.locator("#article-body, #article-body *").evaluateAll((els) =>
