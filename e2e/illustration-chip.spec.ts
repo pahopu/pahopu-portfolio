@@ -20,7 +20,7 @@ for (const width of [1440, 390]) {
       await page.goto("/en");
       await page.waitForLoadState("networkidle");
       const count = await page.getByTestId("project-card").count();
-      expect(count).toBe(6);
+      expect(count).toBe(7);
 
       for (let i = 0; i < count; i++) {
         const { card, chip, scene, pill } = await boxes(page, i);

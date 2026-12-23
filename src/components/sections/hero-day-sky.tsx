@@ -94,7 +94,7 @@ const CONFETTI: Piece[] = [
   // mobile-safe (top/bottom bands) — also shown on desktop
   { shape: "rect", color: "#FFE566", pos: "top-10 left-24", rot: 25, delay: 0 },
   { shape: "dot", color: "#F5B8CC", pos: "top-5 left-[38%]", rot: 0, delay: 0.7 },
-  { shape: "tri", color: "#C8E645", pos: "top-9 right-[50%] xl:right-[34%]", rot: -20, delay: 1.2 },
+  { shape: "tri", color: "#C8E645", pos: "top-9 right-[50%] xl:right-[27%]", rot: -20, delay: 1.2 },
   { shape: "squig", color: "#FF8C42", pos: "bottom-40 right-8", rot: 10, delay: 0.4 },
   { shape: "rect", color: "#F5B8CC", pos: "bottom-20 left-[58%]", rot: -35, delay: 1.6 },
   { shape: "dot", color: "#FFE566", pos: "bottom-44 left-6", rot: 0, delay: 2.1 },
