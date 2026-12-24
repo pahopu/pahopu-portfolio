@@ -3,7 +3,7 @@
 import { HeroNightSky, NightMoon } from "@/components/sections/hero-night-sky";
 import { HeroDaySky } from "@/components/sections/hero-day-sky";
 import { buttonVariants } from "@/components/ui/button";
-import { HERO_ANIMATION, HERO_SOCIALS } from "@/constants";
+import { HERO_SOCIALS } from "@/constants";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
@@ -12,8 +12,7 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { getCv } from "@/lib/cv";
 import { useTheme } from "next-themes";
-import { useEffect, useRef, useSyncExternalStore } from "react";
-
+import { useEffect, useRef, useSyncExternalStore, type CSSProperties } from "react";
 
 /* Small star-cluster mark that replaces the greeting emoji — same rounded star as the sky,
    in the album palette, so it renders identically on every OS. */
@@ -40,6 +39,13 @@ const skyFade = {
   exit: { opacity: 0, transition: { duration: 0.5 } },
   transition: { duration: 0.7 },
 };
+
+/* Staggered CSS entrance (`.enter` in globals.css): the server-rendered text never waits for scripts. */
+const enterAfter = (seconds: number) => ({ "--enter-y": "30px", "--enter-delay": `${seconds}s` }) as CSSProperties;
+
+/* A line may break at a hyphen, which split "Front-End" on phones: keep hyphenated words whole. */
+const wholeWords = (text: string) =>
+  text.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part));
 
 export const Hero = () => {
   const t = useTranslations("hero");
@@ -119,16 +125,11 @@ export const Hero = () => {
 
       {/* Content */}
       <div className="container px-4 md:px-6 flex flex-col items-center text-center z-10 pt-20 pb-28 xl:pt-0">
-        <motion.div
-          variants={HERO_ANIMATION.container}
-          initial="hidden"
-          animate="show"
-          className="space-y-6 md:space-y-8 max-w-4xl"
-        >
+        <div className="space-y-6 md:space-y-8 max-w-4xl">
           {/* Headline */}
-          <motion.h1
-            variants={HERO_ANIMATION.item}
-            className="text-4xl font-bold tracking-tight sm:text-6xl md:text-7xl leading-[1.15] pb-2"
+          <h1
+            style={enterAfter(0)}
+            className="enter text-4xl font-bold tracking-tight sm:text-6xl md:text-7xl leading-[1.15] pb-2"
           >
             <span className="text-white drop-shadow-sm inline-flex items-center gap-3 flex-wrap justify-center">
               {t("headline")}
@@ -137,22 +138,22 @@ export const Hero = () => {
             <span className="sr-only"> — {t("full_name")}, </span>
             <br />
             <span className="hero-role-text block mt-3 pb-1 animate-gradient-text">
-              {t("role")}
+              {wholeWords(t("role"))}
             </span>
-          </motion.h1>
+          </h1>
 
           {/* Subtitle */}
-          <motion.div
-            variants={HERO_ANIMATION.item}
-            className="mx-auto max-w-[700px] md:max-w-[860px] text-base md:text-xl leading-relaxed"
+          <div
+            style={enterAfter(0.1)}
+            className="enter mx-auto max-w-[700px] md:max-w-[860px] text-base md:text-xl leading-relaxed"
           >
             <p className="text-white">{t("tagline")}</p>
-          </motion.div>
+          </div>
 
           {/* CTA Buttons */}
-          <motion.div
-            variants={HERO_ANIMATION.item}
-            className="flex flex-wrap items-center justify-center gap-3 md:gap-4 pt-2 md:pt-4"
+          <div
+            style={enterAfter(0.2)}
+            className="enter flex flex-wrap items-center justify-center gap-3 md:gap-4 pt-2 md:pt-4"
           >
             <Link
               href="#contact"
@@ -185,12 +186,12 @@ export const Hero = () => {
             >
               {t("cta_cv")} <Download className="ml-2 h-4 w-4" />
             </a>
-          </motion.div>
+          </div>
 
           {/* Social Icons */}
-          <motion.div
-            variants={HERO_ANIMATION.item}
-            className="flex items-center justify-center gap-4 pt-2 md:pt-6"
+          <div
+            style={enterAfter(0.3)}
+            className="enter flex items-center justify-center gap-4 pt-2 md:pt-6"
           >
             {HERO_SOCIALS.map((social, index) => (
               <Link
@@ -204,8 +205,8 @@ export const Hero = () => {
                 <social.icon className="h-5 w-5 group-hover:scale-110 transition-transform" />
               </Link>
             ))}
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
 
       {/* Wave transition — fill adapts to background */}
