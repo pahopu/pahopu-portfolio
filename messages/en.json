@@ -2,9 +2,9 @@
   "seo": {
     "title": "pahopu | Pham Hoang Phuc, Front-End Developer",
     "og_title": "pahopu — Pham Hoang Phuc, Front-End Developer",
-    "description": "Front-End Developer with 2+ years building large-scale ERP systems and healthcare platforms. CS graduate (GPA 9.14). Vue 3 specialist.",
-    "og_description": "2+ years building large-scale ERP systems and healthcare platforms. Vue 3 specialist with a strong CS foundation.",
-    "twitter_description": "2+ years building ERP systems & healthcare platforms. Vue 3 specialist. CS grad (GPA 9.14).",
+    "description": "Front-End Developer with 2+ years building large-scale ERP systems and healthcare platforms. CS graduate (GPA 9.14). Main stack: Vue 3 and TypeScript.",
+    "og_description": "2+ years building large-scale ERP systems and healthcare platforms. Main stack: Vue 3 and TypeScript, with a strong CS foundation.",
+    "twitter_description": "2+ years building ERP systems and healthcare platforms with Vue 3 and TypeScript. CS graduate (GPA 9.14).",
     "og_image_alt": "Pham Hoang Phuc, Front-End Developer — a paper boat under a crescent moon and stars",
     "og_image_name": "Pham Hoang Phuc",
     "og_image_role": "Front-End Developer",
@@ -21,7 +21,12 @@
     "theme_switch": "Switch theme",
     "theme_to_dark": "Switch to CONGB812 (dark)",
     "theme_to_light": "Switch to CONGBDAY (light)",
-    "writing": "Writing"
+    "writing": "Writing",
+    "open_menu": "Open menu",
+    "close_menu": "Close",
+    "switch_language": "Switch language",
+    "home_link": "pahopu — Home",
+    "menu_description": "Mobile navigation menu"
   },
   "hero": {
     "headline": "Hi, I'm Phuc",
@@ -36,12 +41,12 @@
     "label": "About Me",
     "heading": "Engineering Profile",
     "subheading": "Front-End developer for large business systems, healthcare software and accessibility-first work.",
-    "mindset_label": "The Engineer Mindset",
+    "mindset_label": "At a glance",
     "bio_1": "I'm a Front-End developer for large business systems. At DVA I built DIVA ERP, and now I build CareLink, a healthcare SaaS.",
     "bio_2": "I put accessibility first: for Uni-Voice, a portal for blind users, I tested with Android TalkBack and iPhone VoiceOver. I work in Vue 3 and TypeScript, and use React in personal projects.",
     "edu_label": "Education & Awards",
     "edu_line": "Bachelor of Computer Science — University of Information Technology, 2020–2024 · GPA 9.14 / 10.0",
-    "awards_line": "Scholarship for Excellence (top 8% of students, 2020–2023); Certificate of Prize for Student of 5 Merits",
+    "awards_line": "Scholarship for Excellence (top 8% of students, 2020–2023); 'Student of 5 Merits' certificate",
     "gpa_badge": "Top 8% Excellence",
     "exp_number": "2+",
     "exp_label": "Years Exp.",
@@ -62,7 +67,8 @@
       "cs": "CS & Other"
     },
     "items": {
-      "a11y_testing": "Accessibility testing"
+      "a11y_testing": "Accessibility testing",
+      "polly_read_aloud": "Amazon Polly read-aloud"
     }
   },
   "projects": {
@@ -70,7 +76,7 @@
     "show_less": "Show less",
     "label": "Selected Work",
     "heading": "Featured Projects",
-    "subheading": "Selected works demonstrating my expertise in large-scale systems, systems engineering, and applied CS.",
+    "subheading": "Selected work on large-scale systems, software engineering and applied computer science.",
     "private_badge": "Private",
     "academic_badge": "Academic",
     "personal_badge": "Personal project",
@@ -107,18 +113,50 @@
     "nav_label": "Project navigation",
     "prev_project": "Previous project",
     "next_project": "Next project",
-    "project_position": "Project {current} of {total}: {title}"
+    "project_position": "Project {current} of {total}: {title}",
+    "art": {
+      "erp": {
+        "kind": "System Architecture",
+        "tech": "Monorepo Design"
+      },
+      "carelink": {
+        "kind": "Healthcare",
+        "tech": "Vue 3"
+      },
+      "uv-portal": {
+        "kind": "Accessibility",
+        "tech": "Voice-first"
+      },
+      "uni-voice": {
+        "kind": "Disaster Response",
+        "tech": "AWS"
+      },
+      "portfolio": {
+        "kind": "Personal Site",
+        "tech": "Next.js"
+      },
+      "image-lens": {
+        "kind": "Computer Vision",
+        "tech": "Xception Model"
+      },
+      "mario": {
+        "kind": "Game Engine",
+        "tech": "DirectX 10"
+      }
+    }
   },
   "experience": {
     "label": "Experience",
     "heading": "Where I've Worked",
     "subheading": "Two companies, one focus: building things that work at scale.",
-    "current": "Current"
+    "current": "Current",
+    "role": "Front-End Developer",
+    "present": "Present"
   },
   "contact": {
     "label": "Get In Touch",
-    "heading": "Let's build something",
-    "accent": "exceptional.",
+    "heading": "Let's",
+    "accent": "talk.",
     "subheading": "Whether you have a question about my stack, a project proposal, or just want to talk tech — my inbox is always open.",
     "email_prompt": "Email me at",
     "name_label": "Name",
@@ -129,7 +167,7 @@
     "send_btn": "Send Message",
     "sending_btn": "Sending...",
     "sent_btn": "Message Sent",
-    "subject_placeholder": "What would you like to talk about",
+    "subject_placeholder": "What would you like to talk about?",
     "message_placeholder": "Write your message here...",
     "error_msg": "Something went wrong. Please try again or email me directly.",
     "validation_msg": "Please fill in all required fields.",

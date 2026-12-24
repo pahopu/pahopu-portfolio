@@ -1,12 +1,6 @@
 import { useLocale, useTranslations } from "next-intl";
 import type { ProjectMeta } from "@/constants";
-
-const formatMonth = (value: string, locale: string) => {
-  if (!/^\d{4}-\d{2}$/.test(value)) return value;
-  return new Intl.DateTimeFormat(locale, { month: "short", year: "numeric", timeZone: "UTC" }).format(
-    new Date(`${value}-01T00:00:00Z`)
-  );
-};
+import { formatMonth } from "@/lib/format-date";
 
 /** Translated role/period/status/team facts for a project. */
 export const useProjectMeta = ({ meta }: { meta: ProjectMeta }) => {

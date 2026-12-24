@@ -79,7 +79,7 @@ export async function generateMetadata({
       title: t("og_title"),
       description: t("og_description"),
       siteName: "pahopu",
-      // og:image comes from [locale]/opengraph-image.tsx (the file convention takes precedence).
+      images: [{ url: ogImage, width: 1200, height: 630, alt: t("og_image_alt") }],
     },
 
     twitter: {

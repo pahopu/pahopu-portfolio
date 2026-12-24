@@ -31,7 +31,7 @@ for (const c of CASES) {
         await expect(hero).toHaveAttribute("href", c.href);
         await expect(hero).toHaveAttribute("download", c.file);
 
-        await page.getByRole("button", { name: "Open menu" }).click();
+        await page.getByRole("button", { name: /^(Open menu|Mở menu)$/ }).click();
         const sheet = page.getByRole("dialog").getByRole("link", { name: c.label });
         await expect(sheet).toHaveAttribute("href", c.href);
         await expect(sheet).toHaveAttribute("download", c.file);

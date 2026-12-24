@@ -22,7 +22,7 @@ const Figure = ({ title, children, className }: { title: string; children: React
         className="pointer-events-none absolute inset-0 opacity-40 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[16px_16px]"
       />
       <div className="relative">
-        <figcaption id={id} className="mb-4 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+        <figcaption id={id} className="mb-4 font-mono [&:lang(vi)]:font-sans text-xs uppercase tracking-widest text-muted-foreground">
           {title}
         </figcaption>
         {children}

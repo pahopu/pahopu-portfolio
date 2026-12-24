@@ -55,7 +55,7 @@ test.describe("the published article", () => {
     test(`/${locale} mobile menu shows ${label}`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(`/${locale}`);
-      await page.getByRole("button", { name: "Open menu" }).click();
+      await page.getByRole("button", { name: /^(Open menu|Mở menu)$/ }).click();
       await expect(page.getByRole("dialog").getByRole("link", { name: label })).toBeVisible();
     });
   }
@@ -222,17 +222,35 @@ test.describe("the car price article", () => {
     for (const locale of ["en", "vi"]) expect(sitemap).toContain(`<loc>${SITE}/${locale}/writing/${PAPER.slug}</loc>`);
   });
 
-  test("on mobile both tables become cards, with nothing scrolling sideways", async ({ page }) => {
+  test("on mobile the table becomes cards and the chart stays inside the screen", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(PATH);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
-    const tables = page.getByRole("table");
-    await expect(tables).toHaveCount(2);
-    for (const table of await tables.all()) {
-      expect(await table.locator("tbody tr").first().evaluate((el) => getComputedStyle(el).display)).toBe("block");
-      expect(await table.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
-    }
-    await expect(tables.nth(1).getByText("Tuned", { exact: true }).locator("visible=true")).not.toHaveCount(0);
+    const table = page.getByRole("table");
+    await expect(table).toHaveCount(1);
+    expect(await table.locator("tbody tr").first().evaluate((el) => getComputedStyle(el).display)).toBe("block");
+    expect(await table.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+    await expect(table.getByText("Tuned", { exact: true }).locator("visible=true")).not.toHaveCount(0);
+  });
+
+  test("the R² chart gives every value as text and draws them to scale around zero", async ({ page }) => {
+    await page.goto(PATH);
+    const chart = page.getByRole("figure", { name: /Redrawn from Table 2 of the paper/ });
+    await expect(chart.getByRole("listitem")).toHaveText([
+      /XGBoost\s*0\.776/,
+      /Random Forest\s*0\.698/,
+      /Decision Tree\s*0\.594/,
+      /Histogram Gradient Boosting\s*0\.339/,
+      /K-Nearest Neighbours\s*0\.011/,
+      /SVR\s*-0\.041/,
+    ]);
+    await expect(chart).toContainText("Linear Regression");
+    await expect(chart.locator("li[data-highlight]")).toContainText("XGBoost");
+    const bars = await chart.getByTestId("chart-bar").evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON()));
+    expect(bars[0].width).toBeGreaterThan(bars[1].width);
+    // the negative score sits left of the zero line the others start from
+    expect(bars[5].left).toBeLessThan(bars[0].left);
+    expect(Math.abs(bars[5].right - bars[0].left)).toBeLessThan(1);
   });
 
   for (const scheme of ["light", "dark"] as const) {

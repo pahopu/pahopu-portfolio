@@ -81,7 +81,7 @@ export const Scene = ({ children, kind, tech, dot = "var(--ill-accent)" }: Scene
       className="art-chip absolute bottom-2 left-3 z-10 rounded-lg px-2.5 py-1 text-left shadow-md"
       style={{ background: "var(--ill-paper)", color: "var(--ill-ink)" }}
     >
-      <div className="text-[11px] leading-4 font-mono uppercase tracking-wider" style={{ color: "var(--ill-ink-2)" }}>{kind}</div>
+      <div className="text-[11px] leading-4 font-mono [&:lang(vi)]:font-sans uppercase tracking-wider" style={{ color: "var(--ill-ink-2)" }}>{kind}</div>
       <div className="text-xs leading-4 font-bold flex items-center gap-1.5 mt-0.5">
         <span className="w-1.5 h-1.5 rounded-full" style={{ background: dot, boxShadow: "0 0 0 1px var(--ill-ink)" }} />
         {tech}

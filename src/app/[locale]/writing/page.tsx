@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "writing" });
   const articles = visibleNow();
   const hasPublished = articles.some((a) => a.published);
+  const seo = await getTranslations({ locale, namespace: "seo" });
   const url = `${SITE_URL}/${locale}/writing`;
   return {
     title: t("seo_title"),
@@ -37,13 +38,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: t("seo_description"),
       siteName: "pahopu",
       locale: locale === "vi" ? "vi_VN" : "en_US",
-      images: [{ url: `/${locale}/opengraph-image`, width: 1200, height: 630 }],
+      images: [{ url: `/${locale}/opengraph-image`, width: 1200, height: 630, alt: seo("og_image_alt") }],
     },
     twitter: {
       card: "summary_large_image",
       title: t("seo_title"),
       description: t("seo_description"),
-      images: [{ url: `/${locale}/opengraph-image`, width: 1200, height: 630 }],
+      images: [{ url: `/${locale}/opengraph-image`, width: 1200, height: 630, alt: seo("og_image_alt") }],
     },
   };
 }

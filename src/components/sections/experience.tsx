@@ -4,7 +4,8 @@ import { EXPERIENCE } from "@/constants";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { Building2 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { formatMonth } from "@/lib/format-date";
 import { SectionDecor } from "@/components/shared/section-decor";
 import { localizeHighlights, useContentMessages } from "@/lib/localize-content";
 
@@ -26,6 +27,7 @@ const TRACK_ACCENTS = [
 export const Experience = () => {
   const t = useTranslations("experience");
   const contentMessages = useContentMessages();
+  const locale = useLocale();
 
   return (
     <section id="experience" className="relative w-full py-14 md:py-20 overflow-hidden">
@@ -79,7 +81,7 @@ export const Experience = () => {
                   {/* Period + current badge */}
                   <div className="flex items-center gap-2.5 mb-2 flex-wrap">
                     <span className={cn("text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full", accent.badge)}>
-                      {job.period}
+                      {formatMonth(job.period.start, locale)} – {job.period.end ? formatMonth(job.period.end, locale) : t("present")}
                     </span>
                     {job.current && (
                       <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-ink">
@@ -94,7 +96,7 @@ export const Experience = () => {
 
                   {/* Company as track title */}
                   <h3 className="text-2xl font-bold text-foreground leading-tight">{job.company}</h3>
-                  <p className="text-sm text-muted-foreground mt-0.5 mb-4">{job.role}</p>
+                  <p className="text-sm text-muted-foreground mt-0.5 mb-4">{t("role")}</p>
 
                   {/* Highlights as tracklist entries */}
                   <ul className="space-y-2.5">

@@ -169,7 +169,7 @@ test.describe("mobile menu", () => {
   test("home: the active section is exposed with aria-current, and the menu closes after a click", async ({ page }) => {
     await page.goto("/en");
     await jumpTo(page, "skills");
-    await page.getByRole("button", { name: "Open menu" }).click();
+    await page.getByRole("button", { name: /^(Open menu|Mở menu)$/ }).click();
     await expect(menu(page).getByRole("link", { name: "Skills" })).toHaveAttribute("aria-current", "location");
     await expect(menu(page).locator("[aria-current]")).toHaveCount(1);
     await menu(page).getByRole("link", { name: "Contact" }).click();
@@ -180,7 +180,7 @@ test.describe("mobile menu", () => {
 
   test("article: Writing is aria-current=page, a section link goes home with the hash and closes the menu", async ({ page }) => {
     await page.goto(ARTICLE);
-    await page.getByRole("button", { name: "Open menu" }).click();
+    await page.getByRole("button", { name: /^(Open menu|Mở menu)$/ }).click();
     await expect(menu(page).getByRole("link", { name: "Writing" })).toHaveAttribute("aria-current", "page");
     await expect(menu(page).locator("[aria-current]")).toHaveCount(1);
     await menu(page).getByRole("link", { name: "Projects" }).click();
@@ -191,7 +191,7 @@ test.describe("mobile menu", () => {
 
   test("keyboard: Escape closes the menu and focus returns to the trigger", async ({ page }) => {
     await page.goto(ARTICLE);
-    const trigger = page.getByRole("button", { name: "Open menu" });
+    const trigger = page.getByRole("button", { name: /^(Open menu|Mở menu)$/ });
     await trigger.click();
     await expect(menu(page)).toBeVisible();
     await page.keyboard.press("Escape");
@@ -228,7 +228,7 @@ test.describe("navbar fits", () => {
       await page.setViewportSize({ width, height: 800 });
       await page.goto("/vi/writing");
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
-      await expect(page.getByRole("button", { name: "Open menu" })).toBeVisible();
+      await expect(page.getByRole("button", { name: /^(Open menu|Mở menu)$/ })).toBeVisible();
     });
   }
 });

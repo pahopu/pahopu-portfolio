@@ -40,6 +40,9 @@ type ProjectOverride = {
   title?: string;
   description?: string;
   achievements?: string[];
+  tags?: string[];
+  /** Replaces the case study's "main stack" list */
+  stack?: string[];
   caseStudy?: {
     overview?: Overview;
     diagram?: DiagramOverride;
@@ -52,6 +55,8 @@ type LocalizableProject = {
   title: string;
   description: string;
   achievements?: string[];
+  tags?: string[];
+  meta?: { stack: string[] };
   caseStudy?: {
     overview: Overview;
     diagram?: CaseDiagram;
@@ -113,6 +118,8 @@ export const localizeProject = <T extends LocalizableProject>(
     title: override.title ?? project.title,
     description: override.description ?? project.description,
     achievements: override.achievements ?? project.achievements,
+    tags: override.tags ?? project.tags,
+    meta: project.meta && override.stack ? { ...project.meta, stack: override.stack } : project.meta,
     caseStudy:
       caseStudy && caseOverride
         ? {

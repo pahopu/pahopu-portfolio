@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { carPricePaper as paper } from "@/content/publications";
 import { Link } from "@/i18n/navigation";
 import { ExternalLink, FileText } from "lucide-react";
+import { formatDate } from "@/lib/format-date";
 import { useLocale, useTranslations } from "next-intl";
 import { Fragment, type ReactNode } from "react";
 
@@ -81,9 +82,7 @@ export const PublicationCard = () => {
   const t = useTranslations("publications");
   const locale = useLocale();
   const hasWriteup = useIsArticlePublished(paper.writeup);
-  const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(
-    new Date(`${paper.date}T00:00:00Z`),
-  );
+  const date = formatDate(paper.date, locale);
 
   return (
     <section aria-labelledby="publications-heading" className="mt-14">

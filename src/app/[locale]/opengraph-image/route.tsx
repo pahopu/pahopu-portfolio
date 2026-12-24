@@ -5,12 +5,10 @@ import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { boatArt } from "@/components/shared/paper-boat";
 
-// Node runtime: the image has no request-time inputs, so `next build` renders it once to a static PNG.
-// Static (not per-locale) alt: the file convention reads this export for og:image:alt, so it names
-// the person in both spellings. The translated alt is set on twitter:image from the layout.
-export const alt = "Pham Hoang Phuc (Phạm Hoàng Phúc), Front-End Developer — a paper boat under a crescent moon and stars";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+// A route handler rather than the `opengraph-image` file convention, which allows only one static alt:
+// the alt comes from the layout's metadata, per language. `next build` renders each PNG once.
+export const dynamic = "force-static";
+const size = { width: 1200, height: 630 };
 
 // CONGB812 palette (see globals.css). Flat colours only; Satori has no CSS variables.
 const C = {
@@ -45,7 +43,7 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export default async function Image({ params }: { params: Promise<{ locale: string }> }) {
+export async function GET(_request: Request, { params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "seo" });
   const font = await readFile(path.join(process.cwd(), "public/fonts/DVN-Fredoka-Bold.ttf"));

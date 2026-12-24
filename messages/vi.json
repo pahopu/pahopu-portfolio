@@ -2,12 +2,12 @@
   "seo": {
     "title": "pahopu | Phạm Hoàng Phúc, Lập trình viên Front-End",
     "og_title": "pahopu — Phạm Hoàng Phúc, Lập trình viên Front-End",
-    "description": "Lập trình viên Front-End với hơn 2 năm kinh nghiệm xây dựng hệ thống ERP quy mô lớn và nền tảng y tế. Tốt nghiệp CNTT (GPA 9.14). Chuyên Vue 3.",
-    "og_description": "Hơn 2 năm xây dựng hệ thống ERP quy mô lớn và nền tảng y tế. Chuyên Vue 3 với nền tảng Khoa học Máy tính vững chắc.",
-    "twitter_description": "Hơn 2 năm xây dựng hệ thống ERP & nền tảng y tế. Chuyên Vue 3. Tốt nghiệp CNTT (GPA 9.14).",
-    "og_image_alt": "Phạm Hoàng Phúc, Front-End Developer — chiếc thuyền giấy dưới trăng khuyết và những vì sao",
+    "description": "Lập trình viên Front-End với hơn 2 năm kinh nghiệm xây dựng hệ thống ERP quy mô lớn và nền tảng y tế. Tốt nghiệp Khoa học Máy tính (GPA 9,14). Công nghệ chính: Vue 3 và TypeScript.",
+    "og_description": "Hơn 2 năm xây dựng hệ thống ERP quy mô lớn và nền tảng y tế. Công nghệ chính: Vue 3 và TypeScript, trên nền tảng Khoa học Máy tính vững chắc.",
+    "twitter_description": "Hơn 2 năm xây dựng hệ thống ERP và nền tảng y tế với Vue 3 và TypeScript. Tốt nghiệp Khoa học Máy tính (GPA 9,14).",
+    "og_image_alt": "Phạm Hoàng Phúc, lập trình viên Front-End — chiếc thuyền giấy dưới trăng khuyết và những vì sao",
     "og_image_name": "Phạm Hoàng Phúc",
-    "og_image_role": "Front-End Developer",
+    "og_image_role": "Lập trình viên Front-End",
     "og_image_proof": "Vue 3 · ERP, y tế, khả năng tiếp cận"
   },
   "nav": {
@@ -17,32 +17,37 @@
     "experience": "Kinh nghiệm",
     "contact": "Liên hệ",
     "download_cv": "Tải CV",
-    "switch_locale": "Chuyển sang Tiếng Anh (EN)",
+    "switch_locale": "Chuyển sang tiếng Anh (EN)",
     "theme_switch": "Đổi giao diện",
-    "theme_to_dark": "Chuyển sang CONGB812 (tối)",
-    "theme_to_light": "Chuyển sang CONGBDAY (sáng)",
-    "writing": "Bài viết"
+    "theme_to_dark": "Chuyển sang giao diện tối",
+    "theme_to_light": "Chuyển sang giao diện sáng",
+    "writing": "Bài viết",
+    "open_menu": "Mở menu",
+    "close_menu": "Đóng menu",
+    "switch_language": "Đổi ngôn ngữ",
+    "home_link": "pahopu — Trang chủ",
+    "menu_description": "Menu điều hướng"
   },
   "hero": {
-    "headline": "Xin chào, tôi là Phúc",
+    "headline": "Xin chào, mình là Phúc",
     "role": "Lập trình viên Front-End",
-    "tagline": "Tôi xây dựng front-end Vue 3 cho các hệ thống ERP và y tế, còn React và Next.js thì tôi dùng trong dự án cá nhân, như chính trang này. Tôi quan tâm đến khả năng tiếp cận: tôi đã dùng screen reader để kiểm thử một cổng thông tin cho người khiếm thị.",
+    "tagline": "Mình xây dựng front-end Vue 3 cho các hệ thống ERP và y tế, còn React và Next.js thì mình dùng trong dự án cá nhân, như chính trang này. Mình quan tâm đến khả năng tiếp cận: mình đã dùng screen reader để kiểm thử một cổng thông tin cho người khiếm thị.",
     "cta_contact": "Liên hệ ngay",
     "cta_projects": "Xem dự án",
     "cta_cv": "Tải CV",
     "full_name": "Phạm Hoàng Phúc"
   },
   "about": {
-    "label": "Về tôi",
+    "label": "Về mình",
     "heading": "Hồ sơ kỹ thuật",
     "subheading": "Lập trình viên Front-End cho hệ thống nghiệp vụ lớn, phần mềm y tế và các sản phẩm ưu tiên khả năng tiếp cận.",
-    "mindset_label": "Tư duy kỹ sư",
-    "bio_1": "Tôi là Lập trình viên Front-End cho các hệ thống nghiệp vụ lớn. Tại DVA tôi xây dựng DIVA ERP, và hiện tôi xây dựng CareLink, một SaaS y tế.",
-    "bio_2": "Tôi đặt khả năng tiếp cận lên hàng đầu: với Uni-Voice, cổng thông tin cho người khiếm thị, tôi kiểm thử bằng Android TalkBack và iPhone VoiceOver. Tôi làm việc với Vue 3 và TypeScript, còn React thì dùng trong dự án cá nhân.",
+    "mindset_label": "Vài con số",
+    "bio_1": "Mình là lập trình viên Front-End cho các hệ thống nghiệp vụ lớn. Tại DVA mình xây dựng DIVA ERP, và hiện mình xây dựng CareLink, một SaaS y tế.",
+    "bio_2": "Mình rất quan tâm đến khả năng tiếp cận: với Uni-Voice, cổng thông tin cho người khiếm thị, mình kiểm thử bằng Android TalkBack và iPhone VoiceOver. Mình làm việc với Vue 3 và TypeScript, còn React thì dùng trong dự án cá nhân.",
     "edu_label": "Học vấn & Thành tích",
-    "edu_line": "Cử nhân Khoa học Máy tính — Đại học Công nghệ Thông tin, 2020–2024 · GPA 9.14 / 10.0",
+    "edu_line": "Cử nhân Khoa học Máy tính — Đại học Công nghệ Thông tin, 2020–2024 · GPA 9,14/10",
     "awards_line": "Học bổng xuất sắc (top 8% sinh viên, 2020–2023); Giấy khen Sinh viên 5 tốt",
-    "gpa_badge": "Top 8% Xuất sắc",
+    "gpa_badge": "Top 8% xuất sắc",
     "exp_number": "2+",
     "exp_label": "Năm kinh nghiệm",
     "projects_number": "5+",
@@ -52,42 +57,43 @@
   },
   "skills": {
     "label": "Kỹ năng",
-    "heading": "Tech Stack",
-    "subheading": "Vue 3, TypeScript và React trước, rồi đến cách tôi kiểm thử khả năng tiếp cận.",
+    "heading": "Công nghệ sử dụng",
+    "subheading": "Vue 3, TypeScript và React trước, rồi đến cách mình kiểm thử khả năng tiếp cận.",
     "groups": {
       "core": "Cốt lõi",
       "frontend": "Front-End",
       "engineering": "Kỹ thuật",
-      "a11y": "Tiếp cận & Chất lượng",
-      "cs": "CS & Khác"
+      "a11y": "Khả năng tiếp cận & chất lượng",
+      "cs": "Khoa học máy tính & khác"
     },
     "items": {
-      "a11y_testing": "Kiểm thử khả năng tiếp cận"
+      "a11y_testing": "Kiểm thử khả năng tiếp cận",
+      "polly_read_aloud": "Đọc to bằng Amazon Polly"
     }
   },
   "projects": {
     "show_more": "Xem thêm",
     "show_less": "Thu gọn",
-    "label": "Công việc đã chọn",
+    "label": "Dự án tiêu biểu",
     "heading": "Dự án nổi bật",
-    "subheading": "Các công trình thể hiện chuyên môn về hệ thống quy mô lớn, kỹ thuật phần mềm và ứng dụng KHMT.",
+    "subheading": "Một số dự án về hệ thống quy mô lớn, kỹ thuật phần mềm và khoa học máy tính ứng dụng.",
     "private_badge": "Riêng tư",
     "academic_badge": "Đồ án",
     "personal_badge": "Dự án cá nhân",
     "internal_label": "Hệ thống nội bộ doanh nghiệp",
     "case_study": "Xem chi tiết",
-    "live_demo": "Xem Demo",
-    "code": "Code",
+    "live_demo": "Xem demo",
+    "code": "Mã nguồn",
     "close": "Đóng",
     "dialog_overview": "Tổng quan",
-    "dialog_sections": "Các phần của case study",
+    "dialog_sections": "Các phần chi tiết dự án",
     "dialog_challenge": "Thách thức",
     "dialog_solution": "Giải pháp kỹ thuật",
     "dialog_impact": "Tác động chính",
-    "dialog_lessons": "Điều tôi sẽ làm khác đi",
+    "dialog_lessons": "Điều mình sẽ làm khác đi",
     "read_writeup": "Đọc bài viết (bằng tiếng Anh)",
     "dialog_context": "Bối cảnh",
-    "dialog_did": "Tôi đã làm",
+    "dialog_did": "Mình đã làm",
     "dialog_result": "Kết quả",
     "meta_role": "Vai trò",
     "meta_team": "Nhóm",
@@ -95,32 +101,64 @@
     "meta_status": "Trạng thái",
     "meta_stack": "Công nghệ chính",
     "role_frontend": "Lập trình viên Front-End",
-    "role_lead_a11y": "Front-End lead (PIC), kiểm thử screen reader",
+    "role_lead_a11y": "Phụ trách front-end (PIC), kiểm thử screen reader",
     "team_of": "Nhóm {count} người",
     "team_solo": "Làm một mình",
     "status_private": "Dự án riêng tư",
     "status_unreleased": "Chưa phát hành",
     "status_academic": "Đồ án",
     "present": "nay",
-    "contact_me": "Liên hệ với tôi",
-    "view_code": "Xem code",
+    "contact_me": "Liên hệ với mình",
+    "view_code": "Xem mã nguồn",
     "nav_label": "Chuyển dự án",
     "prev_project": "Dự án trước",
     "next_project": "Dự án tiếp theo",
-    "project_position": "Dự án {current}/{total}: {title}"
+    "project_position": "Dự án {current}/{total}: {title}",
+    "art": {
+      "erp": {
+        "kind": "Kiến trúc hệ thống",
+        "tech": "Thiết kế monorepo"
+      },
+      "carelink": {
+        "kind": "Y tế",
+        "tech": "Vue 3"
+      },
+      "uv-portal": {
+        "kind": "Khả năng tiếp cận",
+        "tech": "Ưu tiên giọng nói"
+      },
+      "uni-voice": {
+        "kind": "Ứng phó thiên tai",
+        "tech": "AWS"
+      },
+      "portfolio": {
+        "kind": "Trang cá nhân",
+        "tech": "Next.js"
+      },
+      "image-lens": {
+        "kind": "Thị giác máy tính",
+        "tech": "Mô hình Xception"
+      },
+      "mario": {
+        "kind": "Engine game",
+        "tech": "DirectX 10"
+      }
+    }
   },
   "experience": {
     "label": "Kinh nghiệm",
-    "heading": "Nơi tôi đã làm việc",
-    "subheading": "Hai công ty, một định hướng: xây dựng những thứ hoạt động được ở quy mô lớn.",
-    "current": "Hiện tại"
+    "heading": "Nơi mình đã làm việc",
+    "subheading": "Hai công ty, một định hướng: xây dựng sản phẩm chạy tốt ở quy mô lớn.",
+    "current": "Hiện tại",
+    "role": "Lập trình viên Front-End",
+    "present": "nay"
   },
   "contact": {
     "label": "Liên hệ",
-    "heading": "Cùng xây dựng điều gì đó",
-    "accent": "đặc biệt.",
-    "subheading": "Dù bạn có câu hỏi về tech stack, đề xuất dự án, hay chỉ muốn trao đổi về công nghệ — hộp thư của tôi luôn mở.",
-    "email_prompt": "Gửi email cho tôi tại",
+    "heading": "Cùng làm gì đó",
+    "accent": "hay ho nhé.",
+    "subheading": "Dù bạn có câu hỏi về công nghệ mình dùng, đề xuất dự án, hay chỉ muốn trao đổi về công nghệ — hộp thư của mình luôn mở.",
+    "email_prompt": "Gửi email cho mình tại",
     "name_label": "Họ tên",
     "email_label": "Email",
     "subject_label": "Chủ đề",
@@ -133,7 +171,7 @@
     "message_placeholder": "Viết tin nhắn của bạn tại đây...",
     "error_msg": "Có lỗi xảy ra. Vui lòng thử lại hoặc email trực tiếp.",
     "validation_msg": "Vui lòng điền đầy đủ các trường bắt buộc.",
-    "response_note": "Tôi thường phản hồi trong vòng 24 giờ.",
+    "response_note": "Mình thường phản hồi trong vòng 24 giờ.",
     "download_cv": "Tải CV",
     "talk_line": "Rất vui được trao đổi về Vue, khả năng tiếp cận và các hệ thống front-end lớn.",
     "location": "TP. Hồ Chí Minh (UTC+7)",
@@ -224,7 +262,7 @@
         },
         "modules": [
           {
-            "name": "UI ưu tiên Screen Reader",
+            "name": "Giao diện ưu tiên screen reader",
             "star": {
               "situation": "Thứ tự focus, vùng im lặng và giọng đọc chồng nhau hoạt động khác nhau trên iOS và Android, khiến người dùng mất vị trí hoặc nghe hai giọng cùng lúc.",
               "task": "Làm cho mọi màn hình dùng được bằng VoiceOver và TalkBack mà không cần tín hiệu hình ảnh, dựa trên checklist WebView 28 mục.",
@@ -258,7 +296,7 @@
                 "Điểm vào WebView: tuỳ chọn trang và địa chỉ bên ngoài, có kiểm tra hợp lệ và thông báo rõ ràng.",
                 "Hiển thị theo từng app: ba công tắc (để trống nghĩa là bật, nên các mục cũ không đổi).",
                 "Từ điển: một bộ chọn dùng chung cho cả hai trang quản trị; danh sách trang thay cho danh sách dự án.",
-                "Site cổng thông tin: sửa lỗi form chỉnh sửa bị crash với các mục đã nhập (import)."
+                "Site cổng thông tin: sửa lỗi form chỉnh sửa bị crash với các mục được nhập từ file."
               ],
               "result": "Người vận hành xuất bản và kiểm soát cổng từ các trang quản trị trên dev và staging."
             }
@@ -273,17 +311,17 @@
     },
     "carelink": {
       "title": "CareLink — Nền tảng chăm sóc sức khoẻ",
-      "description": "SaaS y tế B2B với 3 cổng Vue 3 (Admin, Provider, Doctor) quản lý provider, lịch hẹn và dữ liệu lâm sàng. Chỉ dành cho nhân sự.",
+      "description": "SaaS y tế B2B với 3 cổng Vue 3 (Admin, Provider, Doctor) quản lý provider, lịch hẹn và dữ liệu lâm sàng. Dành cho đội ngũ nhân viên.",
       "achievements": [
-        "Statistics dashboard trên 3 cổng: KPI, biểu đồ xu hướng, xuất PDF/Excel.",
+        "Dashboard thống kê trên 3 cổng: KPI, biểu đồ xu hướng, xuất PDF/Excel.",
         "Quản lý Provider/Facility với Google Maps và phân quyền theo vai trò bằng CASL.",
-        "Tài liệu bệnh nhân với PDF viewer và tìm kiếm; chia sẻ phiếu bằng mã QR."
+        "Tài liệu bệnh nhân với trình xem PDF và tìm kiếm; chia sẻ phiếu bằng mã QR."
       ],
       "caseStudy": {
         "overview": {
-          "challenge": "Ba nhóm người dùng (Admin, Doctor, Provider) cần quy trình riêng nhưng dùng chung business logic — và giữa chừng dự án, nền tảng được đổi thương hiệu từ MedLink sang CareLink trên tất cả các cổng.",
+          "challenge": "Ba nhóm người dùng (Admin, Doctor, Provider) cần quy trình riêng nhưng dùng chung logic nghiệp vụ — và giữa chừng dự án, nền tảng được đổi thương hiệu từ MedLink sang CareLink trên tất cả các cổng.",
           "solution": "Kiến trúc dùng chung với Vuetify 3 + UnoCSS + Pinia cho cả 3 cổng, phân quyền bằng CASL theo từng loại người dùng. Dẫn dắt việc đổi thương hiệu — cập nhật tên component, chuỗi i18n, token dark mode và tài nguyên trên toàn bộ codebase.",
-          "impact": "Giao một sản phẩm đa cổng với UX nhất quán, phân quyền theo từng người dùng và Statistics Dashboard đầy đủ tính năng, là công cụ phân tích chính cho cả ba nhóm người dùng."
+          "impact": "Hoàn thiện một sản phẩm đa cổng với trải nghiệm nhất quán, phân quyền theo từng người dùng và dashboard thống kê đầy đủ, là công cụ phân tích chính cho cả ba nhóm người dùng."
         },
         "diagram": {
           "title": "Ba cổng trên một nền tảng dùng chung",
@@ -320,27 +358,27 @@
         },
         "modules": [
           {
-            "name": "Statistics Dashboard",
+            "name": "Dashboard thống kê",
             "star": {
-              "situation": "Cả ba cổng cần dashboard phân tích với KPI, doanh thu, lưu lượng bệnh nhân, TAT lịch hẹn và hiển thị hoa hồng.",
+              "situation": "Cả ba cổng cần dashboard phân tích với KPI, doanh thu, lưu lượng bệnh nhân, thời gian xử lý (TAT) lịch hẹn và hiển thị hoa hồng.",
               "task": "Xây dựng dashboard tương tác với biểu đồ trực quan và báo cáo có thể xuất cho từng cổng.",
               "action": [
-                "KPI Cards & Trend Charts: biểu đồ Chart.js/ApexCharts cho doanh thu, retention và TAT, tuỳ biến theo từng cổng.",
-                "Smart PDF/Excel Export: pipeline tự động ngắt trang kèm nhúng font tuỳ chỉnh để tạo báo cáo độ chính xác cao.",
-                "Provider Dashboard (~10k dòng): xây dựng module Provider Statistics từ đầu trong một sprint tập trung."
+                "Thẻ KPI và biểu đồ xu hướng: biểu đồ Chart.js/ApexCharts cho doanh thu, tỷ lệ giữ chân và TAT, tuỳ biến theo từng cổng.",
+                "Xuất PDF/Excel: quy trình tự động ngắt trang kèm nhúng font tuỳ chỉnh để tạo báo cáo chính xác.",
+                "Dashboard Provider (khoảng 10.000 dòng): xây dựng module thống kê Provider từ đầu trong một sprint tập trung."
               ],
-              "result": "Mỗi cổng có một dashboard đầy đủ tính năng, sẵn sàng xuất báo cáo, là bề mặt phân tích chính."
+              "result": "Mỗi cổng có một dashboard sẵn sàng xuất báo cáo, là nơi phân tích số liệu chính."
             }
           },
           {
             "name": "Quản lý Provider & Bệnh nhân",
             "star": {
-              "situation": "Admin cần quản lý việc onboard provider, xác minh cơ sở và hồ sơ bệnh nhân trong một mạng lưới ngày càng lớn.",
-              "task": "Xây dựng các luồng quản lý end-to-end với tích hợp bản đồ, xử lý file và các thao tác có phân quyền.",
+              "situation": "Admin cần quản lý việc tiếp nhận provider, xác minh cơ sở và hồ sơ bệnh nhân trong một mạng lưới ngày càng lớn.",
+              "task": "Xây dựng các luồng quản lý trọn vẹn với tích hợp bản đồ, xử lý file và các thao tác có phân quyền.",
               "action": [
-                "Provider/Facility CRUD: tạo, duyệt, khôi phục và vô hiệu hoá provider với bộ chọn vị trí Google Maps và tải nhiều file.",
-                "Tài liệu bệnh nhân: viewer, dải thumbnail, logic loại trùng và tìm kiếm cho file đính kèm của bệnh nhân.",
-                "Indication Slips: xem trước PDF responsive với tạo mã QR và geocoding để chia sẻ."
+                "Quản lý Provider/Facility: tạo, duyệt, khôi phục và vô hiệu hoá provider với bộ chọn vị trí Google Maps và tải nhiều file.",
+                "Tài liệu bệnh nhân: trình xem, dải ảnh thu nhỏ, logic loại trùng và tìm kiếm cho file đính kèm của bệnh nhân.",
+                "Phiếu chỉ định: xem trước PDF responsive với tạo mã QR và geocoding để chia sẻ."
               ],
               "result": "Admin và bác sĩ quản lý toàn bộ vòng đời provider/bệnh nhân từ một giao diện thống nhất."
             }
@@ -353,26 +391,26 @@
       "description": "Hệ thống quản trị cho đơn vị ứng phó thiên tai của các địa phương Nhật Bản: quản lý bản đồ hiểm hoạ, nơi trú ẩn và dữ liệu sơ tán.",
       "achievements": [
         "Bản đồ nơi trú ẩn tương tác với Leaflet, Google Maps và lớp GeoJSON.",
-        "Job tạo map tile với stepper wizard và pipeline dựa trên S3.",
-        "Pipeline Google Translate cho dữ liệu đa ngôn ngữ; import/export CSV.",
-        "Làm chủ lâu dài hệ thống quản trị: bản đồ, import và dịch."
+        "Tác vụ tạo map tile với trình hướng dẫn từng bước và pipeline dựa trên S3.",
+        "Pipeline Google Translate cho dữ liệu đa ngôn ngữ; nhập/xuất CSV.",
+        "Làm chủ lâu dài hệ thống quản trị: bản đồ, nhập dữ liệu và dịch."
       ],
       "caseStudy": {
         "overview": {
           "challenge": "Người vận hành tại các địa phương Nhật Bản cần quản lý các bộ dữ liệu địa không gian phức tạp — vị trí nơi trú ẩn, vùng hiểm hoạ, tuyến sơ tán — trên nhiều prefecture, với yêu cầu đầu ra đa ngôn ngữ.",
           "solution": "Admin Vue 3 + Quasar chạy trên AWS S3/Cognito/Amplify, dùng Leaflet cho bản đồ tương tác, AG Grid để quản lý dữ liệu hàng loạt và tích hợp Google Translate để tự động tạo dữ liệu đa ngôn ngữ.",
-          "impact": "Giao một công cụ quản trị địa không gian đầy đủ tính năng, giúp người vận hành quản lý, dịch và xuất bản dữ liệu bản đồ hiểm hoạ mà không cần công cụ GIS thủ công."
+          "impact": "Hoàn thiện một công cụ quản trị dữ liệu không gian, giúp người vận hành quản lý, dịch và xuất bản dữ liệu bản đồ hiểm hoạ mà không cần công cụ GIS thủ công."
         },
         "diagram": {
-          "title": "Pipeline tạo Map Tile",
+          "title": "Pipeline tạo map tile",
           "nodes": [
             {
               "label": "Đầu vào",
               "sub": "Cấu hình layer"
             },
             {
-              "label": "Wizard",
-              "sub": "Stepper UI"
+              "label": "Trình hướng dẫn",
+              "sub": "Giao diện từng bước"
             },
             {
               "label": "Tạo",
@@ -392,22 +430,22 @@
               "task": "Xây dựng UI quản lý địa không gian với clustering, hỗ trợ lớp GeoJSON và chỉnh sửa trực tiếp.",
               "action": [
                 "Bản đồ tương tác: Leaflet + Google Maps với lớp polygon GeoJSON, marker clustering và nhấp để sửa chi tiết nơi trú ẩn.",
-                "Import/Export CSV hàng loạt: pipeline CSV theo prefecture để tải lên và tải xuống bộ dữ liệu nơi trú ẩn.",
+                "Nhập/xuất CSV hàng loạt: pipeline CSV theo prefecture để tải lên và tải xuống bộ dữ liệu nơi trú ẩn.",
                 "Pipeline dịch: tích hợp Google Translate API để tự động tạo tên và mô tả nơi trú ẩn đa ngôn ngữ.",
-                "Preview và sync: hộp thoại xem trước vị trí, đồng bộ dữ liệu và hỗ trợ mobile cho các màn hình nơi trú ẩn."
+                "Xem trước và đồng bộ: hộp thoại xem trước vị trí, đồng bộ dữ liệu và hỗ trợ mobile cho các màn hình nơi trú ẩn."
               ],
               "result": "Người vận hành quản lý toàn bộ dữ liệu nơi trú ẩn một cách trực quan và xuất dữ liệu sẵn sàng để dịch cho các ấn phẩm đa ngôn ngữ."
             }
           },
           {
-            "name": "Tạo Map Tile",
+            "name": "Tạo map tile",
             "star": {
               "situation": "Xuất bản bản đồ hiểm hoạ cập nhật cần một pipeline nhiều bước phức tạp — sắp xếp layer, tạo tile, upload lên S3 — mà chưa có UI nào.",
               "task": "Xây dựng wizard hướng dẫn cho hệ thống job tạo tile, có theo dõi tiến độ và quản lý layer.",
               "action": [
-                "Stepper Wizard: form nhiều bước hướng dẫn người vận hành chọn layer, sắp xếp (kéo thả) và gửi job.",
-                "Tích hợp pipeline S3: nối đầu ra của wizard với job tạo tile ở backend, có polling trạng thái theo thời gian thực.",
-                "Quản lý Tag: CRUD tag xuyên resource với mapping bằng AG Grid và loại trùng trên toàn hệ thống."
+                "Trình hướng dẫn từng bước: form nhiều bước giúp người vận hành chọn layer, sắp xếp (kéo thả) và gửi tác vụ.",
+                "Tích hợp pipeline S3: nối đầu ra của trình hướng dẫn với tác vụ tạo tile ở backend, có polling trạng thái theo thời gian thực.",
+                "Quản lý tag: CRUD tag xuyên resource với ánh xạ bằng AG Grid và loại trùng trên toàn hệ thống."
               ],
               "result": "Người vận hành xuất bản bản đồ hiểm hoạ cập nhật qua UI có hướng dẫn, không cần truy cập trực tiếp S3 hay CLI."
             }
@@ -417,11 +455,11 @@
     },
     "erp": {
       "title": "DIVA ERP — Hệ thống doanh nghiệp quy mô lớn",
-      "description": "Hệ sinh thái Enterprise Resource Planning toàn diện gồm 3 site tích hợp: Admin, POS và CRM. Được thiết kế để vận hành cho 2.700+ nhân viên và quản lý dữ liệu của 19.000+ khách hàng.",
+      "description": "Hệ thống quản trị doanh nghiệp (ERP) gồm 3 site tích hợp: Admin, POS và CRM. Được thiết kế để vận hành cho 2.700+ nhân viên và quản lý dữ liệu của 19.000+ khách hàng.",
       "achievements": [
-        "HR/Payroll Engine với bảng lương động, import/export Excel, và Affiliate Hub với theo dõi hoa hồng và xác minh chi trả.",
+        "Hệ thống nhân sự và tính lương với bảng lương động, nhập/xuất Excel, và Affiliate Hub với theo dõi hoa hồng và xác minh chi trả.",
         "Thư viện component dùng chung kiểu monorepo kèm code-splitting, giảm bundle size và cải thiện thời gian tải cho các module chính trên 3 site tích hợp.",
-        "POS: gán hoa hồng linh hoạt theo từng sản phẩm/nhân viên, 360° Customer View và Smart Appointment Calendar được tối ưu hiệu năng."
+        "POS: gán hoa hồng linh hoạt theo từng sản phẩm/nhân viên, góc nhìn khách hàng 360° và lịch hẹn được tối ưu hiệu năng."
       ],
       "caseStudy": {
         "overview": {
@@ -471,9 +509,9 @@
               "situation": "Quản lý lương, hoa hồng và tồn kho cho 2.700+ nhân viên bằng tay dễ sai sót và chậm.",
               "task": "Số hoá toàn bộ quy trình HR và Affiliate Marketing với độ chính xác cao và minh bạch.",
               "action": [
-                "**Payroll Engine:** Xây dựng bảng lương động hiển thị lương, bảo hiểm và thuế. Thêm import/export Excel để xử lý hàng loạt.",
-                "**Affiliate Hub:** Tạo quy trình phê duyệt toàn diện cho Collaborator, cho phép theo dõi hoa hồng tự động và xác minh chi trả.",
-                "**Gamification:** Phát triển hệ thống sự kiện 'Lucky Draw' có thể cấu hình với phần thưởng theo hạng để tăng tương tác khách hàng."
+                "**Bảng lương:** Xây dựng bảng lương động hiển thị lương, bảo hiểm và thuế. Thêm nhập/xuất Excel để xử lý hàng loạt.",
+                "**Affiliate Hub:** Tạo quy trình phê duyệt cho cộng tác viên, cho phép theo dõi hoa hồng tự động và xác minh chi trả.",
+                "**Trò chơi hoá:** Phát triển hệ thống sự kiện 'Lucky Draw' có thể cấu hình với phần thưởng theo hạng để tăng tương tác khách hàng."
               ],
               "result": "Tinh gọn việc xử lý lương và mở rộng mạng lưới affiliate với việc theo dõi minh bạch."
             }
@@ -482,11 +520,11 @@
             "name": "Hệ thống POS",
             "star": {
               "situation": "Quy trình bán hàng cứng nhắc, thiếu linh hoạt trong việc gán hoa hồng và thiếu thông tin chi tiết về khách hàng.",
-              "task": "Tạo hệ thống Order linh hoạt hỗ trợ các quy tắc hoa hồng phức tạp và cung cấp góc nhìn khách hàng 360 độ.",
+              "task": "Tạo hệ thống đơn hàng linh hoạt hỗ trợ các quy tắc hoa hồng phức tạp và cung cấp góc nhìn khách hàng 360 độ.",
               "action": [
-                "**Flexible Commission:** Triển khai logic cấu hình hoa hồng theo từng sản phẩm hoặc từng lần thanh toán, gán cho nhân viên hoặc người giới thiệu cụ thể.",
-                "**360° Customer View:** Gom lịch sử đơn hàng, phần thưởng, lịch hẹn và tương tác vào một dashboard duy nhất cho nhân viên bán hàng.",
-                "**Smart Scheduling:** Tối ưu Appointment Calendar chỉ render dữ liệu cần thiết, khắc phục độ trễ vào những ngày lịch dày."
+                "**Hoa hồng linh hoạt:** Triển khai logic cấu hình hoa hồng theo từng sản phẩm hoặc từng lần thanh toán, gán cho nhân viên hoặc người giới thiệu cụ thể.",
+                "**Góc nhìn khách hàng 360°:** Gom lịch sử đơn hàng, phần thưởng, lịch hẹn và tương tác vào một dashboard duy nhất cho nhân viên bán hàng.",
+                "**Lịch hẹn thông minh:** Tối ưu lịch hẹn chỉ render dữ liệu cần thiết, khắc phục độ trễ vào những ngày lịch dày."
               ],
               "result": "Tăng hiệu quả bán hàng và độ chính xác khi tính hoa hồng; loại bỏ độ trễ UI ở chế độ xem lịch."
             }
@@ -497,14 +535,22 @@
               "situation": "Nhân viên hỗ trợ gặp khó với giao diện ticket lộn xộn, dẫn đến phản hồi chậm.",
               "task": "Tinh gọn quy trình quản lý ticket và giảm tải nhận thức cho nhân viên hỗ trợ.",
               "action": [
-                "**Tabbed UI:** Thiết kế lại Ticket Details thành các tab rõ ràng (Notes, Details, History, Logs) để tổ chức thông tin tốt hơn.",
-                "**Workflow Optimization:** Đơn giản hoá luồng chuyển trạng thái và cải thiện mật độ bố cục để theo dõi tốt hơn."
+                "**Giao diện theo tab:** Thiết kế lại Ticket Details thành các tab rõ ràng (Notes, Details, History, Logs) để tổ chức thông tin tốt hơn.",
+                "**Tối ưu quy trình:** Đơn giản hoá luồng chuyển trạng thái và cải thiện mật độ bố cục để theo dõi tốt hơn."
               ],
               "result": "Cải thiện năng suất của nhân viên và việc theo dõi các vấn đề của khách hàng."
             }
           }
         ]
-      }
+      },
+      "tags": [
+        "Vue 3",
+        "TypeScript",
+        "Quasar",
+        "Pinia",
+        "Kiến trúc hệ thống",
+        "Quy mô lớn"
+      ]
     },
     "portfolio": {
       "title": "Trang portfolio này",
@@ -556,9 +602,9 @@
               "situation": "Ảnh thô là dữ liệu nhiều chiều, khiến việc so sánh trực tiếp tốn tài nguyên tính toán và thiếu chính xác.",
               "task": "Trích xuất biểu diễn đặc trưng có ý nghĩa từ ảnh để so sánh hiệu quả.",
               "action": [
-                "**Data Pipeline:** Tự động thu thập và tiền xử lý bộ dữ liệu Oxford/Paris.",
-                "**Feature Extraction:** Dùng mô hình **Keras Xception** (pre-trained trên ImageNet) để tạo các vector đặc trưng dày.",
-                "**Similarity Search:** Triển khai **OpenCV** và Numpy để tính các độ đo khoảng cách giữa ảnh truy vấn và ảnh trong cơ sở dữ liệu."
+                "**Xử lý dữ liệu:** Tự động thu thập và tiền xử lý bộ dữ liệu Oxford/Paris.",
+                "**Trích xuất đặc trưng:** Dùng mô hình **Keras Xception** (pre-trained trên ImageNet) để tạo các vector đặc trưng dày.",
+                "**Tìm ảnh tương tự:** Triển khai **OpenCV** và Numpy để tính các độ đo khoảng cách giữa ảnh truy vấn và ảnh trong cơ sở dữ liệu."
               ],
               "result": "Đạt độ chính xác cao khi truy xuất các địa danh và đối tượng giống nhau về hình ảnh."
             }
@@ -569,58 +615,58 @@
               "situation": "Mô hình bên dưới rất mạnh nhưng chỉ truy cập được qua các script dòng lệnh.",
               "task": "Tạo giao diện web trực quan để người dùng cuối tải ảnh lên và tìm kiếm.",
               "action": [
-                "**Backend API:** Xây dựng server **Flask** để nhận ảnh tải lên, xử lý đặc trưng và trả về kết quả đã xếp hạng.",
-                "**Frontend UI:** Thiết kế giao diện responsive bằng HTML/CSS/JS với tải ảnh bằng kéo-thả và lưới hiển thị kết quả."
+                "**API phía server:** Xây dựng server **Flask** để nhận ảnh tải lên, xử lý đặc trưng và trả về kết quả đã xếp hạng.",
+                "**Giao diện web:** Thiết kế giao diện responsive bằng HTML/CSS/JS với tải ảnh bằng kéo-thả và lưới hiển thị kết quả."
               ],
-              "result": "Giao một sản phẩm hoàn chỉnh, dùng được, nối logic AI phức tạp với tương tác đơn giản của người dùng."
+              "result": "Hoàn thiện một sản phẩm dùng được, đưa mô hình ra sau một trang web đơn giản."
             }
           }
         ]
       }
     },
     "mario": {
-      "title": "Super Mario Bros 3 — Tái tạo game engine",
+      "title": "Super Mario Bros 3 — Tái tạo engine game",
       "description": "Tái tạo game NES kinh điển từ đầu bằng C++ và DirectX 10: game loop, va chạm vật lý và quản lý scene.",
       "achievements": [
-        "Xây dựng game engine tuỳ chỉnh bằng DirectX 10 & C++.",
+        "Xây dựng engine game tuỳ chỉnh bằng DirectX 10 & C++.",
         "Triển khai phát hiện va chạm dựa trên grid (Swept AABB).",
-        "Render thành công Intro, Grass Land Map và World 1-1."
+        "Hiển thị được Intro, Grass Land Map và World 1-1."
       ],
       "caseStudy": {
         "overview": {
           "challenge": "Xây dựng game mà không có engine thương mại đòi hỏi phải tự xử lý đồ hoạ cấp thấp, quản lý bộ nhớ và vật lý.",
-          "solution": "Xây dựng game engine 2D tuỳ chỉnh bằng **DirectX 10** và **C++**, áp dụng các design pattern như Singleton và kiến trúc Component-based.",
-          "impact": "Tái tạo thành công cảm giác chơi của tựa game gốc với 60FPS ổn định và vật lý chính xác."
+          "solution": "Xây dựng engine game 2D tuỳ chỉnh bằng **DirectX 10** và **C++**, áp dụng các design pattern như Singleton và kiến trúc Component-based.",
+          "impact": "Tái tạo được cảm giác chơi của tựa game gốc với 60FPS ổn định và vật lý chính xác."
         },
         "diagram": {
-          "title": "Kiến trúc Engine",
+          "title": "Kiến trúc engine",
           "nodes": [
             {
-              "label": "Scene & Object",
+              "label": "Scene và đối tượng",
               "sub": "Intro, Map 1, World 1-1"
             },
             {
               "label": "Hệ thống game",
-              "sub": "Physics, Animation, Camera"
+              "sub": "Vật lý, hoạt ảnh, camera"
             },
             {
               "label": "Core / DirectX",
-              "sub": "Input, Sprites, Window"
+              "sub": "Đầu vào, sprite, cửa sổ"
             }
           ]
         },
         "modules": [
           {
-            "name": "Game Engine",
+            "name": "Engine game",
             "star": {
               "situation": "DirectX cung cấp sức mạnh đồ hoạ thô nhưng thiếu các abstraction game cấp cao.",
               "task": "Xây dựng lõi engine tái sử dụng để quản lý game loop, rendering và asset.",
               "action": [
-                "**Sprite System:** Phát triển bộ xử lý sprite để nạp texture và quản lý các khung animation.",
-                "**Scene Management:** Triển khai hệ thống chuyển mượt giữa **Intro Sequence**, **Grass Land Map** và **World 1-1**.",
-                "**Camera Control:** Tạo camera cuộn ngang bám theo người chơi với chuyển động mượt."
+                "**Hệ thống sprite:** Phát triển bộ xử lý sprite để nạp texture và quản lý các khung animation.",
+                "**Quản lý scene:** Triển khai hệ thống chuyển mượt giữa **Intro Sequence**, **Grass Land Map** và **World 1-1**.",
+                "**Điều khiển camera:** Tạo camera cuộn ngang bám theo người chơi với chuyển động mượt."
               ],
-              "result": "Tạo nền tảng vững chắc để dễ dàng thêm level và đối tượng mới."
+              "result": "Nhờ đó việc thêm level và đối tượng mới trở nên dễ dàng."
             }
           },
           {
@@ -629,15 +675,27 @@
               "situation": "Game platformer cần phát hiện va chạm chính xác để tránh rơi xuyên sàn hoặc kẹt vào tường.",
               "task": "Triển khai hệ thống vật lý mạnh mẽ giống bản NES gốc.",
               "action": [
-                "**Collision Detection:** Triển khai **Swept AABB** (Axis-Aligned Bounding Box) để phát hiện va chạm liên tục chính xác.",
-                "**Grid Partitioning:** Tối ưu kiểm tra va chạm bằng spatial grid (giống Quadtree) để giảm chi phí tính toán.",
-                "**Entity Logic:** Lập trình state machine cho Mario (Small, Big, Raccoon) và kẻ địch (Goomba, Koopa) với hành vi riêng biệt."
+                "**Phát hiện va chạm:** Triển khai **Swept AABB** (Axis-Aligned Bounding Box) để phát hiện va chạm liên tục chính xác.",
+                "**Chia lưới không gian:** Tối ưu kiểm tra va chạm bằng spatial grid (giống Quadtree) để giảm chi phí tính toán.",
+                "**Logic nhân vật:** Lập trình state machine cho Mario (Small, Big, Raccoon) và kẻ địch (Goomba, Koopa) với hành vi riêng biệt."
               ],
               "result": "Đạt chuyển động và tương tác không lỗi, tái tạo cảm giác điều khiển 'chắc tay' của game gốc."
             }
           }
         ]
-      }
+      },
+      "tags": [
+        "C++",
+        "DirectX 10",
+        "Engine game",
+        "OOP",
+        "Vật lý"
+      ],
+      "stack": [
+        "C++",
+        "DirectX 10",
+        "Engine game"
+      ]
     }
   },
   "experience_content": {
@@ -646,7 +704,7 @@
         "0": "Xây dựng cổng thông tin ngành nước ưu tiên giọng nói cho người khiếm thị (Vue 3, WebView bridge, Amazon Polly), xử lý focus cho screen reader trên iOS và Android.",
         "1": "Kiểm thử bằng Android TalkBack và iPhone VoiceOver: checklist 28 mục rút còn 20 mục áp dụng, kiểm tra 20 màn hình với dữ liệu thật của đối tác.",
         "2": "Xây dựng quy trình đọc to văn bản dài: thông báo và điều khoản pháp lý 25.000 ký tự nay đọc được trong giới hạn của speech API.",
-        "3": "Xây dựng CareLink, SaaS y tế B2B với 3 cổng Vue 3 (Admin, Provider, Doctor): Statistics Dashboard, quản lý Provider và xuất PDF/Excel.",
+        "3": "Xây dựng CareLink, SaaS y tế B2B với 3 cổng Vue 3 (Admin, Provider, Doctor): dashboard thống kê, quản lý Provider và xuất PDF/Excel.",
         "4": "Dẫn dắt việc đổi thương hiệu MedLink → CareLink trên cả 3 cổng: i18n, dark mode và component dùng chung.",
         "5": "Mở rộng hai web app quản trị (điểm vào WebView, hiển thị theo từng app, từ điển) và duy trì hệ thống quản trị bản đồ hiểm hoạ."
       }
@@ -654,13 +712,13 @@
     "dva-holdings": {
       "highlights": {
         "0": "Xây dựng DIVA ERP, hệ thống doanh nghiệp quy mô lớn (Admin, POS, CRM) với thư viện component dùng chung và tối ưu code-splitting.",
-        "1": "Chịu trách nhiệm end-to-end 4 module cốt lõi: Payroll Engine, Affiliate Hub, 360° Customer View và Smart Appointment Calendar.",
-        "2": "Bàn giao hệ thống gamification Lucky Draw với phần thưởng theo hạng và sự kiện có thể cấu hình."
+        "1": "Chịu trách nhiệm trọn vẹn 4 module cốt lõi: bảng lương, Affiliate Hub, góc nhìn khách hàng 360° và lịch hẹn thông minh.",
+        "2": "Xây dựng hệ thống gamification Lucky Draw với phần thưởng theo hạng và sự kiện có thể cấu hình."
       }
     }
   },
   "easter_egg": {
-    "konami": "Bạn vừa mở khóa chế độ vui vẻ!",
+    "konami": "Bạn vừa mở khoá chế độ vui vẻ!",
     "congbday": "Chế độ CONGBDAY đã mở!",
     "congb812": "Chế độ CONGB812 đã mở!"
   },

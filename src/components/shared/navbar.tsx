@@ -273,7 +273,7 @@ export const Navbar = ({ showWriting = false }: { showWriting?: boolean }) => {
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         {/* Logo — click to scroll to top + star burst */}
         <div className="relative">
-          <button onClick={handleLogoClick} className="select-none outline-none focus-visible:ring-ring/50 focus-visible:ring-[3px] rounded-full cursor-pointer min-h-11 flex items-center" aria-label="pahopu — Home">
+          <button onClick={handleLogoClick} className="select-none outline-none focus-visible:ring-ring/50 focus-visible:ring-[3px] rounded-full cursor-pointer min-h-11 flex items-center" aria-label={t("home_link")}>
             {logoEl}
           </button>
         </div>
@@ -320,7 +320,7 @@ export const Navbar = ({ showWriting = false }: { showWriting?: boolean }) => {
             <button
               onClick={switchLocale}
               className="select-none text-xs font-bold px-2.5 py-1 rounded-full border border-border hover:bg-primary/10 hover:border-primary/30 hover:text-primary-ink transition-all cursor-pointer outline-none focus-visible:ring-ring/50 focus-visible:ring-[3px]"
-              aria-label={`${locale === "en" ? "VI" : "EN"} — Switch language`}
+              aria-label={`${locale === "en" ? "VI" : "EN"} — ${t("switch_language")}`}
             >
               {locale === "en" ? "VI" : "EN"}
             </button>
@@ -338,12 +338,12 @@ export const Navbar = ({ showWriting = false }: { showWriting?: boolean }) => {
           <ModeToggle />
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" aria-label="Open menu">
+              <Button variant="ghost" size="icon" aria-label={t("open_menu")}>
                 <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>
 
-            <SheetContent side="right" className="w-[300px] sm:w-[400px] flex flex-col p-0 gap-0">
+            <SheetContent side="right" closeLabel={t("close_menu")} className="w-[300px] sm:w-[400px] flex flex-col p-0 gap-0">
               <SheetHeader className="text-left border-b px-6 py-4 relative overflow-hidden bg-[#5B8FE8]/5 dark:bg-section-deep/20">
                 <StarDeco className="absolute -top-4 -right-4 w-24 h-24 text-[#FFE566]/15 dark:hidden rotate-12" />
                 <StarDeco className="absolute -bottom-5 right-14 w-16 h-16 text-[#FFE566]/10 dark:hidden -rotate-6" />
@@ -353,7 +353,7 @@ export const Navbar = ({ showWriting = false }: { showWriting?: boolean }) => {
                     <span className="font-bold text-xl" style={{ fontFamily: "var(--font-fredoka)" }}>pahopu</span>
                   </span>
                 </SheetTitle>
-                <SheetDescription className="sr-only">Mobile Navigation Menu</SheetDescription>
+                <SheetDescription className="sr-only">{t("menu_description")}</SheetDescription>
               </SheetHeader>
 
               <div className="flex flex-col flex-1 overflow-y-auto">

@@ -37,6 +37,14 @@ test.describe("social preview image and favicon wiring", () => {
     });
   }
 
+  test("the Vietnamese og:image alt is Vietnamese", async ({ page }) => {
+    for (const path of ["/vi", "/vi/writing"]) {
+      await page.goto(path);
+      const alt = await page.locator('head meta[property="og:image:alt"]').getAttribute("content");
+      expect(alt, path).toContain("lập trình viên");
+    }
+  });
+
   test("the Vietnamese twitter alt uses the diacritic name", async ({ page }) => {
     await page.goto("/vi");
     const alt = await page.locator('head meta[name="twitter:image:alt"]').getAttribute("content");

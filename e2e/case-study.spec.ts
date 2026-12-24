@@ -578,10 +578,10 @@ test.describe("case study dialog (Vietnamese)", () => {
     await expect(dialog.getByRole("tab", { name: "Tổng quan" })).toBeVisible();
     await expect(dialog.getByRole("heading", { level: 3, name: "Thách thức" })).toBeVisible();
     await dialog.getByRole("tab").nth(1).click();
-    for (const label of ["Bối cảnh", "Tôi đã làm", "Kết quả"]) {
+    for (const label of ["Bối cảnh", "Mình đã làm", "Kết quả"]) {
       await expect(dialog.getByRole("heading", { level: 4, name: label, exact: true })).toBeVisible();
     }
-    await expect(dialog.getByRole("button", { name: "Liên hệ với tôi" })).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Liên hệ với mình" })).toBeVisible();
     await expect(dialog.getByRole("button", { name: /^Dự án tiếp theo / })).toBeVisible();
     await expect(dialog.getByRole("button", { name: "Đóng" })).toBeVisible();
     await expect(dialog).not.toContainText("Context");
@@ -589,14 +589,14 @@ test.describe("case study dialog (Vietnamese)", () => {
     // academic project in VI: code link + team label
     await page.keyboard.press("Escape");
     const mario = await openCaseStudy(page, "vi", "image-lens");
-    await expect(mario.getByRole("link", { name: "Xem code" })).toBeVisible();
+    await expect(mario.getByRole("link", { name: "Xem mã nguồn" })).toBeVisible();
     await expect(mario.getByTestId("case-study-info")).toContainText("Nhóm 4 người");
 
     // Water Portal: lessons, the extra role and the write-up link, translated
     await page.keyboard.press("Escape");
     const water = await openCaseStudy(page, "vi", "uv-portal");
-    await expect(water.getByRole("heading", { level: 3, name: "Điều tôi sẽ làm khác đi" })).toBeVisible();
-    await expect(water.getByTestId("case-study-info")).toContainText("Front-End lead (PIC), kiểm thử screen reader");
+    await expect(water.getByRole("heading", { level: 3, name: "Điều mình sẽ làm khác đi" })).toBeVisible();
+    await expect(water.getByTestId("case-study-info")).toContainText("Phụ trách front-end (PIC), kiểm thử screen reader");
     await expect(water.getByRole("link", { name: "Đọc bài viết (bằng tiếng Anh)" })).toHaveAttribute(
       "href",
       "/vi/writing/screen-reader-testing-webview",

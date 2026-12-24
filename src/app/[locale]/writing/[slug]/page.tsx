@@ -24,8 +24,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const article = resolve(slug);
   if (!article) return {};
+  const seo = await getTranslations({ locale, namespace: "seo" });
   const url = `${SITE_URL}/${locale}/writing/${article.slug}`;
-  const images = [{ url: `/${locale}/opengraph-image`, width: 1200, height: 630 }];
+  const images = [{ url: `/${locale}/opengraph-image`, width: 1200, height: 630, alt: seo("og_image_alt") }];
   return {
     title: article.title,
     description: article.description,

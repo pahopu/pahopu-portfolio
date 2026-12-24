@@ -13,7 +13,7 @@ const LOCALES = [
     locale: "vi",
     name: "Phạm Hoàng Phúc",
     cv: { label: "Tải CV", href: "/files/Pham_Hoang_Phuc_CV_VI.pdf", file: "Pham_Hoang_Phuc_CV_VI.pdf" },
-    a11yGroup: "Tiếp cận & Chất lượng",
+    a11yGroup: "Khả năng tiếp cận & chất lượng",
   },
 ] as const;
 
@@ -47,7 +47,8 @@ test.describe("skills", () => {
 
       const a11y = page.locator('[data-group="a11y"]');
       await expect(a11y).toContainText(c.a11yGroup);
-      for (const chip of ["Android TalkBack", "iPhone VoiceOver", "Amazon Polly read-aloud", "Vitest", "Playwright"]) {
+      const polly = c.locale === "vi" ? "Đọc to bằng Amazon Polly" : "Amazon Polly read-aloud";
+      for (const chip of ["Android TalkBack", "iPhone VoiceOver", polly, "Vitest", "Playwright"]) {
         await expect(a11y.getByText(chip, { exact: true })).toBeVisible();
       }
 

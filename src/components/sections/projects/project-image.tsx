@@ -1,5 +1,6 @@
 import { Line, Panel, SPARKLE, Scene } from "@/components/illustrations/paper";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 interface ProjectImageProps {
   id: string;
@@ -10,13 +11,21 @@ interface ProjectImageProps {
 /* Paper-craft scenes: one per project, 400×260 viewBox, no real data, no raster assets.
    Shared styling comes from <Scene>/<Panel>; colours from the --ill-* tokens (see globals.css). */
 
+/* The label chip is the only translated text in a scene */
+const useArtLabels = (id: string) => {
+  const t = useTranslations("projects.art");
+  return { kind: t(`${id}.kind`), tech: t(`${id}.tech`) };
+};
+
 const ink = { stroke: "var(--ill-ink)" } as const;
 const dashLink = { stroke: "var(--ill-paper)" } as const;
 const fill = (v: string) => ({ fill: `var(--ill-${v})` }) as const;
 
 /* ---------- DIVA ERP: Admin / POS / CRM panels linked around a hub ---------- */
-const ErpScene = () => (
-  <Scene kind="System Architecture" tech="Monorepo Design">
+const ErpScene = () => {
+  const art = useArtLabels("erp");
+  return (
+  <Scene {...art}>
     <g strokeWidth="1.5" opacity="0.85">
       <path className="ill-dash" d="M200 70V86" style={dashLink} />
       <path className="ill-dash" d="M178 112C160 114 150 130 136 140" style={dashLink} />
@@ -53,7 +62,8 @@ const ErpScene = () => (
       <path d="M200 98L214 106L200 114L186 106Z" strokeWidth="1.5" style={{ ...fill("accent"), ...ink }} />
     </g>
   </Scene>
-);
+  );
+};
 
 /* ---------- CareLink: three role portals, a pulse line and a QR check-in card ---------- */
 const PORTALS = [
@@ -64,8 +74,10 @@ const PORTALS = [
 
 const QR_DOTS: [number, number][] = [[22, 22], [30, 22], [26, 29], [31, 31]];
 
-const CareLinkScene = () => (
-  <Scene kind="Healthcare" tech="Vue 3" dot="var(--ill-a2)">
+const CareLinkScene = () => {
+  const art = useArtLabels("carelink");
+  return (
+  <Scene {...art} dot="var(--ill-a2)">
     <g strokeWidth="1.5" opacity="0.85">
       {PORTALS.map((p) => (
         <path key={p.label} className="ill-dash" d={`M${p.x + 44} 70V104`} style={dashLink} />
@@ -105,7 +117,8 @@ const CareLinkScene = () => (
       </Panel>
     </g>
   </Scene>
-);
+  );
+};
 
 /* ---------- Water Portal: phone with sound-wave + read-aloud button, droplets ---------- */
 const DROP = "M0-22C14-2 18 6 18 14A18 18 0 0 1-18 14C-18 6-14-2 0-22Z";
@@ -119,8 +132,10 @@ const Droplet = ({ x, y, s }: { x: number; y: number; s: number }) => (
   </g>
 );
 
-const WaterPortalScene = () => (
-  <Scene kind="Accessibility" tech="Voice-first" dot="var(--ill-a2)">
+const WaterPortalScene = () => {
+  const art = useArtLabels("uv-portal");
+  return (
+  <Scene {...art} dot="var(--ill-a2)">
     {/* voice waves leaving the phone */}
     <g strokeWidth="2.5" style={{ stroke: "var(--ill-paper)" }}>
       {[14, 26, 38].map((r, i) => (
@@ -158,13 +173,16 @@ const WaterPortalScene = () => (
       <rect x="205" y="152" width="8" height="3" rx="1.5" stroke="none" style={fill("ink")} />
     </g>
   </Scene>
-);
+  );
+};
 
 /* ---------- Hazard Map: accordion-folded paper map, tile grid, pin ---------- */
 const MAP_CLIP = "M80 50L147 44L253 56L320 50V170L253 164L147 176L80 170Z";
 
-const HazardMapScene = () => (
-  <Scene kind="Disaster Response" tech="AWS" dot="var(--ill-a1)">
+const HazardMapScene = () => {
+  const art = useArtLabels("uni-voice");
+  return (
+  <Scene {...art} dot="var(--ill-a1)">
     <g filter="url(#ill-shadow)">
       <path d="M80 50L147 44V176L80 170Z" fill="url(#ill-paper)" />
       <path d="M147 44L253 56V164L147 176Z" style={fill("paper-shade")} />
@@ -191,11 +209,14 @@ const HazardMapScene = () => (
       <circle cx="205" cy="84" r="6" strokeWidth="1.5" style={{ ...fill("paper"), ...ink }} />
     </g>
   </Scene>
-);
+  );
+};
 
 /* ---------- This portfolio: a browser window split into a day half and a night half ---------- */
-const PortfolioScene = () => (
-  <Scene kind="Personal Site" tech="Next.js" dot="var(--ill-a2)">
+const PortfolioScene = () => {
+  const art = useArtLabels("portfolio");
+  return (
+  <Scene {...art} dot="var(--ill-a2)">
     <rect x="70" y="24" width="260" height="156" rx="12" fill="url(#ill-paper)" filter="url(#ill-shadow)" strokeWidth="1" style={{ stroke: "var(--ill-edge)" }} />
     <path d="M200 50H318V168H200Z" style={fill("blue")} />
     <path d="M70 50H330" strokeWidth="1.5" style={ink} />
@@ -218,7 +239,8 @@ const PortfolioScene = () => (
       <path d="M262 112L286 140H238Z" style={fill("paper-shade")} />
     </g>
   </Scene>
-);
+  );
+};
 
 /* ---------- Image Lens: an eye-lens over a grid of photos ---------- */
 const PHOTOS = [
@@ -230,8 +252,10 @@ const PHOTOS = [
   { x: 246, y: 92, tone: "a1", rot: 3 },
 ] as const;
 
-const ImageLensScene = () => (
-  <Scene kind="Computer Vision" tech="Xception Model" dot="var(--ill-a1)">
+const ImageLensScene = () => {
+  const art = useArtLabels("image-lens");
+  return (
+  <Scene {...art} dot="var(--ill-a1)">
     {PHOTOS.map((p) => (
       <g key={`${p.x}-${p.y}`} transform={`rotate(${p.rot} ${p.x + 39} ${p.y + 25})`}>
         <rect x={p.x} y={p.y} width="78" height="50" rx="6" fill="url(#ill-paper)" strokeWidth="1" filter="url(#ill-shadow)" style={{ stroke: "var(--ill-edge)" }} />
@@ -253,7 +277,8 @@ const ImageLensScene = () => (
       <circle cx="265" cy="110.5" r="1.8" style={fill("paper")} />
     </g>
   </Scene>
-);
+  );
+};
 
 /* ---------- Mario engine recreation: generic blocks, pipe and pixel sprites (no franchise art) ---------- */
 const STAR_GRID = ["0001000", "0001000", "0111110", "1111111", "0111110", "0011100", "0110110"];
@@ -271,8 +296,10 @@ const Block = ({ x, y, accent = false }: { x: number; y: number; accent?: boolea
   </g>
 );
 
-const MarioScene = () => (
-  <Scene kind="Game Engine" tech="DirectX 10" dot="var(--ill-a3)">
+const MarioScene = () => {
+  const art = useArtLabels("mario");
+  return (
+  <Scene {...art} dot="var(--ill-a3)">
     {/* pixel clouds */}
     <g shapeRendering="crispEdges" opacity="0.85" style={fill("paper")}>
       <path d="M44 62h28v-8h12v8h8v8H36v-8z" />
@@ -306,7 +333,8 @@ const MarioScene = () => (
     </g>
     <path d={SPARKLE} transform="translate(236 70) scale(0.5)" style={fill("paper")} opacity="0.9" />
   </Scene>
-);
+  );
+};
 
 export const ProjectImage = ({ id, title, image }: ProjectImageProps) => {
   switch (id) {

@@ -113,8 +113,8 @@ export const ContactSection = () => {
                 <Mail className="h-3.5 w-3.5" /> {t("label")}
               </div>
               <h2 className="text-4xl font-bold tracking-tighter sm:text-5xl">
-                {t("heading")} <br />
-                <span className="text-primary-ink">{t("accent")}</span>
+                {t("heading")}{" "}
+                <span className="inline-block text-primary-ink">{t("accent")}</span>
               </h2>
               <p className="text-muted-foreground text-lg leading-relaxed max-w-md">
                 {t("subheading")}

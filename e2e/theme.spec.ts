@@ -26,11 +26,11 @@ test.describe("theme switch (CONGBDAY light / CONGB812 dark)", () => {
       await expect(en).toHaveAttribute("title", "Switch to CONGB812 (dark)");
 
       await page.goto("/vi");
-      const vi = page.getByRole("button", { name: "Chuyển sang CONGB812 (tối)" });
-      await expect(vi).toHaveAttribute("title", "Chuyển sang CONGB812 (tối)");
+      const vi = page.getByRole("button", { name: "Chuyển sang giao diện tối" });
+      await expect(vi).toHaveAttribute("title", "Chuyển sang giao diện tối");
       await vi.click();
       await expect(html(page)).toHaveClass(/dark/);
-      await expect(page.getByRole("button", { name: "Chuyển sang CONGBDAY (sáng)" })).toBeVisible();
+      await expect(page.getByRole("button", { name: "Chuyển sang giao diện sáng" })).toBeVisible();
     });
 
     test("the choice persists across reloads and overrides the OS preference", async ({ page }) => {

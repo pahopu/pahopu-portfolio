@@ -60,6 +60,8 @@ export function articleText(article: Pick<Article, "blocks">): string {
           return block.items.map(runs).join(" ");
         case "table":
           return [block.caption, ...block.headers, ...block.rows.flat().map(runs)].join(" ");
+        case "chart":
+          return [block.caption, ...block.data.flatMap((d) => [d.label, d.text]), block.note].join(" ");
       }
     })
     .join(" ");

@@ -85,6 +85,48 @@ function ArticleTable({ block, id }: { block: Extract<Block, { type: "table" }>;
   );
 }
 
+/* A list carries the data for screen readers (name then value); the bars are decoration. Each row
+   stacks the name over its bar below `sm`. The highlighted row also differs by weight, not only colour. */
+function ArticleChart({ block, id }: { block: Extract<Block, { type: "chart" }>; id: string }) {
+  const min = Math.min(0, ...block.data.map((d) => d.value));
+  const span = Math.max(0, ...block.data.map((d) => d.value)) - min;
+  const percent = (value: number) => `${(value / span) * 100}%`;
+  return (
+    <figure aria-labelledby={`${id}-caption`} className="my-8 rounded-xl border border-border bg-card p-4 sm:p-5">
+      <figcaption id={`${id}-caption`} className="mb-4 text-sm font-bold text-muted-foreground">
+        {block.caption}
+      </figcaption>
+      <ul role="list" className="!m-0 !list-none space-y-3 !p-0">
+        {block.data.map((d) => (
+          <li
+            key={d.label}
+            data-highlight={d.highlight}
+            className={cn(
+              "grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 text-[0.95rem] leading-snug text-foreground sm:grid-cols-[13rem_1fr_3.5rem]",
+              d.highlight && "font-extrabold",
+            )}
+          >
+            <span>{d.label}</span>
+            <span className="text-right tabular-nums sm:col-start-3 sm:row-start-1">{d.text}</span>
+            <span aria-hidden className="relative col-span-2 block h-5 sm:col-span-1 sm:col-start-2 sm:row-start-1">
+              <span
+                data-testid="chart-bar"
+                className={cn(
+                  "absolute inset-y-0 min-w-[2px] rounded-sm",
+                  d.highlight ? "bg-primary-ink forced-colors:bg-[Highlight]" : "bg-muted-foreground/45 forced-colors:bg-[GrayText]",
+                )}
+                style={{ left: percent(Math.min(d.value, 0) - min), width: percent(Math.abs(d.value)) }}
+              />
+              <span className="absolute -inset-y-1 w-px bg-foreground/60" style={{ left: percent(-min) }} />
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="!mb-0 !mt-4 text-sm text-muted-foreground">{block.note}</p>
+    </figure>
+  );
+}
+
 export function ArticleBody({ blocks, id }: { blocks: Block[]; id: string }) {
   return (
     <>
@@ -129,6 +171,8 @@ export function ArticleBody({ blocks, id }: { blocks: Block[]; id: string }) {
               </Tag>
             );
           }
+          case "chart":
+            return <ArticleChart key={index} block={block} id={`${id}-chart-${index}`} />;
           case "table":
             return <ArticleTable key={index} block={block} id={`${id}-table-${index}`} />;
         }

@@ -6,7 +6,9 @@ export type Block =
   | { type: "heading"; level: 2 | 3; text: string }
   | { type: "paragraph"; content: Inline[] }
   | { type: "list"; ordered?: true; items: Inline[][] }
-  | { type: "table"; caption: string; headers: string[]; rows: Inline[][][] };
+  | { type: "table"; caption: string; headers: string[]; rows: Inline[][][] }
+  /** Horizontal bars around zero; `text` is the value as printed. */
+  | { type: "chart"; caption: string; note: string; data: { label: string; value: number; text: string; highlight?: true }[] };
 
 export type Article = {
   slug: string;

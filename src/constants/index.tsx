@@ -31,7 +31,7 @@ export const HERO_SOCIALS = [
   {
     icon: Github,
     href: "https://github.com/pahopu",
-    label: "Github",
+    label: "GitHub",
   },
   {
     icon: Linkedin,
@@ -69,7 +69,7 @@ export const PROJECTS = [
     meta: { role: "frontend", period: { start: "2024-05", end: "2026-02" }, status: "private", stack: ["Vue 3", "Quasar", "TypeScript"] } as ProjectMeta,
     title: "DIVA ERP - Large-scale Enterprise System",
     description:
-      "A comprehensive Enterprise Resource Planning ecosystem comprising 3 integrated sites: Admin, POS, and CRM. Designed to manage operations for 2,700+ employees and the data of 19,000+ customers.",
+      "An Enterprise Resource Planning (ERP) system with 3 integrated sites: Admin, POS, and CRM. Designed to manage operations for 2,700+ employees and the data of 19,000+ customers.",
     image: "/images/erp-placeholder.png",
     tags: [
       "Vue 3",
@@ -122,7 +122,7 @@ export const PROJECTS = [
             task: "Digitize the entire HR and Affiliate Marketing workflow with high precision and transparency.",
             action: [
               "**Payroll Engine:** Built a dynamic payroll table visualizing salary, insurance, and taxes. Added Excel import/export for bulk processing.",
-              "**Affiliate Hub:** Created a comprehensive approval workflow for Collaborators, enabling automated commission tracking and payout verification.",
+              "**Affiliate Hub:** Created an approval workflow for Collaborators, enabling automated commission tracking and payout verification.",
               "**Gamification:** Developed a configurable 'Lucky Draw' event system with tier-based rewards to boost customer engagement.",
             ],
             result:
@@ -190,7 +190,7 @@ export const PROJECTS = [
         solution:
           "Shared architecture with Vuetify 3 + UnoCSS + Pinia across all 3 portals, with CASL-based permission gating per user type. Led the rebrand execution — updating component names, i18n strings, dark mode tokens, and assets across the entire codebase.",
         impact:
-          "Delivered a cohesive multi-portal product with consistent UX, permission-aware feature access, and a full-featured Statistics Dashboard as the primary analytical tool for all three user groups.",
+          "Delivered one product across multiple portals with consistent UX, permission-aware access, and a statistics dashboard as the main analytics tool for all three user groups.",
       },
       diagram: {
         type: "sites" as const,
@@ -212,13 +212,13 @@ export const PROJECTS = [
           icon: "LayoutDashboard",
           star: {
             situation: "All three portals needed analytical dashboards with KPIs, revenue, patient flow, appointment TAT, and commission visibility.",
-            task: "Build rich, interactive dashboards with chart visualizations and exportable reports for each portal.",
+            task: "Build interactive dashboards with chart visualizations and exportable reports for each portal.",
             action: [
               "KPI Cards & Trend Charts: Chart.js/ApexCharts visualizations for revenue, retention, and TAT metrics tailored per portal.",
-              "Smart PDF/Excel Export: Auto page-break pipeline with custom font embedding for high-fidelity report generation.",
+              "Smart PDF/Excel Export: Auto page-break pipeline with custom font embedding for accurate reports.",
               "Provider Dashboard (~10k lines): Built the Provider Statistics module from scratch in a single focused sprint.",
             ],
-            result: "Each portal has a fully featured, export-ready dashboard as its primary analytical surface.",
+            result: "Each portal has an export-ready dashboard as its main analytics view.",
           },
         },
         {
@@ -233,7 +233,7 @@ export const PROJECTS = [
               "Patient Documents: Viewer, thumbnail strip, deduplication logic, and search for patient attachments.",
               "Indication Slips: Responsive PDF preview with QR code generation and geocoding for sharing.",
             ],
-            result: "Admins and doctors can manage the full provider/patient lifecycle from a single, cohesive interface.",
+            result: "Admins and doctors can manage the full provider/patient lifecycle from a single interface.",
           },
         },
       ],
@@ -382,7 +382,7 @@ export const PROJECTS = [
         solution:
           "Vue 3 + Quasar admin backed by AWS S3/Cognito/Amplify, with Leaflet for interactive mapping, AG Grid for bulk data management, and a Google Translate integration for automated multilingual data generation.",
         impact:
-          "Delivered a full-featured geospatial admin tool enabling operators to manage, translate, and publish hazard map data without manual GIS tooling.",
+          "Delivered a geospatial admin tool that lets operators manage, translate, and publish hazard map data without manual GIS tooling.",
       },
       diagram: {
         type: "pipeline" as const,
@@ -475,7 +475,7 @@ export const PROJECTS = [
         solution:
           "Developed a **Content-Based Image Retrieval (CBIR)** system using **Transfer Learning (Xception)** to extract image feature vectors and calculate cosine similarity.",
         impact:
-          "Enabled accurate retrieval of similar images from the Oxford/Paris datasets with a user-friendly web interface.",
+          "Enabled accurate retrieval of similar images from the Oxford/Paris datasets with a simple web interface.",
       },
       diagram: {
         type: "pipeline" as const,
@@ -498,7 +498,7 @@ export const PROJECTS = [
             task: "Extract meaningful feature representations from images for efficient comparison.",
             action: [
               "**Data Pipeline:** Automated collection and pre-processing of Oxford/Paris datasets.",
-              "**Feature Extraction:** Utilized the **Keras Xception** model (pre-trained on ImageNet) to generate dense feature vectors.",
+              "**Feature Extraction:** Used the **Keras Xception** model (pre-trained on ImageNet) to generate dense feature vectors.",
               "**Similarity Search:** Implemented **OpenCV** and Numpy to calculate distance metrics between query and database images.",
             ],
             result:
@@ -518,7 +518,7 @@ export const PROJECTS = [
               "**Frontend UI:** Designed a responsive interface using HTML/CSS/JS for drag-and-drop uploads and result grid display.",
             ],
             result:
-              "Delivered a complete, usable product that bridges complex AI logic with simple user interaction.",
+              "Delivered a complete, usable product that puts the model behind a simple web page.",
           },
         },
       ],
@@ -543,7 +543,7 @@ export const PROJECTS = [
     achievements: [
       "Engineered a custom Game Engine using DirectX 10 & C++.",
       "Implemented Grid-based Collision Detection (Swept AABB).",
-      "Successfully rendered Intro, Grass Land Map, and World 1-1.",
+      "Rendered Intro, Grass Land Map, and World 1-1.",
     ],
     caseStudy: {
       type: "simple",
@@ -553,7 +553,7 @@ export const PROJECTS = [
         solution:
           "Constructed a custom 2D Game Engine using **DirectX 10** and **C++**, implementing design patterns like Singleton and Component-based architecture.",
         impact:
-          "Successfully recreated the gameplay feel of the original title with stable 60FPS performance and accurate physics.",
+          "Recreated the gameplay feel of the original title with stable 60FPS performance and accurate physics.",
       },
       diagram: {
         type: "layers" as const,
@@ -575,11 +575,11 @@ export const PROJECTS = [
             task: "Build a reusable engine core to manage game loops, rendering, and assets.",
             action: [
               "**Sprite System:** Developed a sprite handler for loading textures and managing animation frames.",
-              "**Scene Management:** Implemented a system to switch seamlessly between the **Intro Sequence**, **Grass Land Map**, and **World 1-1**.",
+              "**Scene Management:** Implemented a system to switch between the **Intro Sequence**, **Grass Land Map**, and **World 1-1**.",
               "**Camera Control:** Created a side-scrolling camera that follows the player with smooth tracking.",
             ],
             result:
-              "Created a solid foundation allowing for easy addition of new levels and objects.",
+              "Made it easy to add new levels and objects.",
           },
         },
         {
@@ -589,14 +589,14 @@ export const PROJECTS = [
           star: {
             situation:
               "Platformers require precise collision detection to prevent falling through floors or getting stuck in walls.",
-            task: "Implement a robust physics system similar to the NES original.",
+            task: "Implement a reliable physics system similar to the NES original.",
             action: [
               "**Collision Detection:** Implemented **Swept AABB** (Axis-Aligned Bounding Box) for precise continuous collision detection.",
               "**Grid Partitioning:** Optimized collision checks using a spatial grid (Quadtree-like) to reduce calculation overhead.",
               "**Entity Logic:** Programmed state machines for Mario (Small, Big, Raccoon) and enemies (Goomba, Koopa) with distinct behaviors.",
             ],
             result:
-              "Achieved bug-free movement and interactions, replicating the 'tight' control feel of the original game.",
+              "Got movement and interactions working reliably, replicating the 'tight' control feel of the original game.",
           },
         },
       ],
@@ -646,7 +646,7 @@ export const SKILLS = [
     items: [
       { name: "Android TalkBack", icon: "android" },
       { name: "iPhone VoiceOver", icon: "apple" },
-      { name: "Amazon Polly read-aloud", icon: null },
+      { name: "Amazon Polly read-aloud", labelKey: "polly_read_aloud", icon: null },
       { name: "Vitest", icon: "vitest" },
       { name: "Playwright", icon: null },
     ],
@@ -668,8 +668,7 @@ export const SKILLS = [
 export const EXPERIENCE = [
   {
     company: "Spring Knowledge Global",
-    role: "Front-End Developer",
-    period: "Mar 2026 – Present",
+    period: { start: "2026-03" } as { start: string; end?: string },
     current: true,
     highlights: [
       "Built a voice-first water-utility portal for blind users (Vue 3, WebView bridge, Amazon Polly) with screen-reader focus handling on iOS and Android.",
@@ -682,8 +681,7 @@ export const EXPERIENCE = [
   },
   {
     company: "DVA Holdings",
-    role: "Front-End Developer",
-    period: "May 2024 – Feb 2026",
+    period: { start: "2024-05", end: "2026-02" } as { start: string; end?: string },
     current: false,
     highlights: [
       "Built DIVA ERP, a large-scale enterprise system (Admin, POS, CRM) with a shared component library and code-splitting optimizations.",

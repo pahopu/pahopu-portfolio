@@ -5,6 +5,7 @@ import { previewArticles, readingTimeMinutes, type Article } from "@/content/wri
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { ArrowRight, PenLine } from "lucide-react";
+import { formatDate } from "@/lib/format-date";
 import { useLocale, useTranslations } from "next-intl";
 
 const FOCUS_RING =
@@ -14,9 +15,7 @@ const ArticleCard = ({ article }: { article: Article }) => {
   const t = useTranslations("writing_preview");
   const readTime = useTranslations("writing");
   const locale = useLocale();
-  const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(
-    new Date(`${article.date}T00:00:00Z`),
-  );
+  const date = formatDate(article.date, locale);
 
   return (
     <Card
