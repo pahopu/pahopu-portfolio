@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { savedTheme } from "./theme-choice";
 
 // The idle screensaver (src/components/shared/easter-egg.tsx) starts after 13 s with no input at all,
 // spawns about one particle per 0.9 s (never more than 10 on screen) and stays quiet while the tab is
@@ -28,7 +29,7 @@ async function setHidden(page: Page, hidden: boolean) {
 }
 
 test.describe("idle screensaver", () => {
-  test.use({ colorScheme: "light" });
+  test.use({ colorScheme: "light", ...savedTheme("light") });
 
   test("does not spawn when prefers-reduced-motion is set", async ({ page }) => {
     await open(page, { reducedMotion: true });

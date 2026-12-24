@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { savedTheme } from "./theme-choice";
 
 const LOCALES = ["en", "vi"] as const;
 
@@ -79,7 +80,7 @@ test.describe("social preview image and favicon wiring", () => {
   });
 
   test.describe("tab icon follows the site theme, not just the OS", () => {
-    test.use({ colorScheme: "light" });
+    test.use({ colorScheme: "light", ...savedTheme("light") });
     test("switching to CONGB812 on a light OS swaps the SVG icon, and it survives a locale change", async ({ page }) => {
       const hrefs = () =>
         page

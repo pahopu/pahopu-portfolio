@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { savedTheme } from "./theme-choice";
 
 const LIGHT_TRACK = "1h2fJJlJdUBmixEhxkYEJW"; // Nhớ Em 8 Lần — CONGBDAY EP
 const DARK_TRACK = "7MZgcR3LP4pXhgDEA3yXOt"; // mặt trăng và hoa hướng dương — CONGB812 EP
@@ -16,6 +17,8 @@ async function stubSpotify(page: Page) {
 const pill = (page: Page) => page.getByRole("button", { name: /pahopu's picks/ });
 
 test.describe("Spotify embed launcher", () => {
+  test.use(savedTheme("light"));
+
   test("loads nothing from Spotify until the pill is clicked", async ({ page }) => {
     const requests = await stubSpotify(page);
     await page.goto("/en");
@@ -51,7 +54,7 @@ test.describe("Spotify embed launcher", () => {
   });
 
   test.describe("dark theme", () => {
-    test.use({ colorScheme: "dark" });
+    test.use(savedTheme("dark"));
     test("plays the CONGB812 track", async ({ page }) => {
       await stubSpotify(page);
       await page.goto("/en");
@@ -114,6 +117,8 @@ test.describe("Spotify embed launcher", () => {
 });
 
 test.describe("Spotify embed loading state", () => {
+  test.use(savedTheme("light"));
+
   const stallSpotify = (page: Page) => page.route("https://open.spotify.com/**", () => { /* never answers */ });
 
   test("shows a polite 'Loading player' skeleton until the iframe loads, then removes it", async ({ page }) => {

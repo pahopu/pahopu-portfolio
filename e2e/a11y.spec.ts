@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { savedTheme } from "./theme-choice";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 
@@ -31,7 +32,7 @@ async function audit(page: Page) {
 
 for (const scheme of ["light", "dark"] as const) {
   test.describe(`axe (${scheme})`, () => {
-    test.use({ colorScheme: scheme, contextOptions: { reducedMotion: "reduce" } });
+    test.use({ colorScheme: scheme, ...savedTheme(scheme), contextOptions: { reducedMotion: "reduce" } });
 
     for (const path of ["/en", "/vi"]) {
       test(`${path} has no WCAG A/AA violations, incl. contrast`, async ({ page }) => {

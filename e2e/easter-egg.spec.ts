@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { savedTheme } from "./theme-choice";
 
 // Typing sequences, Konami, the toast, reduced motion and the logo click (no permission prompts).
 const status = (page: Page) => page.getByRole("status");
@@ -17,7 +18,7 @@ async function konami(page: Page) {
 }
 
 test.describe("typing sequences", () => {
-  test.use({ colorScheme: "light", contextOptions: { reducedMotion: "no-preference" } });
+  test.use({ colorScheme: "light", ...savedTheme("light"), contextOptions: { reducedMotion: "no-preference" } });
 
   test('"congb812" switches to dark, shows the toast, a shooting star and a boat', async ({ page }) => {
     await open(page);
@@ -27,18 +28,6 @@ test.describe("typing sequences", () => {
     await expect(status(page)).toHaveText("CONGB812 mode activated!");
     await expect(page.locator('[data-easter-fx="shooting-star"]')).toHaveAttribute("aria-hidden", "true");
     await expect(page.locator('[data-easter-fx="boat"]')).toHaveCount(1);
-  });
-
-  test('"congbday" switches to light and shows the CONGBDAY toast', async ({ page }) => {
-    await page.emulateMedia({ colorScheme: "dark" });
-    await open(page);
-    expect(await isDark(page)).toBe(true);
-    await page.keyboard.type("congbday");
-    await expect.poll(() => isDark(page)).toBe(false);
-    await expect(status(page)).toHaveText("CONGBDAY mode activated!");
-    // light keeps the playful confetti: no dark-only effects
-    await expect(page.locator('[data-easter-fx="shooting-star"]')).toHaveCount(0);
-    await expect(page.locator('[data-easter-fx="boat"]')).toHaveCount(0);
   });
 
   test("the toast is announced politely, English-only on /en and Vietnamese-only on /vi", async ({ page }) => {
@@ -91,8 +80,23 @@ test.describe("typing sequences", () => {
   });
 });
 
+test.describe("typing sequences from the default theme", () => {
+  test.use({ colorScheme: "light", contextOptions: { reducedMotion: "no-preference" } });
+
+  test('"congbday" switches to light and shows the CONGBDAY toast', async ({ page }) => {
+    await open(page);
+    expect(await isDark(page)).toBe(true);
+    await page.keyboard.type("congbday");
+    await expect.poll(() => isDark(page)).toBe(false);
+    await expect(status(page)).toHaveText("CONGBDAY mode activated!");
+    // light keeps the playful confetti: no dark-only effects
+    await expect(page.locator('[data-easter-fx="shooting-star"]')).toHaveCount(0);
+    await expect(page.locator('[data-easter-fx="boat"]')).toHaveCount(0);
+  });
+});
+
 test.describe("reduced motion", () => {
-  test.use({ colorScheme: "light", contextOptions: { reducedMotion: "reduce" } });
+  test.use({ colorScheme: "light", ...savedTheme("light"), contextOptions: { reducedMotion: "reduce" } });
 
   test("typing still switches theme and shows the toast, but no confetti, shooting star or boat", async ({ page }) => {
     await open(page);
@@ -114,7 +118,7 @@ test.describe("reduced motion", () => {
 });
 
 test.describe("confetti without reduced motion", () => {
-  test.use({ colorScheme: "light", contextOptions: { reducedMotion: "no-preference" } });
+  test.use({ colorScheme: "light", ...savedTheme("light"), contextOptions: { reducedMotion: "no-preference" } });
 
   test("typing draws a confetti canvas", async ({ page }) => {
     await open(page);

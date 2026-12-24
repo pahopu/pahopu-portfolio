@@ -7,7 +7,7 @@ import { showWritingInNav } from "@/content/writing";
 import { routing } from "@/i18n/routing";
 import { buildStructuredData, fullName, SITE_URL, serializeJsonLd } from "@/lib/structured-data";
 import { cn } from "@/lib/utils";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
@@ -30,6 +30,9 @@ const geistMono = localFont({
 });
 
 const OG_LOCALE: Record<string, string> = { en: "en_US", vi: "vi_VN" };
+
+// Keeps the canvas dark before any CSS arrives, including the 404 shell that has no <html> attributes.
+export const viewport: Viewport = { colorScheme: "dark" };
 
 export async function generateMetadata({
   params,
@@ -89,12 +92,12 @@ export async function generateMetadata({
       images: [{ url: ogImage, width: 1200, height: 630, alt: t("og_image_alt") }],
     },
 
-    // The .ico (sizes "any") comes first so browsers that handle SVG prefer the SVG below it;
-    // DynamicFavicon then swaps that SVG's href to follow the site theme.
+    // The .ico (sizes "any") comes first so browsers that handle SVG prefer the SVG below it. The SVG
+    // is the night one (the default theme); DynamicFavicon then swaps its href to follow the site theme.
     icons: {
       icon: [
         { url: "/favicon.ico", sizes: "any" },
-        { url: "/favicon.svg", type: "image/svg+xml" },
+        { url: "/favicon-dark.svg", type: "image/svg+xml" },
       ],
       apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
     },
@@ -134,7 +137,9 @@ export default async function LocaleLayout({
   const jsonLd = serializeJsonLd(buildStructuredData(locale, t("description")));
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    // CONGB812 is the default whatever the OS says, so the server already sends it; next-themes' inline
+    // script swaps to a saved CONGBDAY choice before the page content paints.
+    <html lang={locale} className="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
       <body
         className={cn(
           nunito.variable,
@@ -146,8 +151,8 @@ export default async function LocaleLayout({
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ThemeProvider
             attribute="class"
-            defaultTheme="system"
-            enableSystem
+            defaultTheme="dark"
+            enableSystem={false}
             disableTransitionOnChange
           >
             <DynamicFavicon />

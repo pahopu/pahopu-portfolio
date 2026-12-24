@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { savedTheme } from "./theme-choice";
 
 test.describe("CONGBDAY hero", () => {
-  test.use({ colorScheme: "light" });
+  test.use({ colorScheme: "light", ...savedTheme("light") });
 
   test("draws a sun, a paper plane and confetti, and the plane drifts", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -68,8 +69,10 @@ test.describe("CONGBDAY hero", () => {
 test.describe("section decoration", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
+  test.describe("in CONGBDAY", () => {
+    test.use(savedTheme("light"));
+
   test("day stars sit only in the margins, outside the content column", async ({ page }) => {
-    await page.emulateMedia({ colorScheme: "light" });
     await page.goto("/en");
     const result = await page.evaluate(() => {
       const bad: string[] = [];
@@ -87,6 +90,7 @@ test.describe("section decoration", () => {
     });
     expect(result.count).toBeGreaterThan(8);
     expect(result.bad).toEqual([]);
+  });
   });
 
   test("night sections use fine stardust, not big flat stars", async ({ page }) => {

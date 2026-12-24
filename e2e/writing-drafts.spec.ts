@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { savedTheme } from "./theme-choice";
 
 // Runs only with E2E_DRAFTS=1 (pnpm run test:e2e:drafts): a build made with NEXT_PUBLIC_SHOW_DRAFTS=1.
 // The e2e builds contain a draft fixture article, so this is independent of the real articles.
@@ -64,7 +65,7 @@ test.describe("draft preview (NEXT_PUBLIC_SHOW_DRAFTS=1)", () => {
 
   for (const scheme of ["light", "dark"] as const) {
     test.describe(`axe (${scheme})`, () => {
-      test.use({ colorScheme: scheme, contextOptions: { reducedMotion: "reduce" } });
+      test.use({ colorScheme: scheme, ...savedTheme(scheme), contextOptions: { reducedMotion: "reduce" } });
 
       for (const path of [DRAFT, `/vi/writing/${SLUG}`, "/en/writing"]) {
         test(`${path} has no WCAG A/AA violations`, async ({ page }) => {

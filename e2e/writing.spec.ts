@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { carPricePredictionRealListings as PAPER } from "../src/content/writing/car-price-prediction-real-listings";
 import { screenReaderTestingWebview as REAL } from "../src/content/writing/screen-reader-testing-webview";
+import { savedTheme } from "./theme-choice";
 
 // Normal build. The e2e builds also contain a draft fixture article (NEXT_PUBLIC_E2E_DRAFT_FIXTURE=1),
 // which must never show up anywhere because SHOW_DRAFTS is off here.
@@ -130,7 +131,7 @@ test.describe("the published article", () => {
 
   for (const scheme of ["light", "dark"] as const) {
     test.describe(`axe (${scheme})`, () => {
-      test.use({ colorScheme: scheme, contextOptions: { reducedMotion: "reduce" } });
+      test.use({ colorScheme: scheme, ...savedTheme(scheme), contextOptions: { reducedMotion: "reduce" } });
 
       for (const path of [URL_EN, URL_VI, "/en/writing", "/vi/writing"]) {
         test(`${path} has no WCAG A/AA violations`, async ({ page }) => {
@@ -255,7 +256,7 @@ test.describe("the car price article", () => {
 
   for (const scheme of ["light", "dark"] as const) {
     test.describe(`axe (${scheme})`, () => {
-      test.use({ colorScheme: scheme, contextOptions: { reducedMotion: "reduce" } });
+      test.use({ colorScheme: scheme, ...savedTheme(scheme), contextOptions: { reducedMotion: "reduce" } });
 
       for (const width of [1280, 390]) {
         test(`@${width}px has no WCAG A/AA violations`, async ({ page }) => {

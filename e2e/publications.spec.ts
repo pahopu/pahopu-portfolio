@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { savedTheme } from "./theme-choice";
 
 const DOI = "https://doi.org/10.5815/ijitcs.2026.01.07";
 const WRITEUP = "/writing/car-price-prediction-real-listings";
@@ -38,7 +39,7 @@ for (const locale of ["en", "vi"]) {
 
     for (const scheme of ["light", "dark"] as const) {
       test.describe(scheme, () => {
-        test.use({ colorScheme: scheme, contextOptions: { reducedMotion: "reduce" } });
+        test.use({ colorScheme: scheme, ...savedTheme(scheme), contextOptions: { reducedMotion: "reduce" } });
 
         test(`${url} publication has no WCAG A/AA violations (${scheme})`, async ({ page }) => {
           await page.goto(url);

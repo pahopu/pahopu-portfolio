@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { carPricePredictionRealListings as PAPER } from "../src/content/writing/car-price-prediction-real-listings";
 import { screenReaderTestingWebview as REAL } from "../src/content/writing/screen-reader-testing-webview";
+import { savedTheme } from "./theme-choice";
 
 // Normal build: the e2e builds also hold a draft fixture article, which must never reach the home page.
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
@@ -85,7 +86,7 @@ test.describe("home Writing teaser", () => {
 
   for (const scheme of ["light", "dark"] as const) {
     test.describe(`axe (${scheme})`, () => {
-      test.use({ colorScheme: scheme, contextOptions: { reducedMotion: "reduce" } });
+      test.use({ colorScheme: scheme, ...savedTheme(scheme), contextOptions: { reducedMotion: "reduce" } });
 
       for (const { locale } of LOCALES) {
         for (const width of [1440, 390]) {

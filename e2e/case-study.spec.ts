@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { savedTheme } from "./theme-choice";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 const IDS = ["erp", "carelink", "uv-portal", "uni-voice", "image-lens", "mario"];
@@ -613,7 +614,7 @@ for (const scheme of ["light", "dark"] as const) {
   for (const locale of ["en", "vi"] as const) {
     for (const [width, height] of [[1440, 900], [390, 844]]) {
       test.describe(`axe: open case study (${scheme}, ${locale}, ${width}px)`, () => {
-        test.use({ colorScheme: scheme, viewport: { width, height }, contextOptions: { reducedMotion: "reduce" } });
+        test.use({ colorScheme: scheme, ...savedTheme(scheme), viewport: { width, height }, contextOptions: { reducedMotion: "reduce" } });
 
         for (const [id, tab] of AXE_TABS) {
           test(`no WCAG A/AA violations on the overview (diagram included) and a module tab: ${id}`, async ({ page }) => {
