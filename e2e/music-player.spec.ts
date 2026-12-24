@@ -185,3 +185,74 @@ test.describe("Spotify embed loading state", () => {
     });
   });
 });
+
+test.describe("Spotify launcher on phones", () => {
+  const NAMES = { en: /pahopu's picks/, vi: /nhạc của pahopu/ };
+
+  /** Every control of the hero and the header that the launcher's rectangle touches. */
+  const covered = (page: Page, name: RegExp) =>
+    page.getByRole("button", { name }).evaluate((launcher) => {
+      const a = launcher.getBoundingClientRect();
+      return [...document.querySelectorAll("#home a, #home button, header a, header button")]
+        .filter((el) => {
+          const b = el.getBoundingClientRect();
+          return b.width && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+        })
+        .map((el) => el.getAttribute("aria-label") ?? el.textContent);
+    });
+
+  for (const locale of ["en", "vi"] as const) {
+    for (const [width, height] of [[320, 568], [360, 640], [360, 740], [390, 844], [639, 800]]) {
+      test(`covers no control on first load, and opens on screen (${locale} ${width}x${height})`, async ({ page }) => {
+        await stubSpotify(page);
+        await page.setViewportSize({ width, height });
+        await page.goto(`/${locale}`);
+        await page.waitForLoadState("networkidle");
+        const launcher = page.getByRole("button", { name: NAMES[locale] });
+        const box = (await launcher.boundingBox())!;
+        expect([box.width, box.height]).toEqual([44, 44]);
+        expect(await covered(page, NAMES[locale])).toEqual([]);
+
+        await launcher.click();
+        const panel = page.getByRole("region", { name: NAMES[locale] });
+        await expect(panel).toBeVisible();
+        await expect(async () => {
+          const open = (await panel.boundingBox())!;
+          expect(open.x).toBeGreaterThanOrEqual(0);
+          expect(open.x + open.width).toBeLessThanOrEqual(width);
+          expect(open.y).toBeGreaterThanOrEqual(box.y + box.height);
+        }).toPass();
+        await launcher.click();
+        await expect(panel).toBeHidden();
+      });
+    }
+  }
+
+  test("stays reachable over the contact form, and under an open menu", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/en");
+    const launcher = page.getByRole("button", { name: NAMES.en });
+    await page.locator("#contact form").scrollIntoViewIfNeeded();
+    await expect(launcher).toBeInViewport();
+    await expect(launcher.locator("..")).toHaveCSS("opacity", "1");
+
+    // held before the menu opens: the sheet hides the rest of the page from role queries
+    const element = (await launcher.elementHandle())!;
+    await page.getByRole("button", { name: "Open menu" }).click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    const onTop = await element.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+    });
+    expect(onTop).toBe(false);
+  });
+
+  test("desktop keeps the labelled pill in the bottom-right corner", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/en");
+    const launcher = page.getByRole("button", { name: NAMES.en });
+    await expect(launcher.getByText("pahopu's picks")).toBeVisible();
+    const box = (await launcher.boundingBox())!;
+    expect([Math.round(1280 - box.x - box.width), Math.round(800 - box.y - box.height), box.height]).toEqual([24, 24, 36]);
+  });
+});

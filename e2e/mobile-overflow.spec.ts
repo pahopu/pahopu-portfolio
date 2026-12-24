@@ -45,6 +45,8 @@ for (const locale of ["en", "vi"]) {
       });
 
       test("the Spotify pill steps aside while the contact form is on screen", async ({ page }) => {
+        // only the floating pill (640px up) can cover a field; phones dock the launcher in the header
+        await page.setViewportSize({ width: 700, height: 844 });
         await settle(page, locale);
         const pill = page.getByRole("button", { name: /pahopu's picks|nhạc của pahopu/ });
         await page.evaluate(() => window.scrollTo(0, 0));

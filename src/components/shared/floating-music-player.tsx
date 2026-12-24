@@ -1,9 +1,10 @@
 "use client";
 
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { getEmbedUrl, getTrack, getTrackUrl, type ThemeKey } from "@/lib/spotify";
 import { cn } from "@/lib/utils";
 import { type PanInfo, animate, motion, useDragControls, useMotionValue } from "framer-motion";
-import { ExternalLink, Loader2, X } from "lucide-react";
+import { ExternalLink, Loader2, Music, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
@@ -21,6 +22,12 @@ const CORNER_CLASS: Record<Corner, string> = {
   tr: "top-20 right-6 flex-col items-end",
   tl: "top-20 left-6 flex-col items-start",
 };
+
+/* Phones have no free corner over the hero, so there the launcher is a round button docked in the header,
+   left of the theme toggle and menu (above the header, under the menu sheet, which comes later in the DOM).
+   The panel hangs below it, shifted back to the screen's right margin. */
+const PHONE_QUERY = "(max-width: 639px)";
+const PHONE_CLASS = "top-2.5 right-[120px] z-50";
 
 /* Lightweight Spotify embed launcher. Nothing third-party is requested until the first click;
    after that the iframe stays mounted (hidden when collapsed) so a playing track keeps playing. */
@@ -48,16 +55,17 @@ export const FloatingMusicPlayer = () => {
   const dragX = useMotionValue(0);
   const dragY = useMotionValue(0);
   const controls = useDragControls();
+  const isPhone = useMediaQuery(PHONE_QUERY);
 
   const close = useCallback(() => setIsExpanded(false), []);
 
-  // On small screens the docked pill would sit on top of the contact fields (the form is as wide as the
+  // On narrow screens the floating pill would sit on top of the contact fields (the form is as wide as the
   // screen), so it steps aside while the form is on screen. Still reachable: it returns on focus.
   const [overForm, setOverForm] = useState(false);
   useEffect(() => {
     const form = document.querySelector("#contact form");
     if (!form || typeof IntersectionObserver === "undefined") return;
-    const small = window.matchMedia("(max-width: 767px)");
+    const small = window.matchMedia("(min-width: 640px) and (max-width: 767px)");
     let visible = false;
     const sync = () => setOverForm(visible && small.matches);
     const observer = new IntersectionObserver(([entry]) => {
@@ -131,7 +139,7 @@ export const FloatingMusicPlayer = () => {
   return (
     <motion.div
       ref={containerRef}
-      drag
+      drag={!isPhone}
       dragMomentum={false}
       dragElastic={0.05}
       dragControls={controls}
@@ -141,8 +149,8 @@ export const FloatingMusicPlayer = () => {
       onDragEnd={handleDragEnd}
       data-over-form={overForm && !isExpanded ? "" : undefined}
       className={cn(
-        "fixed z-40 flex gap-2.5 transition-opacity duration-200",
-        CORNER_CLASS[corner],
+        "fixed flex gap-2.5 transition-opacity duration-200",
+        isPhone ? PHONE_CLASS : ["z-40", CORNER_CLASS[corner]],
         overForm && !isExpanded && "pointer-events-none opacity-0 focus-within:pointer-events-auto focus-within:opacity-100"
       )}
     >
@@ -150,15 +158,18 @@ export const FloatingMusicPlayer = () => {
       <motion.button
         ref={pillRef}
         type="button"
-        onPointerDown={(e) => controls.start(e)}
+        onPointerDown={(e) => { if (!isPhone) controls.start(e); }}
         onClick={togglePanel}
         whileHover={{ scale: 1.03 }}
         whileTap={{ scale: 0.97 }}
         aria-expanded={isExpanded}
         aria-controls={panelId}
-        style={{ touchAction: "none" }}
+        style={{ touchAction: isPhone ? "manipulation" : "none" }}
         className={cn(
-          "select-none flex items-center gap-2 pl-3 pr-3 h-9 max-md:h-11 rounded-full min-w-0 cursor-grab active:cursor-grabbing",
+          "select-none flex items-center rounded-full",
+          isPhone
+            ? "size-11 justify-center cursor-pointer"
+            : "gap-2 pl-3 pr-3 h-9 max-md:h-11 min-w-0 cursor-grab active:cursor-grabbing",
           "bg-card/95 backdrop-blur-xl border shadow-lg transition-all duration-300",
           "outline-none focus-visible:ring-ring/50 focus-visible:ring-[3px]",
           isExpanded
@@ -166,22 +177,23 @@ export const FloatingMusicPlayer = () => {
             : "border-border/60 shadow-black/5 hover:border-primary/25"
         )}
       >
-        <span className={cn("w-2 h-2 rounded-full shrink-0", isExpanded ? "bg-primary" : "bg-muted-foreground/35")} />
-        <span className="text-xs font-medium text-foreground/75 whitespace-nowrap max-w-[110px] truncate">
+        {!isPhone && <span className={cn("w-2 h-2 rounded-full shrink-0", isExpanded ? "bg-primary" : "bg-muted-foreground/35")} />}
+        <span className={isPhone ? "sr-only" : "text-xs font-medium text-foreground/75 whitespace-nowrap max-w-[110px] truncate"}>
           {t("picks")}
         </span>
-        {/* Our own drawn badge (no album art): the navbar star, in the active theme's colours */}
+        {/* Our own drawn badge (no album art): the navbar star, in the active theme's colours. Alone in the
+            header a second star would read as the logo, so phones get a music note. */}
         <span
           className="w-5 h-5 rounded-full shrink-0 flex items-center justify-center"
           style={{ backgroundColor: "var(--logo-bg)", color: "var(--logo-fg)" }}
           aria-hidden
         >
-          <svg viewBox="0 0 24 24" width="11" height="11">
+          {isPhone ? <Music size={11} strokeWidth={3} /> : <svg viewBox="0 0 24 24" width="11" height="11">
             <path
               d="M12 2L14.39 8.26L21 9.27L16.5 13.97L17.78 21L12 17.77L6.22 21L7.5 13.97L3 9.27L9.61 8.26Z"
               fill="currentColor" stroke="currentColor" strokeWidth="3" strokeLinejoin="round"
             />
-          </svg>
+          </svg>}
         </span>
       </motion.button>
 
@@ -191,7 +203,7 @@ export const FloatingMusicPlayer = () => {
           data-player-panel
           hidden={!isExpanded}
           aria-label={t("panel_label")}
-          className="w-[min(20rem,calc(100vw-3rem))] rounded-3xl bg-card/98 backdrop-blur-xl border border-border/50 shadow-2xl shadow-black/10 overflow-hidden cursor-default animate-in fade-in-0 zoom-in-95 duration-200"
+          className="max-sm:absolute max-sm:top-full max-sm:-right-24 max-sm:mt-4 w-[min(20rem,calc(100vw-3rem))] rounded-3xl bg-card/98 backdrop-blur-xl border border-border/50 shadow-2xl shadow-black/10 overflow-hidden cursor-default animate-in fade-in-0 zoom-in-95 duration-200"
         >
           <div className="flex items-center justify-between px-4 pt-3 pb-1">
             <span className="text-xs font-bold uppercase tracking-widest text-primary-ink">♪ {track.ep}</span>
