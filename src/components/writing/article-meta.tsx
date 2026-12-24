@@ -12,7 +12,7 @@ export async function ArticleMeta({ article, locale }: { article: Article; local
       <span aria-hidden>·</span>
       <span>{t("read_time", { minutes: readingTimeMinutes(article) })}</span>
       <span aria-hidden>·</span>
-      <span>{t("language_en")}</span>
+      <span>{t(article.language === "vi" ? "language_vi" : "language_en")}</span>
     </p>
   );
 }

@@ -216,6 +216,7 @@
     "draft_note": "Draft preview. This article is not published and is hidden from the live site.",
     "read_time": "{minutes} min read",
     "language_en": "English",
+    "language_vi": "Vietnamese",
     "english_only_note": "This article is written in English.",
     "back": "Back to Writing",
     "toc": "On this page",
@@ -227,7 +228,8 @@
     "intro": "Notes on accessibility, front-end work and a research paper.",
     "read": "Read the article",
     "all": "All writing",
-    "language_chip": "English"
+    "language_chip": "English",
+    "language_chip_vi": "Vietnamese"
   },
   "publications": {
     "label": "Publication",

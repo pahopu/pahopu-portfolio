@@ -1,7 +1,7 @@
 import { Reveal } from "@/components/shared/reveal";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { previewArticles, readingTimeMinutes, type Article } from "@/content/writing";
+import { localizeArticle, previewArticles, readingTimeMinutes, type Article } from "@/content/writing";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { ArrowRight, PenLine } from "lucide-react";
@@ -30,7 +30,7 @@ const ArticleCard = ({ article }: { article: Article }) => {
         <span aria-hidden>·</span>
         <span>{readTime("read_time", { minutes: readingTimeMinutes(article) })}</span>
         <Badge variant="outline" className="ml-1 border-primary/20 bg-primary/5 px-2 text-muted-foreground">
-          {t("language_chip")}
+          {t(article.language === "vi" ? "language_chip_vi" : "language_chip")}
         </Badge>
       </p>
       <h3 lang={article.language} className="text-base font-bold leading-snug [font-kerning:none] md:text-lg">
@@ -59,6 +59,7 @@ const ArticleCard = ({ article }: { article: Article }) => {
 /** Home teaser for the Writing section. Renders nothing until at least one article is published. */
 export const WritingPreview = ({ articles = previewArticles() }: { articles?: Article[] }) => {
   const t = useTranslations("writing_preview");
+  const locale = useLocale();
   if (articles.length === 0) return null;
 
   return (
@@ -84,7 +85,7 @@ export const WritingPreview = ({ articles = previewArticles() }: { articles?: Ar
               {articles.map((article, index) => (
                 <li key={article.slug}>
                   <Reveal delay={index * 0.12}>
-                    <ArticleCard article={article} />
+                    <ArticleCard article={localizeArticle(article, locale)} />
                   </Reveal>
                 </li>
               ))}

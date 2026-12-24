@@ -10,16 +10,21 @@ export type Block =
   /** Horizontal bars around zero; `text` is the value as printed. */
   | { type: "chart"; caption: string; note: string; data: { label: string; value: number; text: string; highlight?: true }[] };
 
+/** The parts of an article that are translated. */
+export type ArticleText = { title: string; description: string; blocks: Block[] };
+
 export type Article = {
   slug: string;
   title: string;
   description: string;
   /** ISO date (YYYY-MM-DD). */
   date: string;
-  language: "en";
+  language: "en" | "vi";
   /** Drafts are hidden everywhere in production. Flip to true to publish. */
   published: boolean;
   blocks: Block[];
+  /** Vietnamese version, shown on /vi. Without it, /vi shows the English text and says so. */
+  vi?: ArticleText;
 };
 
 export const b = (text: string): Run => ({ text, bold: true });

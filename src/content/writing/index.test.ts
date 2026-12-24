@@ -7,6 +7,7 @@ import {
   findVisibleArticle,
   hasPublishedArticles,
   headingId,
+  localizeArticle,
   publishedSlugs,
   readingTimeMinutes,
   visibleArticles,
@@ -91,6 +92,34 @@ describe("shipped articles", () => {
   });
 });
 
+describe("localizeArticle", () => {
+  const translated = make({
+    vi: { title: "Bài", description: "Mô tả", blocks: [{ type: "paragraph", content: ["chào"] }] },
+  });
+
+  it("swaps in the Vietnamese text on /vi and marks it as Vietnamese", () => {
+    expect(localizeArticle(translated, "vi")).toMatchObject({ title: "Bài", description: "Mô tả", language: "vi", slug: "a" });
+    expect(localizeArticle(translated, "vi").blocks).toBe(translated.vi!.blocks);
+  });
+
+  it("keeps the English article on /en, and on /vi when there is no translation", () => {
+    expect(localizeArticle(translated, "en")).toBe(translated);
+    const untranslated = make({});
+    expect(localizeArticle(untranslated, "vi")).toBe(untranslated);
+  });
+
+  it("both published articles are translated, with the same structure as the English text", () => {
+    const published = ARTICLES.filter((a) => a.published);
+    expect(published.filter((a) => a.vi)).toHaveLength(2);
+    for (const article of published) {
+      const local = localizeArticle(article, "vi");
+      expect(local.blocks.map((b) => b.type)).toEqual(article.blocks.map((b) => b.type));
+      const ids = local.blocks.flatMap((b) => (b.type === "heading" ? [headingId(b.text)] : []));
+      expect(new Set(ids).size).toBe(ids.length);
+    }
+  });
+});
+
 describe("readingTimeMinutes", () => {
   it("rounds up at 200 words per minute and never returns less than one", () => {
     const words = (n: number) => Array.from({ length: n }, () => "w").join(" ");
@@ -115,5 +144,6 @@ describe("headingId", () => {
   it("makes stable url-safe ids", () => {
     expect(headingId("1. Shrink the checklist, and write down why")).toBe("1-shrink-the-checklist-and-write-down-why");
     expect(headingId("Very long text: 25,000 characters")).toBe("very-long-text-25-000-characters");
+    expect(headingId("Hai nền tảng đặt focus khác nhau")).toBe("hai-nen-tang-dat-focus-khac-nhau");
   });
 });

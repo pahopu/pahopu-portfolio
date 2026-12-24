@@ -87,4 +87,14 @@ describe("WritingPreview", () => {
     expect(screen.getByRole("link", { name: /Đọc bài viết/ })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Tất cả bài viết/ })).toBeInTheDocument();
   });
+
+  it("shows a translated article in Vietnamese on /vi, with no 'in English' chip", () => {
+    renderBlock([make({ vi: { title: "Tiêu đề", description: "Mô tả.", blocks: [] } })], "vi");
+    const card = screen.getByTestId("writing-preview-card");
+    expect(within(card).getByRole("heading", { level: 3 })).toHaveTextContent("Tiêu đề");
+    expect(within(card).getByRole("heading", { level: 3 })).toHaveAttribute("lang", "vi");
+    expect(within(card).getByText("Mô tả.")).toHaveAttribute("lang", "vi");
+    expect(within(card).getByText("Tiếng Việt")).toBeInTheDocument();
+    expect(screen.queryByText("Bài viết bằng tiếng Anh")).toBeNull();
+  });
 });

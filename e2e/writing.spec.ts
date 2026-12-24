@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { carPricePredictionRealListings as PAPER } from "../src/content/writing/car-price-prediction-real-listings";
 import { screenReaderTestingWebview as REAL } from "../src/content/writing/screen-reader-testing-webview";
+import { localizeArticle } from "../src/content/writing";
 import { savedTheme } from "./theme-choice";
 
 // Normal build. The e2e builds also contain a draft fixture article (NEXT_PUBLIC_E2E_DRAFT_FIXTURE=1),
@@ -86,15 +87,74 @@ test.describe("the published article", () => {
     await expect(page.locator('meta[property="og:image"]').first()).toHaveAttribute("content", /opengraph-image/);
   });
 
-  test("the Vietnamese article keeps the English body and says so", async ({ page }) => {
-    const res = await page.goto(URL_VI);
-    expect(res?.status()).toBe(200);
-    await expect(page.locator("html")).toHaveAttribute("lang", "vi");
-    await expect(page.getByText("Bài viết này được viết bằng tiếng Anh.")).toBeVisible();
-    await expect(page.locator("#article-body")).toHaveAttribute("lang", "en");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveAttribute("lang", "en");
-    await expect(page.getByRole("link", { name: "Quay lại Bài viết" })).toHaveAttribute("href", "/vi/writing");
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SITE}${URL_VI}`);
+  for (const original of [REAL, PAPER]) {
+    test(`/vi/writing/${original.slug} is Vietnamese throughout`, async ({ page, request }) => {
+      const article = localizeArticle(original, "vi");
+      const url = `${SITE}/vi/writing/${original.slug}`;
+      const res = await page.goto(`/vi/writing/${original.slug}`);
+      expect(res?.status()).toBe(200);
+      await expect(page.locator("html")).toHaveAttribute("lang", "vi");
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(article.title);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveAttribute("lang", "vi");
+      await expect(page.locator("#article-body")).toHaveAttribute("lang", "vi");
+      await expect(page.locator("article")).not.toContainText(/tiếng Anh\./);
+      await expect(page.locator("article header")).toContainText("Tiếng Việt");
+
+      const headings = article.blocks.flatMap((b) => (b.type === "heading" ? [b.text] : []));
+      await expect(page.locator("#article-body h2")).toHaveText(headings);
+      const toc = page.getByRole("navigation", { name: "Trong bài viết" }).getByRole("link");
+      await expect(toc).toHaveText(headings);
+      // every contents link has its target
+      for (const href of await toc.evaluateAll((els) => els.map((el) => el.getAttribute("href")!))) {
+        await expect(page.locator(`[id="${href.slice(1)}"]`)).toHaveCount(1);
+      }
+
+      await expect(page).toHaveTitle(new RegExp(article.title.slice(0, 30)));
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", article.description);
+      for (const meta of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+        await expect(page.locator(meta)).toHaveAttribute("content", article.title);
+      }
+      await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", article.description);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", url);
+      await expect(page.locator('link[rel="alternate"][hreflang="vi"]')).toHaveAttribute("href", url);
+
+      const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+      expect(blocks.map((b) => JSON.parse(b)).find((d) => d["@type"] === "Article")).toMatchObject({
+        headline: article.title,
+        description: article.description,
+        inLanguage: "vi",
+        url,
+      });
+      expect(await (await request.get("/sitemap.xml")).text()).toContain(`<loc>${url}</loc>`);
+      await expect(page.getByRole("link", { name: "Quay lại Bài viết" })).toHaveAttribute("href", "/vi/writing");
+    });
+
+    for (const scheme of ["light", "dark"] as const) {
+      test.describe(`/vi ${original.slug} at 390px (${scheme})`, () => {
+        test.use({ colorScheme: scheme, ...savedTheme(scheme), contextOptions: { reducedMotion: "reduce" } });
+        test("does not scroll sideways and passes axe", async ({ page }) => {
+          await page.setViewportSize({ width: 390, height: 844 });
+          await page.goto(`/vi/writing/${original.slug}`);
+          expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+          await audit(page);
+        });
+      });
+    }
+  }
+
+  test("the list on /vi shows Vietnamese titles and summaries", async ({ page }) => {
+    await page.goto("/vi/writing");
+    const shown = [PAPER, REAL].map((a) => localizeArticle(a, "vi"));
+    await expect(page.getByRole("listitem").getByRole("heading", { level: 2 })).toHaveText(shown.map((a) => a.title));
+    for (const a of shown) await expect(page.getByText(a.description)).toHaveAttribute("lang", "vi");
+    await expect(page.locator("main")).not.toContainText("(tiếng Anh)");
+  });
+
+  test("the Vietnamese R² chart uses decimal commas", async ({ page }) => {
+    await page.goto(`/vi/writing/${PAPER.slug}`);
+    const chart = page.getByRole("figure", { name: /Vẽ lại từ Bảng 2/ });
+    await expect(chart.getByRole("listitem")).toHaveText([/0,776/, /0,698/, /0,594/, /0,339/, /0,011/, /-0,041/]);
+    await expect(chart).toContainText("Không vẽ: Linear Regression");
   });
 
   test("Article JSON-LD is valid and the sitemap lists both locales", async ({ page, request }) => {

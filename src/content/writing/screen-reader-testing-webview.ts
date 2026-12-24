@@ -1,4 +1,5 @@
 import { b, c, i, type Article } from "./types";
+import { screenReaderTestingWebviewVi } from "./screen-reader-testing-webview.vi";
 
 export const screenReaderTestingWebview: Article = {
   slug: "screen-reader-testing-webview",
@@ -8,6 +9,7 @@ export const screenReaderTestingWebview: Article = {
   date: "2026-12-21",
   language: "en",
   published: true,
+  vi: screenReaderTestingWebviewVi,
   blocks: [
     {
       type: "paragraph",

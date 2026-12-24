@@ -1,4 +1,5 @@
 import { b, type Article } from "./types";
+import { carPricePredictionRealListingsVi } from "./car-price-prediction-real-listings.vi";
 
 export const carPricePredictionRealListings: Article = {
   slug: "car-price-prediction-real-listings",
@@ -8,6 +9,7 @@ export const carPricePredictionRealListings: Article = {
   date: "2026-12-22",
   language: "en",
   published: true,
+  vi: carPricePredictionRealListingsVi,
   blocks: [
     { type: "paragraph", content: ["Early this year a paper I co-authored was published: \"Car Price Analysis Using Data Collected from an Online Sales Platform\" (International Journal of Information Technology and Computer Science, 2026, DOI 10.5815/ijitcs.2026.01.07, open access). I am the second author. My part was supporting the data crawling, choosing and tuning the models, and drawing the evaluation charts."] },
     { type: "paragraph", content: ["This post is the short, plain version: what we did, what the numbers say, and what I would not over-claim."] },

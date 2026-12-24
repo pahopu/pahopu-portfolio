@@ -3,7 +3,7 @@ import { ArticleMeta } from "@/components/writing/article-meta";
 import { DraftBadge } from "@/components/writing/draft-badge";
 import { TableOfContents } from "@/components/writing/table-of-contents";
 import { Footer } from "@/components/shared/footer";
-import { findVisibleArticle, ARTICLES, draftsAllowed, showWritingInNav, visibleNow } from "@/content/writing";
+import { findVisibleArticle, localizeArticle, ARTICLES, draftsAllowed, showWritingInNav, visibleNow } from "@/content/writing";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { buildArticleJsonLd, SITE_URL, serializeJsonLd } from "@/lib/structured-data";
@@ -14,7 +14,10 @@ import { notFound } from "next/navigation";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
-const resolve = (slug: string) => findVisibleArticle(ARTICLES, slug, draftsAllowed());
+const resolve = (slug: string, locale: string) => {
+  const article = findVisibleArticle(ARTICLES, slug, draftsAllowed());
+  return article && localizeArticle(article, locale);
+};
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) => visibleNow().map((a) => ({ locale, slug: a.slug })));
@@ -22,7 +25,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
-  const article = resolve(slug);
+  const article = resolve(slug, locale);
   if (!article) return {};
   const seo = await getTranslations({ locale, namespace: "seo" });
   const url = `${SITE_URL}/${locale}/writing/${article.slug}`;
@@ -53,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ArticlePage({ params }: Props) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const article = resolve(slug);
+  const article = resolve(slug, locale);
   if (!article) notFound();
 
   const t = await getTranslations({ locale, namespace: "writing" });
@@ -102,7 +105,6 @@ export default async function ArticlePage({ params }: Props) {
 
             <TableOfContents article={article} locale={locale} />
 
-            {/* The text itself is English whatever the site language */}
             <div id="article-body" lang={article.language} className="scroll-mt-24 text-[1.0625rem] leading-[1.7]">
               <ArticleBody blocks={article.blocks} id={article.slug} />
             </div>

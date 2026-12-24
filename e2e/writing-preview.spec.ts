@@ -2,13 +2,14 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { carPricePredictionRealListings as PAPER } from "../src/content/writing/car-price-prediction-real-listings";
 import { screenReaderTestingWebview as REAL } from "../src/content/writing/screen-reader-testing-webview";
+import { localizeArticle } from "../src/content/writing";
 import { savedTheme } from "./theme-choice";
 
 // Normal build: the e2e builds also hold a draft fixture article, which must never reach the home page.
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 const LOCALES = [
   { locale: "en", label: "Writing", read: "Read the article", all: "All writing", chip: "English" },
-  { locale: "vi", label: "Bài viết", read: "Đọc bài viết", all: "Tất cả bài viết", chip: "Bài viết bằng tiếng Anh" },
+  { locale: "vi", label: "Bài viết", read: "Đọc bài viết", all: "Tất cả bài viết", chip: "Tiếng Việt" },
 ] as const;
 
 async function load(page: Page, path: string) {
@@ -35,8 +36,9 @@ test.describe("home Writing teaser", () => {
       const cards = block.getByTestId("writing-preview-card");
       await expect(cards).toHaveCount(2); // the draft fixture and any other draft stay out
       // newest first
-      await expect(cards.getByRole("heading", { level: 3 })).toHaveText([PAPER.title, REAL.title]);
-      for (const [index, article] of [PAPER, REAL].entries()) {
+      const shown = [PAPER, REAL].map((a) => localizeArticle(a, locale));
+      await expect(cards.getByRole("heading", { level: 3 })).toHaveText(shown.map((a) => a.title));
+      for (const [index, article] of shown.entries()) {
         const card = cards.nth(index);
         await expect(card.getByText(chip, { exact: true })).toBeVisible();
         await expect(card.locator("time")).toHaveAttribute("datetime", article.date);
@@ -51,7 +53,7 @@ test.describe("home Writing teaser", () => {
 
     test(`/${locale} the whole card opens the article`, async ({ page }) => {
       await load(page, `/${locale}`);
-      const card = page.locator("#writing-preview").getByTestId("writing-preview-card").filter({ hasText: REAL.title });
+      const card = page.locator("#writing-preview").getByTestId("writing-preview-card").filter({ hasText: localizeArticle(REAL, locale).title });
       await card.scrollIntoViewIfNeeded();
       // click the description by coordinates: the link's overlay sits on top, so a locator click is "intercepted"
       const box = (await card.locator("p").last().boundingBox())!;
@@ -72,7 +74,7 @@ test.describe("home Writing teaser", () => {
 
     test(`/${locale} the card shows a focus ring when tabbed to`, async ({ page }) => {
       await load(page, `/${locale}`);
-      const link = page.locator("#writing-preview").getByTestId("writing-preview-card").filter({ hasText: REAL.title }).getByRole("link");
+      const link = page.locator("#writing-preview").getByTestId("writing-preview-card").filter({ hasText: localizeArticle(REAL, locale).title }).getByRole("link");
       await link.focus();
       await page.keyboard.press("Shift+Tab");
       await page.keyboard.press("Tab");

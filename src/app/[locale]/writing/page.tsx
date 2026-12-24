@@ -4,7 +4,7 @@ import { ArticleMeta } from "@/components/writing/article-meta";
 import { DraftBadge } from "@/components/writing/draft-badge";
 import { Footer } from "@/components/shared/footer";
 import { Reveal } from "@/components/shared/reveal";
-import { publishedSlugs, showWritingInNav, visibleNow } from "@/content/writing";
+import { localizeArticle, publishedSlugs, showWritingInNav, visibleNow } from "@/content/writing";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/structured-data";
@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function WritingPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const articles = visibleNow();
+  const articles = visibleNow().map((a) => localizeArticle(a, locale));
   // Nothing public and no draft preview: the page does not exist
   if (articles.length === 0) notFound();
 

@@ -598,7 +598,7 @@ test.describe("case study dialog (Vietnamese)", () => {
     const water = await openCaseStudy(page, "vi", "uv-portal");
     await expect(water.getByRole("heading", { level: 3, name: "Điều mình sẽ làm khác đi" })).toBeVisible();
     await expect(water.getByTestId("case-study-info")).toContainText("Phụ trách front-end (PIC), kiểm thử screen reader");
-    await expect(water.getByRole("link", { name: "Đọc bài viết (bằng tiếng Anh)" })).toHaveAttribute(
+    await expect(water.getByRole("link", { name: "Đọc bài viết", exact: true })).toHaveAttribute(
       "href",
       "/vi/writing/screen-reader-testing-webview",
     );

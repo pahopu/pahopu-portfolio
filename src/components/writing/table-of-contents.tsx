@@ -9,7 +9,7 @@ export async function TableOfContents({ article, locale }: { article: Article; l
   return (
     <nav aria-label={t("toc")} className="my-8 rounded-xl border border-border bg-card px-5 py-4">
       <p className="mb-2 text-sm font-bold text-muted-foreground">{t("toc")}</p>
-      {/* The headings are the article's own (English) text */}
+      {/* The headings are the article's own text */}
       <ol lang={article.language} className="space-y-1.5">
         {sections.map((text) => (
           <li key={text}>

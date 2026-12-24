@@ -91,7 +91,7 @@
     "dialog_solution": "Giải pháp kỹ thuật",
     "dialog_impact": "Tác động chính",
     "dialog_lessons": "Điều mình sẽ làm khác đi",
-    "read_writeup": "Đọc bài viết (bằng tiếng Anh)",
+    "read_writeup": "Đọc bài viết",
     "dialog_context": "Bối cảnh",
     "dialog_did": "Mình đã làm",
     "dialog_result": "Kết quả",
@@ -731,6 +731,7 @@
     "draft_note": "Bản xem trước. Bài viết này chưa được đăng và không hiển thị trên trang chính thức.",
     "read_time": "{minutes} phút đọc",
     "language_en": "Tiếng Anh",
+    "language_vi": "Tiếng Việt",
     "english_only_note": "Bài viết này được viết bằng tiếng Anh.",
     "back": "Quay lại Bài viết",
     "toc": "Trong bài viết",
@@ -742,14 +743,15 @@
     "intro": "Ghi chép về khả năng tiếp cận, công việc front-end và một bài nghiên cứu.",
     "read": "Đọc bài viết",
     "all": "Tất cả bài viết",
-    "language_chip": "Bài viết bằng tiếng Anh"
+    "language_chip": "Bài viết bằng tiếng Anh",
+    "language_chip_vi": "Tiếng Việt"
   },
   "publications": {
     "label": "Công bố khoa học",
     "heading": "Công bố khoa học",
     "external": "Liên kết ngoài",
     "new_tab": "(mở trong tab mới)",
-    "writeup": "Bài giải thích dễ hiểu (tiếng Anh)",
+    "writeup": "Bài giải thích dễ hiểu",
     "venue_short": "{journal} (được Scopus lập chỉ mục), tập {volume}, số {issue}, tr. {pages}, {year}",
     "venue_full": "{journal} ({short}, được Scopus lập chỉ mục), {publisher}, tập {volume}, số {issue}, tr. {pages}",
     "contribution": "Đồng tác giả: thu thập dữ liệu, chọn và tinh chỉnh mô hình, biểu đồ đánh giá."

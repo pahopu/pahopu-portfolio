@@ -19,8 +19,8 @@ for (const locale of ["en", "vi"]) {
       await page.goto(url);
       const links = page.locator(selector).getByRole("link");
       await expect(links).toHaveCount(2);
-      const writeup = locale === "en" ? "Plain-language write-up" : "Bài giải thích dễ hiểu (tiếng Anh)";
-      await expect(page.locator(selector).getByRole("link", { name: writeup })).toHaveAttribute("href", `/${locale}${WRITEUP}`);
+      const writeup = locale === "en" ? "Plain-language write-up" : "Bài giải thích dễ hiểu";
+      await expect(page.locator(selector).getByRole("link", { name: writeup, exact: true })).toHaveAttribute("href", `/${locale}${WRITEUP}`);
       const link = page.locator(selector).locator(`a[href="${DOI}"]`);
       await expect(link).toHaveAttribute("target", "_blank");
       await expect(link).toHaveAttribute("rel", "noopener noreferrer");

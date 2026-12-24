@@ -147,7 +147,7 @@ Articles are typed data, not MDX: one file per article in `src/content/writing/`
 
 **Preview a draft** — drafts are visible, with a *Draft* badge and `noindex`, in `pnpm dev`, or in a build made with `NEXT_PUBLIC_SHOW_DRAFTS=1` (for example `NEXT_PUBLIC_SHOW_DRAFTS=1 pnpm build && pnpm start`). The flag is inlined at build time, so never set it on the production deployment. A draft never changes the nav link, sitemap or JSON-LD, even in preview.
 
-**Adding an article** — copy `screen-reader-testing-webview.ts`, change the slug/title/description/date/blocks, and add it to `ARTICLES`. Start with `published: false` and flip it when ready.
+**Adding an article** — copy `screen-reader-testing-webview.ts`, change the slug/title/description/date/blocks, and add it to `ARTICLES`. Add a `vi` text (see `*.vi.ts`) to show Vietnamese on /vi. Start with `published: false` and flip it when ready.
 
 **Tests** — gating is unit-tested with fixtures (`src/content/writing/index.test.ts`, `src/lib/sitemap-entries.test.ts`) and end to end with a draft fixture article that exists only when `NEXT_PUBLIC_E2E_DRAFT_FIXTURE=1` (set by the Playwright config and CI, never in production).
 

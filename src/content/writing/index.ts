@@ -3,7 +3,7 @@ import { e2eDraftFixture } from "./e2e-draft-fixture";
 import { screenReaderTestingWebview } from "./screen-reader-testing-webview";
 import type { Article } from "./types";
 
-export type { Article, Block, Inline, Run } from "./types";
+export type { Article, ArticleText, Block, Inline, Run } from "./types";
 
 /** Every article, published or not. Never render this list directly: go through the helpers below. */
 export const ARTICLES: Article[] = [
@@ -41,6 +41,11 @@ export function hasPublishedArticles(articles: Article[]): boolean {
 
 export function findVisibleArticle(articles: Article[], slug: string, allowDrafts: boolean): Article | undefined {
   return visibleArticles(articles, allowDrafts).find((a) => a.slug === slug);
+}
+
+/** The article as a reader of this locale sees it. */
+export function localizeArticle(article: Article, locale: string): Article {
+  return locale === "vi" && article.vi ? { ...article, ...article.vi, language: "vi" } : article;
 }
 
 const WORDS_PER_MINUTE = 200;
@@ -92,6 +97,7 @@ export function previewArticles(articles: Article[] = ARTICLES, max = WRITING_PR
 export function headingId(text: string): string {
   return text
     .toLowerCase()
+    .replace(/đ/g, "d")
     .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
