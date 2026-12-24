@@ -39,9 +39,11 @@ interface ProjectCardProps {
   project: (typeof PROJECTS)[0];
   index: number;
   placement?: string;
+  /** Mobile "Show more" state of a collapsible card; undefined for cards that always show. Desktop ignores it. */
+  mobile?: "collapsed" | "expanded";
 }
 
-export const ProjectCard = ({ project: sourceProject, index, placement }: ProjectCardProps) => {
+export const ProjectCard = ({ project: sourceProject, index, placement, mobile }: ProjectCardProps) => {
   const project = useLocalizedProject(sourceProject);
   const t = useTranslations("projects");
   const accent = CARD_ACCENTS[index % CARD_ACCENTS.length];
@@ -52,9 +54,14 @@ export const ProjectCard = ({ project: sourceProject, index, placement }: Projec
   const tags = project.tags.slice(0, MAX_TAGS[size]);
   const hiddenTags = project.tags.length - tags.length;
 
+  const revealed = mobile === "expanded";
+
   return (
     <MotionCard
+      id={`project-${project.id}`}
       initial={{ opacity: 0, y: 50 }}
+      // A card revealed by "Show more" must not wait for the scroll reveal to notice it
+      animate={revealed ? { opacity: 1, y: 0 } : undefined}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{
         once: true,
@@ -62,7 +69,7 @@ export const ProjectCard = ({ project: sourceProject, index, placement }: Projec
       }}
       transition={{
         duration: 0.5,
-        delay: index * 0.1,
+        delay: revealed ? 0 : index * 0.1,
         ease: "easeOut",
       }}
       style={{ willChange: "opacity, transform" }}
@@ -72,6 +79,7 @@ export const ProjectCard = ({ project: sourceProject, index, placement }: Projec
         "relative flex flex-col h-full overflow-hidden p-0 gap-0 transition-all duration-300 border bg-card hover:shadow-lg",
         accent,
         placement,
+        mobile === "collapsed" && "max-md:hidden",
         project.featured ? "lg:grid lg:grid-cols-2 lg:gap-0" : ""
       )}
     >

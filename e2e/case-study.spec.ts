@@ -26,6 +26,8 @@ async function animationsFinished(el: Locator) {
 
 async function openCaseStudy(page: Page, locale: Locale, id: string) {
   const card = page.locator(`[data-testid="project-card"][data-project-id="${id}"]`);
+  // below md the academic cards sit behind "Show more"
+  if (!(await card.isVisible())) await page.getByTestId("projects-more").click();
   await card.scrollIntoViewIfNeeded();
   await card.getByRole("button", { name: OPEN_LABEL[locale] }).click();
   const dialog = page.getByRole("dialog");

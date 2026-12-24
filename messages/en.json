@@ -2,13 +2,13 @@
   "seo": {
     "title": "pahopu | Pham Hoang Phuc, Front-End Developer",
     "og_title": "pahopu — Pham Hoang Phuc, Front-End Developer",
-    "description": "Front-End Developer with 2+ years building large-scale ERP systems and healthcare platforms. CS graduate (GPA 9.14). Vue 3 & React specialist.",
-    "og_description": "2+ years building large-scale ERP systems and healthcare platforms. Vue 3 & React specialist with a strong CS foundation.",
-    "twitter_description": "2+ years building ERP systems & healthcare platforms. Vue 3 & React specialist. CS grad (GPA 9.14).",
+    "description": "Front-End Developer with 2+ years building large-scale ERP systems and healthcare platforms. CS graduate (GPA 9.14). Vue 3 specialist.",
+    "og_description": "2+ years building large-scale ERP systems and healthcare platforms. Vue 3 specialist with a strong CS foundation.",
+    "twitter_description": "2+ years building ERP systems & healthcare platforms. Vue 3 specialist. CS grad (GPA 9.14).",
     "og_image_alt": "Pham Hoang Phuc, Front-End Developer — a paper boat under a crescent moon and stars",
     "og_image_name": "Pham Hoang Phuc",
     "og_image_role": "Front-End Developer",
-    "og_image_proof": "Vue 3 / React · ERP, healthcare, accessibility"
+    "og_image_proof": "Vue 3 · ERP, healthcare, accessibility"
   },
   "nav": {
     "about": "About",
@@ -26,9 +26,7 @@
   "hero": {
     "headline": "Hi, I'm Phuc",
     "role": "Front-End Developer",
-    "foundation": "Solid Computer Science Foundation",
-    "tagline": "I build Vue 3 front-ends for ERP and healthcare systems, and I also work in React. I care about accessibility: I have tested a portal for blind users with screen readers.",
-    "proof": "2+ years · Vue 3 / React · ERP, healthcare, accessibility",
+    "tagline": "I build Vue 3 front-ends for ERP and healthcare systems, and use React and Next.js in personal projects like this site. I care about accessibility: I have tested a portal for blind users with screen readers.",
     "cta_contact": "Contact Me",
     "cta_projects": "View Projects",
     "cta_cv": "Download CV",
@@ -40,7 +38,7 @@
     "subheading": "Front-End developer for large business systems, healthcare software and accessibility-first work.",
     "mindset_label": "The Engineer Mindset",
     "bio_1": "I'm a Front-End developer for large business systems. At DVA I built DIVA ERP, and now I build CareLink, a healthcare SaaS.",
-    "bio_2": "I put accessibility first: for Uni-Voice, a portal for blind users, I tested with Android TalkBack and iPhone VoiceOver. I work in Vue 3, TypeScript and React.",
+    "bio_2": "I put accessibility first: for Uni-Voice, a portal for blind users, I tested with Android TalkBack and iPhone VoiceOver. I work in Vue 3 and TypeScript, and use React in personal projects.",
     "edu_label": "Education & Awards",
     "edu_line": "Bachelor of Computer Science — University of Information Technology, 2020–2024 · GPA 9.14 / 10.0",
     "awards_line": "Scholarship for Excellence (top 8% of students, 2020–2023); Certificate of Prize for Student of 5 Merits",
@@ -68,6 +66,8 @@
     }
   },
   "projects": {
+    "show_more": "Show more",
+    "show_less": "Show less",
     "label": "Selected Work",
     "heading": "Featured Projects",
     "subheading": "Selected works demonstrating my expertise in large-scale systems, systems engineering, and applied CS.",

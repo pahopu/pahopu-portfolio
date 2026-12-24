@@ -2,9 +2,12 @@
 
 import { PROJECTS } from "@/constants";
 import { motion } from "framer-motion";
-import { FolderOpen } from "lucide-react";
+import { ChevronDown, FolderOpen } from "lucide-react";
 import { ProjectCard } from "./projects/project-card";
 import { useTranslations } from "next-intl";
+import { cn } from "@/lib/utils";
+import { Fragment, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { SectionDecor } from "@/components/shared/section-decor";
 
 /**
@@ -20,8 +23,13 @@ const getPlacement = (project: (typeof PROJECTS)[number], index: number, total: 
   return `${tabletSpan} lg:col-span-2`.trim();
 };
 
+/** Below md the academic projects sit behind "Show more"; they stay in the server-rendered HTML. */
+const isCollapsible = (project: (typeof PROJECTS)[number]) => "academic" in project && !!project.academic;
+const COLLAPSIBLE = PROJECTS.filter(isCollapsible);
+
 export const Projects = () => {
   const t = useTranslations("projects");
+  const [expanded, setExpanded] = useState(false);
 
   return (
     <section id="projects" className="relative w-full py-8 md:py-20 overflow-hidden">
@@ -55,12 +63,28 @@ export const Projects = () => {
         {/* --- GRID --- */}
         <div className="grid gap-3 md:gap-8 md:grid-cols-2 lg:grid-cols-6" data-testid="projects-grid">
           {PROJECTS.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-              placement={getPlacement(project, index, PROJECTS.length)}
-            />
+            <Fragment key={project.id}>
+              {/* Sits before the cards it reveals, so they follow it in reading and tab order */}
+              {project === COLLAPSIBLE[0] && (
+                <Button
+                  variant="outline"
+                  className="md:hidden rounded-full justify-self-center"
+                  data-testid="projects-more"
+                  aria-expanded={expanded}
+                  aria-controls={COLLAPSIBLE.map((p) => `project-${p.id}`).join(" ")}
+                  onClick={() => setExpanded((open) => !open)}
+                >
+                  {expanded ? t("show_less") : t("show_more")}
+                  <ChevronDown aria-hidden className={cn("h-4 w-4", expanded && "rotate-180")} />
+                </Button>
+              )}
+              <ProjectCard
+                project={project}
+                index={index}
+                placement={getPlacement(project, index, PROJECTS.length)}
+                mobile={isCollapsible(project) ? (expanded ? "expanded" : "collapsed") : undefined}
+              />
+            </Fragment>
           ))}
         </div>
       </div>

@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Pham Hoang Phuc — Front-End Developer",
     short_name: "pahopu",
-    description: "Portfolio of Pham Hoang Phuc, Front-End Developer (Vue 3 & React).",
+    description: "Portfolio of Pham Hoang Phuc, Front-End Developer (Vue 3).",
     start_url: "/",
     display: "browser",
     background_color: "#0e3458",

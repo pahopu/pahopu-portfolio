@@ -2,13 +2,13 @@
   "seo": {
     "title": "pahopu | Phạm Hoàng Phúc, Lập trình viên Front-End",
     "og_title": "pahopu — Phạm Hoàng Phúc, Lập trình viên Front-End",
-    "description": "Lập trình viên Front-End với hơn 2 năm kinh nghiệm xây dựng hệ thống ERP quy mô lớn và nền tảng y tế. Tốt nghiệp CNTT (GPA 9.14). Chuyên Vue 3 & React.",
-    "og_description": "Hơn 2 năm xây dựng hệ thống ERP quy mô lớn và nền tảng y tế. Chuyên Vue 3 & React với nền tảng Khoa học Máy tính vững chắc.",
-    "twitter_description": "Hơn 2 năm xây dựng hệ thống ERP & nền tảng y tế. Chuyên Vue 3 & React. Tốt nghiệp CNTT (GPA 9.14).",
+    "description": "Lập trình viên Front-End với hơn 2 năm kinh nghiệm xây dựng hệ thống ERP quy mô lớn và nền tảng y tế. Tốt nghiệp CNTT (GPA 9.14). Chuyên Vue 3.",
+    "og_description": "Hơn 2 năm xây dựng hệ thống ERP quy mô lớn và nền tảng y tế. Chuyên Vue 3 với nền tảng Khoa học Máy tính vững chắc.",
+    "twitter_description": "Hơn 2 năm xây dựng hệ thống ERP & nền tảng y tế. Chuyên Vue 3. Tốt nghiệp CNTT (GPA 9.14).",
     "og_image_alt": "Phạm Hoàng Phúc, Front-End Developer — chiếc thuyền giấy dưới trăng khuyết và những vì sao",
     "og_image_name": "Phạm Hoàng Phúc",
     "og_image_role": "Front-End Developer",
-    "og_image_proof": "Vue 3 / React · ERP, y tế, khả năng tiếp cận"
+    "og_image_proof": "Vue 3 · ERP, y tế, khả năng tiếp cận"
   },
   "nav": {
     "about": "Giới thiệu",
@@ -26,9 +26,7 @@
   "hero": {
     "headline": "Xin chào, tôi là Phúc",
     "role": "Lập trình viên Front-End",
-    "foundation": "Nền tảng Khoa học Máy tính vững chắc",
-    "tagline": "Tôi xây dựng front-end Vue 3 cho các hệ thống ERP và y tế, và cũng làm việc với React. Tôi quan tâm đến khả năng tiếp cận: tôi đã dùng screen reader để kiểm thử một cổng thông tin cho người khiếm thị.",
-    "proof": "2+ năm · Vue 3 / React · ERP, y tế, khả năng tiếp cận",
+    "tagline": "Tôi xây dựng front-end Vue 3 cho các hệ thống ERP và y tế, còn React và Next.js thì tôi dùng trong dự án cá nhân, như chính trang này. Tôi quan tâm đến khả năng tiếp cận: tôi đã dùng screen reader để kiểm thử một cổng thông tin cho người khiếm thị.",
     "cta_contact": "Liên hệ ngay",
     "cta_projects": "Xem dự án",
     "cta_cv": "Tải CV",
@@ -40,7 +38,7 @@
     "subheading": "Lập trình viên Front-End cho hệ thống nghiệp vụ lớn, phần mềm y tế và các sản phẩm ưu tiên khả năng tiếp cận.",
     "mindset_label": "Tư duy kỹ sư",
     "bio_1": "Tôi là Lập trình viên Front-End cho các hệ thống nghiệp vụ lớn. Tại DVA tôi xây dựng DIVA ERP, và hiện tôi xây dựng CareLink, một SaaS y tế.",
-    "bio_2": "Tôi đặt khả năng tiếp cận lên hàng đầu: với Uni-Voice, cổng thông tin cho người khiếm thị, tôi kiểm thử bằng Android TalkBack và iPhone VoiceOver. Tôi làm việc với Vue 3, TypeScript và React.",
+    "bio_2": "Tôi đặt khả năng tiếp cận lên hàng đầu: với Uni-Voice, cổng thông tin cho người khiếm thị, tôi kiểm thử bằng Android TalkBack và iPhone VoiceOver. Tôi làm việc với Vue 3 và TypeScript, còn React thì dùng trong dự án cá nhân.",
     "edu_label": "Học vấn & Thành tích",
     "edu_line": "Cử nhân Khoa học Máy tính — Đại học Công nghệ Thông tin, 2020–2024 · GPA 9.14 / 10.0",
     "awards_line": "Học bổng xuất sắc (top 8% sinh viên, 2020–2023); Giấy khen Sinh viên 5 tốt",
@@ -68,6 +66,8 @@
     }
   },
   "projects": {
+    "show_more": "Xem thêm",
+    "show_less": "Thu gọn",
     "label": "Công việc đã chọn",
     "heading": "Dự án nổi bật",
     "subheading": "Các công trình thể hiện chuyên môn về hệ thống quy mô lớn, kỹ thuật phần mềm và ứng dụng KHMT.",

@@ -7,7 +7,7 @@ import { HERO_ANIMATION, HERO_SOCIALS } from "@/constants";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Briefcase, Cpu, Download } from "lucide-react";
+import { ArrowRight, Briefcase, Download } from "lucide-react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { getCv } from "@/lib/cv";
@@ -144,14 +144,9 @@ export const Hero = () => {
           {/* Subtitle */}
           <motion.div
             variants={HERO_ANIMATION.item}
-            className="mx-auto max-w-[700px] md:max-w-[860px] text-base md:text-xl leading-relaxed flex flex-col gap-3 md:gap-4"
+            className="mx-auto max-w-[700px] md:max-w-[860px] text-base md:text-xl leading-relaxed"
           >
-            <div className="flex items-center justify-center gap-2 text-hero-accent font-semibold bg-hero-pill rounded-full px-5 py-1.5 border border-white/20 w-fit max-w-full mx-auto">
-              <Cpu className="h-5 w-5 shrink-0" aria-hidden />
-              <span>{t("foundation")}</span>
-            </div>
             <p className="text-white">{t("tagline")}</p>
-            <p className="text-sm md:text-base font-semibold text-white tracking-wide">{t("proof")}</p>
           </motion.div>
 
           {/* CTA Buttons */}

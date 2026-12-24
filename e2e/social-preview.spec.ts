@@ -29,6 +29,7 @@ test.describe("social preview image and favicon wiring", () => {
       expect(await meta("property", "og:image:alt")).toBeTruthy();
 
       expect(await meta("name", "twitter:card")).toBe("summary_large_image");
+      await expect(page.locator('head meta[name="twitter:creator"]')).toHaveCount(0);
       expect(await meta("name", "twitter:image")).toContain(`/${locale}/opengraph-image`);
       expect(await meta("name", "twitter:image:width")).toBe("1200");
       expect(await meta("name", "twitter:image:height")).toBe("630");

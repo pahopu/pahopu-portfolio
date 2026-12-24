@@ -86,7 +86,6 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: t("title"),
       description: t("twitter_description"),
-      creator: "@pahopu",
       images: [{ url: ogImage, width: 1200, height: 630, alt: t("og_image_alt") }],
     },
 

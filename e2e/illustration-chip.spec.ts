@@ -21,6 +21,7 @@ for (const width of [1440, 390]) {
       await page.waitForLoadState("networkidle");
       const count = await page.getByTestId("project-card").count();
       expect(count).toBe(7);
+      if (width === 390) await page.getByTestId("projects-more").click();
 
       for (let i = 0; i < count; i++) {
         const { card, chip, scene, pill } = await boxes(page, i);

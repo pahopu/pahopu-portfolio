@@ -16,6 +16,8 @@ for (const locale of ["en", "vi"]) {
     test(`project cards stay compact and never cut text mid-sentence (${locale} @${width}px)`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await load(page, locale);
+      // below md the academic cards are collapsed; measure them too
+      if (width < 768) await page.getByTestId("projects-more").click();
       const cards = page.getByTestId("project-card");
       const n = await cards.count();
       for (let i = 0; i < n; i++) {
