@@ -3,6 +3,7 @@
 import { SKILLS } from "@/constants";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
+import { Reveal } from "@/components/shared/reveal";
 import { Layers } from "lucide-react";
 import * as SimpleIcons from "simple-icons";
 import { useTranslations } from "next-intl";
@@ -37,19 +38,13 @@ export const Skills = () => {
 
       <div className="container px-4 md:px-6 mx-auto max-w-5xl relative z-10">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-10"
-        >
+        <Reveal y={20} className="text-center mb-10">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#5B8FE8]/15 border border-[#5B8FE8]/25 text-blue-ink font-semibold text-sm mb-4">
             <Layers className="h-3.5 w-3.5" /> {t("label")}
           </div>
           <h2 className="text-4xl font-bold sm:text-5xl">{t("heading")}</h2>
           <p className="mt-3 text-muted-foreground max-w-md mx-auto">{t("subheading")}</p>
-        </motion.div>
+        </Reveal>
 
         {/* Skills grid by category — the core group spans the full width and gets larger chips */}
         <div className="grid gap-x-10 gap-y-6 md:gap-y-8 md:grid-cols-2">
@@ -58,14 +53,13 @@ export const Skills = () => {
             const emoji = CATEGORY_EMOJI[groupIndex % CATEGORY_EMOJI.length];
             const core = "core" in group && group.core;
             return (
-              <motion.div
+              <Reveal
                 key={group.id}
                 data-testid="skill-group"
                 data-group={group.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: groupIndex * 0.08 }}
+                y={20}
+                delay={groupIndex * 0.08}
+                transition={{ duration: 0.4 }}
                 className={cn(core && "md:col-span-2")}
               >
                 {/* Category label with emoji */}
@@ -82,12 +76,13 @@ export const Skills = () => {
                     const iconPath = skill.icon ? getIcon(skill.icon) : null;
                     const label = "labelKey" in skill ? t(`items.${skill.labelKey}`) : skill.name;
                     return (
-                      <motion.li
+                      <Reveal
+                        as={motion.li}
                         key={skill.name}
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: groupIndex * 0.05 + i * 0.04, duration: 0.3 }}
+                        y={0}
+                        scale={0.8}
+                        delay={groupIndex * 0.05 + i * 0.04}
+                        transition={{ duration: 0.3 }}
                         className={cn(
                           "flex items-center rounded-full border transition-all duration-200 hover:scale-110 hover:shadow-md cursor-default select-none",
                           core
@@ -111,11 +106,11 @@ export const Skills = () => {
                         <span className={cn("font-semibold", core ? "text-base text-foreground" : "text-sm text-foreground/80")}>
                           {label}
                         </span>
-                      </motion.li>
+                      </Reveal>
                     );
                   })}
                 </ul>
-              </motion.div>
+              </Reveal>
             );
           })}
         </div>

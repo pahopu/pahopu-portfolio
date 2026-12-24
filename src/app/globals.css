@@ -178,7 +178,8 @@
   .enter-header { --enter-from: 0.2; --enter-y: 30px; }
 }
 
-@media print {
+/* print, and reduced motion switched on after a block below the screen was already hidden */
+@media print, (prefers-reduced-motion: reduce) {
   [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
 

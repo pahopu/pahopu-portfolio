@@ -13,6 +13,7 @@ import {
 import { PROJECTS } from "@/constants";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
+import { Reveal } from "@/components/shared/reveal";
 import { ExternalLink, Eye, Github, GraduationCap, Lock, User } from "lucide-react";
 import Link from "next/link";
 import { ProjectCaseStudyModal } from "./project-case-study-modal";
@@ -57,21 +58,14 @@ export const ProjectCard = ({ project: sourceProject, index, placement, mobile }
   const revealed = mobile === "expanded";
 
   return (
-    <MotionCard
+    <Reveal
+      as={MotionCard}
       id={`project-${project.id}`}
-      initial={{ opacity: 0, y: 50 }}
+      y={50}
+      margin="-50px"
       // A card revealed by "Show more" must not wait for the scroll reveal to notice it
-      animate={revealed ? { opacity: 1, y: 0 } : undefined}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{
-        once: true,
-        margin: "-50px",
-      }}
-      transition={{
-        duration: 0.5,
-        delay: revealed ? 0 : index * 0.1,
-        ease: "easeOut",
-      }}
+      show={revealed}
+      delay={revealed ? 0 : index * 0.1}
       style={{ willChange: "opacity, transform" }}
       data-testid="project-card"
       data-project-id={project.id}
@@ -79,7 +73,8 @@ export const ProjectCard = ({ project: sourceProject, index, placement, mobile }
         "relative flex flex-col h-full overflow-hidden p-0 gap-0 transition-all duration-300 border bg-card hover:shadow-lg",
         accent,
         placement,
-        mobile === "collapsed" && "max-md:hidden",
+        // Without scripts "Show more" cannot work, so nothing is collapsed
+        mobile === "collapsed" && "max-md:hidden noscript:max-md:flex",
         project.featured ? "lg:grid lg:grid-cols-2 lg:gap-0" : ""
       )}
     >
@@ -202,6 +197,6 @@ export const ProjectCard = ({ project: sourceProject, index, placement, mobile }
           </div>
         </CardFooter>
       </div>
-    </MotionCard>
+    </Reveal>
   );
 };

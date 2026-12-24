@@ -2,7 +2,7 @@
 
 import { EXPERIENCE } from "@/constants";
 import { cn } from "@/lib/utils";
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/shared/reveal";
 import { Building2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { formatMonth } from "@/lib/format-date";
@@ -38,31 +38,22 @@ export const Experience = () => {
 
       <div className="container px-4 md:px-6 mx-auto max-w-4xl relative z-10">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-10"
-        >
+        <Reveal y={20} className="text-center mb-10">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F5B8CC]/20 border border-[#F5B8CC]/30 text-pink-ink font-semibold text-sm mb-4">
             <Building2 className="h-3.5 w-3.5" /> {t("label")}
           </div>
           <h2 className="text-4xl font-bold sm:text-5xl">{t("heading")}</h2>
           <p className="mt-3 text-muted-foreground max-w-md mx-auto">{t("subheading")}</p>
-        </motion.div>
+        </Reveal>
 
         {/* Tracklist */}
         <div className="space-y-5">
           {EXPERIENCE.map((job, index) => {
             const accent = TRACK_ACCENTS[index % TRACK_ACCENTS.length];
             return (
-              <motion.div
+              <Reveal
                 key={job.company}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.12 }}
+                delay={index * 0.12}
                 className={cn(
                   "corner-sparkle relative overflow-hidden flex gap-5 md:gap-8 p-5 md:p-7 rounded-3xl border-l-4 transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5",
                   accent.border, accent.bg,
@@ -108,7 +99,7 @@ export const Experience = () => {
                     ))}
                   </ul>
                 </div>
-              </motion.div>
+              </Reveal>
             );
           })}
         </div>

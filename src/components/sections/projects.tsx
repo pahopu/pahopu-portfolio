@@ -1,7 +1,7 @@
 "use client";
 
 import { PROJECTS } from "@/constants";
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/shared/reveal";
 import { ChevronDown, FolderOpen } from "lucide-react";
 import { ProjectCard } from "./projects/project-card";
 import { useTranslations } from "next-intl";
@@ -43,12 +43,7 @@ export const Projects = () => {
       {/* --- CONTAINER --- */}
       <div className="container mx-auto px-4 md:px-6 max-w-6xl relative z-10">
         {/* --- HEADER --- */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-5 text-center md:mb-10"
-        >
+        <Reveal y={20} className="mb-5 text-center md:mb-10">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/15 border border-primary/25 text-primary-ink font-semibold text-sm mb-4">
             <FolderOpen className="h-3.5 w-3.5" /> {t("label")}
           </div>
@@ -58,7 +53,7 @@ export const Projects = () => {
           <p className="mt-3 text-muted-foreground text-sm md:mt-4 md:text-lg md:leading-7 max-w-2xl mx-auto">
             {t("subheading")}
           </p>
-        </motion.div>
+        </Reveal>
 
         {/* --- GRID --- */}
         <div className="grid gap-3 md:gap-8 md:grid-cols-2 lg:grid-cols-6" data-testid="projects-grid">
@@ -68,7 +63,7 @@ export const Projects = () => {
               {project === COLLAPSIBLE[0] && (
                 <Button
                   variant="outline"
-                  className="md:hidden rounded-full justify-self-center"
+                  className="md:hidden noscript:hidden rounded-full justify-self-center"
                   data-testid="projects-more"
                   aria-expanded={expanded}
                   aria-controls={COLLAPSIBLE.map((p) => `project-${p.id}`).join(" ")}

@@ -10,7 +10,8 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { CONTACT_EMAIL, HERO_ANIMATION } from "@/constants";
+import { CONTACT_EMAIL, REVEAL_SPRING } from "@/constants";
+import { Reveal } from "@/components/shared/reveal";
 import { getCv } from "@/lib/cv";
 import { cn } from "@/lib/utils";
 import emailjs from "@emailjs/browser";
@@ -99,16 +100,10 @@ export const ContactSection = () => {
       <SectionDecor seed={5} />
 
       <div className="container px-4 md:px-6 mx-auto max-w-6xl relative z-10">
-        <motion.div
-          variants={HERO_ANIMATION.container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="grid md:grid-cols-2 gap-12 lg:gap-24 items-start"
-        >
+        <div className="grid md:grid-cols-2 gap-12 lg:gap-24 items-start">
           {/* Left column */}
           <div className="min-w-0 space-y-8">
-            <motion.div variants={HERO_ANIMATION.item} className="space-y-4">
+            <Reveal delay={0.3} transition={REVEAL_SPRING} className="space-y-4">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/15 border border-primary/25 text-primary-ink font-semibold text-sm">
                 <Mail className="h-3.5 w-3.5" /> {t("label")}
               </div>
@@ -119,9 +114,9 @@ export const ContactSection = () => {
               <p className="text-muted-foreground text-lg leading-relaxed max-w-md">
                 {t("subheading")}
               </p>
-            </motion.div>
+            </Reveal>
 
-            <motion.div variants={HERO_ANIMATION.item} className="space-y-4 font-medium">
+            <Reveal delay={0.4} transition={REVEAL_SPRING} className="space-y-4 font-medium">
               <Link
                 href={`mailto:${CONTACT_EMAIL}`}
                 className="select-none flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl border bg-card/50 hover:bg-primary/5 hover:border-primary/30 transition-all group"
@@ -176,11 +171,11 @@ export const ContactSection = () => {
                   {t("location")}
                 </p>
               </div>
-            </motion.div>
+            </Reveal>
           </div>
 
           {/* Right column — form */}
-          <motion.div variants={HERO_ANIMATION.item} className="min-w-0">
+          <Reveal delay={0.5} transition={REVEAL_SPRING} className="min-w-0">
             <MotionCard className="border-primary/20 bg-linear-to-br from-primary/5 via-card to-card relative overflow-hidden shadow-lg">
 
               <CardHeader className="max-sm:px-4">
@@ -307,8 +302,8 @@ export const ContactSection = () => {
                 </form>
               </CardContent>
             </MotionCard>
-          </motion.div>
-        </motion.div>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

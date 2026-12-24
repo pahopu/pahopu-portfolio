@@ -111,9 +111,9 @@ export const Hero = () => {
           <motion.div
             key="moon"
             className="absolute top-3 right-4 xl:top-[6%] xl:right-[7%] pointer-events-none select-none"
-            initial={{ y: -60, opacity: 0, scale: 0.7 }}
+            initial={reduceMotion ? false : { y: -60, opacity: 0, scale: 0.7 }}
             animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={{ y: -50, opacity: 0, scale: 0.8, transition: { duration: 0.45 } }}
+            exit={reduceMotion ? { opacity: 0 } : { y: -50, opacity: 0, scale: 0.8, transition: { duration: 0.45 } }}
             transition={{ type: "spring", stiffness: 80, damping: 18, delay: 0.15 }}
           >
             <NightMoon className="w-14 h-14 xl:w-24 xl:h-24 drop-shadow-[0_0_22px_rgba(255,241,201,0.35)]" />

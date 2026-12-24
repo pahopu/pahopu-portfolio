@@ -1,4 +1,4 @@
-import { Variants } from "framer-motion";
+import type { Transition } from "framer-motion";
 import { Github, Linkedin, Mail } from "lucide-react";
 
 /* --- SECTION: NAVIGATION LINKS --- */
@@ -10,20 +10,8 @@ export const NAV_LINKS = [
   { key: "contact", label: "Contact", href: "#contact" },
 ];
 
-/* --- SECTION: HERO ANIMATION & SOCIALS --- */
-export const HERO_ANIMATION: Record<string, Variants> = {
-  container: {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1, delayChildren: 0.3 },
-    },
-  },
-  item: {
-    hidden: { opacity: 0, y: 30 },
-    show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 50 } },
-  },
-};
+/* --- SECTION: REVEAL & SOCIALS --- */
+export const REVEAL_SPRING: Transition = { type: "spring", stiffness: 50 };
 
 export const CONTACT_EMAIL = "hoangphucpham.work@gmail.com";
 

@@ -2,7 +2,7 @@
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { HERO_ANIMATION } from "@/constants";
+import { REVEAL_SPRING } from "@/constants";
 import { motion } from "framer-motion";
 import {
   Award,
@@ -14,6 +14,7 @@ import {
   Users,
 } from "lucide-react";
 import { PublicationCitation } from "@/components/publications/publication";
+import { Reveal } from "@/components/shared/reveal";
 import { SectionDecor } from "@/components/shared/section-decor";
 import { useTranslations } from "next-intl";
 
@@ -32,24 +33,21 @@ export const About = () => {
 
       <div className="container px-4 md:px-6 mx-auto max-w-6xl relative z-10">
         {/* Section header */}
-        <div className="text-center mb-8">
+        <Reveal y={20} className="text-center mb-8">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/15 border border-primary/25 text-primary-ink font-semibold text-sm mb-3">
             <UserRound className="h-3.5 w-3.5" /> {t("label")}
           </div>
           <h2 className="text-4xl font-bold sm:text-5xl">{t("heading")}</h2>
           <p className="mt-3 text-muted-foreground max-w-xl mx-auto">{t("subheading")}</p>
-        </div>
+        </Reveal>
 
-        <motion.div
-          variants={HERO_ANIMATION.container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
-          className="flex flex-col gap-5"
-        >
+        <div className="flex flex-col gap-5">
           {/* ── Bio card (full width) ── */}
-          <MotionCard
-            variants={HERO_ANIMATION.item}
+          <Reveal
+            as={MotionCard}
+            delay={0.3}
+            transition={REVEAL_SPRING}
+            margin="-100px"
             className="rounded-3xl relative overflow-hidden border-primary/20 bg-linear-to-br from-primary/5 via-card to-card"
           >
 
@@ -134,8 +132,8 @@ export const About = () => {
                 <PublicationCitation />
               </div>
             </CardContent>
-          </MotionCard>
-        </motion.div>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
