@@ -31,7 +31,7 @@
   "hero": {
     "headline": "Xin chào, mình là Phúc",
     "role": "Lập trình viên Front-End",
-    "tagline": "Mình xây dựng front-end Vue 3 cho các hệ thống ERP và y tế, còn React và Next.js thì mình dùng trong dự án cá nhân, như chính trang này. Mình quan tâm đến khả năng tiếp cận: mình đã dùng screen reader để kiểm thử một cổng thông tin cho người khiếm thị.",
+    "tagline": "Mình xây dựng front-end Vue 3 cho các hệ thống ERP và y tế, còn React và Next.js thì dùng trong dự án cá nhân, như chính trang này. Mình quan tâm đến khả năng tiếp cận và đã dùng screen reader để kiểm thử một cổng thông tin cho người khiếm thị.",
     "cta_contact": "Liên hệ ngay",
     "cta_projects": "Xem dự án",
     "cta_cv": "Tải CV",
@@ -42,7 +42,7 @@
     "heading": "Hồ sơ kỹ thuật",
     "subheading": "Lập trình viên Front-End cho hệ thống nghiệp vụ lớn, phần mềm y tế và các sản phẩm ưu tiên khả năng tiếp cận.",
     "mindset_label": "Vài con số",
-    "bio_1": "Mình là lập trình viên Front-End cho các hệ thống nghiệp vụ lớn. Tại DVA mình xây dựng DIVA ERP, và hiện mình xây dựng CareLink, một SaaS y tế.",
+    "bio_1": "Tại DVA mình xây dựng DIVA ERP, và hiện mình xây dựng CareLink, một SaaS y tế.",
     "bio_2": "Mình rất quan tâm đến khả năng tiếp cận: với Uni-Voice, cổng thông tin cho người khiếm thị, mình kiểm thử bằng Android TalkBack và iPhone VoiceOver. Mình làm việc với Vue 3 và TypeScript, còn React thì dùng trong dự án cá nhân.",
     "edu_label": "Học vấn & Thành tích",
     "edu_line": "Cử nhân Khoa học Máy tính — Đại học Công nghệ Thông tin, 2020–2024 · GPA 9,14/10",
