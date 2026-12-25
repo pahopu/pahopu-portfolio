@@ -679,7 +679,7 @@
                 "**Chia lưới không gian:** Tối ưu kiểm tra va chạm bằng spatial grid (giống Quadtree) để giảm chi phí tính toán.",
                 "**Logic nhân vật:** Lập trình state machine cho Mario (Small, Big, Raccoon) và kẻ địch (Goomba, Koopa) với hành vi riêng biệt."
               ],
-              "result": "Đạt chuyển động và tương tác không lỗi, tái tạo cảm giác điều khiển 'chắc tay' của game gốc."
+              "result": "Chuyển động và va chạm ổn định, giữ được cảm giác điều khiển 'chắc tay' của game gốc."
             }
           }
         ]

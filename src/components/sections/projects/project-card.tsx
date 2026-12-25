@@ -110,12 +110,12 @@ export const ProjectCard = ({ project: sourceProject, index, placement, mobile }
               </Badge>
             )}
             {isPersonal && (
-              <Badge variant="secondary" className="gap-1 shrink-0 max-md:absolute max-md:top-2 max-md:right-2 max-md:z-10 max-md:bg-card max-md:shadow-sm">
+              <Badge variant="secondary" className="gap-1 shrink-0 max-md:absolute max-md:top-2 max-md:right-2 max-md:z-10 max-md:bg-card max-md:shadow-sm dark:max-md:text-card-foreground">
                 <User className="h-3 w-3" /> {t("personal_badge")}
               </Badge>
             )}
             {project.links.demo === null && project.links.github === null && (
-              <Badge variant="secondary" className="gap-1 shrink-0 max-md:absolute max-md:top-2 max-md:right-2 max-md:z-10 max-md:bg-card max-md:shadow-sm">
+              <Badge variant="secondary" className="gap-1 shrink-0 max-md:absolute max-md:top-2 max-md:right-2 max-md:z-10 max-md:bg-card max-md:shadow-sm dark:max-md:text-card-foreground">
                 <Lock className="h-3 w-3" /> {t("private_badge")}
               </Badge>
             )}

@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { Reveal } from "@/components/shared/reveal";
 import { Layers } from "lucide-react";
-import * as SimpleIcons from "simple-icons";
 import { useTranslations } from "next-intl";
 import { SectionDecor } from "@/components/shared/section-decor";
 
@@ -19,12 +18,6 @@ const CATEGORY_COLORS = [
 
 // Album-concept emoji for each category
 const CATEGORY_EMOJI = ["⚡", "🎨", "🛠️", "♿", "🎓"];
-
-function getIcon(slug: string): string | null {
-  const key = `si${slug.charAt(0).toUpperCase()}${slug.slice(1)}` as keyof typeof SimpleIcons;
-  const icon = SimpleIcons[key] as { path: string } | undefined;
-  return icon?.path ?? null;
-}
 
 export const Skills = () => {
   const t = useTranslations("skills");
@@ -73,7 +66,7 @@ export const Skills = () => {
 
                 <ul className={cn("flex flex-wrap", core ? "gap-3.5" : "gap-2.5")}>
                   {group.items.map((skill, i) => {
-                    const iconPath = skill.icon ? getIcon(skill.icon) : null;
+                    const iconPath = skill.icon?.path;
                     const label = "labelKey" in skill ? t(`items.${skill.labelKey}`) : skill.name;
                     return (
                       <Reveal

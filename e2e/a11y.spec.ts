@@ -66,6 +66,22 @@ for (const scheme of ["light", "dark"] as const) {
       });
     }
 
+    for (const path of ["/en", "/vi"]) {
+      for (const width of [390, 1440]) {
+        test(`${path} at ${width}px has one main landmark and readable project badges`, async ({ page }) => {
+          await page.setViewportSize({ width, height: 900 });
+          await page.goto(path);
+          await page.waitForLoadState("networkidle");
+          await settle(page);
+          // the landmark rules are axe best practices, so the WCAG tags above leave them out
+          const { violations } = await new AxeBuilder({ page })
+            .withRules(["color-contrast", "landmark-main-is-top-level", "landmark-no-duplicate-main", "landmark-one-main", "landmark-unique"])
+            .analyze();
+          expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
+        });
+      }
+    }
+
     test("player loading skeleton and timeout fallback have no violations", async ({ page }) => {
       await page.clock.install();
       await page.route("https://open.spotify.com/**", () => { /* never answers */ });

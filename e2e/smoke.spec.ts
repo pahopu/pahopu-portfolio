@@ -11,6 +11,17 @@ test.describe("smoke", () => {
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   });
 
+  test("no script ships the whole icon set", async ({ page }) => {
+    const sizes: Promise<number>[] = [];
+    page.on("response", (r) => {
+      if (r.request().resourceType() === "script") sizes.push(r.body().then((b) => b.length));
+    });
+    await page.goto("/en");
+    await page.waitForLoadState("networkidle");
+    // the full simple-icons set is over 5 MB uncompressed
+    expect(Math.max(...(await Promise.all(sizes)))).toBeLessThan(1_000_000);
+  });
+
   test("locale switcher navigates between /en and /vi", async ({ page }) => {
     await page.goto("/en");
     await page.getByRole("button", { name: "Switch language" }).click();
