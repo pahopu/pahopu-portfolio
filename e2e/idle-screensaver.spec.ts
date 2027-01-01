@@ -14,9 +14,16 @@ async function open(page: Page, { reducedMotion = false } = {}) {
     route.fulfill({ contentType: "text/html", body: "<!doctype html><title>stub</title>" }),
   );
   await page.goto("/en");
-  // EasterEgg is loaded via next/dynamic (no SSR) — wait for its chunk to load and its idle timer to
-  // be armed before advancing the fake clock.
+  // EasterEgg is loaded via next/dynamic (no SSR) — wait for it to be on the page, and so for its idle
+  // timer to be armed, before advancing the fake clock. A slow runner can be network-idle before that.
   await page.waitForLoadState("networkidle");
+  await expect(page.locator("body > [role=status].fixed")).toBeAttached({ timeout: 15_000 });
+}
+
+/** The fake clock still ticks in real time: freeze it and start the 13 s wait over, so a slow machine can't add seconds. */
+async function freeze(page: Page) {
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 5_000));
+  await page.evaluate(() => window.dispatchEvent(new Event("pointerdown")));
 }
 
 const particles = (page: Page) => page.locator(FX);
@@ -39,6 +46,7 @@ test.describe("idle screensaver", () => {
 
   test("stays quiet until 13 s of idling, then spawns stars", async ({ page }) => {
     await open(page);
+    await freeze(page);
     await page.clock.runFor(IDLE_MS - 1_000);
     await expect(particles(page)).toHaveCount(0);
     await page.clock.runFor(2_000);
@@ -47,6 +55,7 @@ test.describe("idle screensaver", () => {
 
   test("spawns about one star a second and never more than 10 at once", async ({ page }) => {
     await open(page);
+    await freeze(page);
     await page.evaluate(() => {
       const w = window as unknown as { __spawned: number };
       w.__spawned = 0;

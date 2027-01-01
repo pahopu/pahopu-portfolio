@@ -74,6 +74,8 @@ test.describe("CONGB812 hero", () => {
       });
       await page.setViewportSize({ width, height });
       await page.goto("/vi");
+      // all six pictures; a slow runner can be network-idle before the scene asks for them
+      await expect.poll(() => loaded.size, { timeout: 15_000 }).toBeGreaterThanOrEqual(6);
       await page.waitForLoadState("networkidle");
       expect([...loaded.keys()].filter((n) => ["wide", "tablet", "phone"].includes(n))).toEqual([width > height ? "wide" : width < 600 ? "phone" : "tablet"]);
       expect([...loaded.values()].reduce((a, b) => a + b, 0) / 1024).toBeLessThanOrEqual(limit);
