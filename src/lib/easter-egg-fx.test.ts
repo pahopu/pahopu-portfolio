@@ -7,6 +7,7 @@ import {
   PALETTES,
   clearIdleParticles,
   fireConfetti,
+  loadPicture,
   spawnDecoStar,
   spawnIdleParticle,
   toEffectTheme,
@@ -45,8 +46,8 @@ describe("palettes", () => {
 });
 
 describe("fireConfetti", () => {
-  it.each(["light", "dark"] as const)("uses the %s palette and opts into reduced-motion handling", (theme) => {
-    fireConfetti(theme);
+  it.each(["light", "dark"] as const)("uses the %s palette and opts into reduced-motion handling", async (theme) => {
+    await fireConfetti(theme);
     vi.runAllTimers();
     const calls = vi.mocked(confetti).mock.calls;
     expect(calls.length).toBeGreaterThanOrEqual(3);
@@ -56,12 +57,23 @@ describe("fireConfetti", () => {
     }
   });
 
-  it("does nothing at all when the user prefers reduced motion", () => {
+  it("does nothing at all when the user prefers reduced motion", async () => {
     stubMotion(true);
-    fireConfetti("light");
-    fireConfetti("dark");
+    await fireConfetti("light");
+    await fireConfetti("dark");
     vi.runAllTimers();
     expect(confetti).not.toHaveBeenCalled();
+  });
+});
+
+describe("loadPicture", () => {
+  it("decodes a picture once, and tries again after a failure", async () => {
+    const decode = vi.fn().mockRejectedValueOnce(new Error("offline")).mockResolvedValue(undefined);
+    vi.stubGlobal("Image", class { src = ""; decode = decode; });
+    await expect(loadPicture("/boat.webp")).rejects.toThrow("offline");
+    await expect(loadPicture("/boat.webp")).resolves.toBeUndefined();
+    await loadPicture("/boat.webp");
+    expect(decode).toHaveBeenCalledTimes(2);
   });
 });
 
@@ -75,33 +87,33 @@ describe("decorative particles", () => {
     expect(document.body.querySelector("span")).toBeNull();
   });
 
-  it("light spawns stars, dark spawns fireflies in the firefly colours", () => {
-    spawnIdleParticle("light");
-    spawnIdleParticle("dark");
-    const [star, firefly] = Array.from(document.querySelectorAll<HTMLElement>(`[${IDLE_FX_ATTR}]`));
-    expect(star.getAttribute(IDLE_FX_ATTR)).toBe("star");
-    expect(star.textContent).toBe("★");
+  it("spawns a painted paper scrap with the sprite, and a firefly in the firefly colours without", () => {
+    spawnIdleParticle("/scraps.webp");
+    spawnIdleParticle();
+    const [scrap, firefly] = Array.from(document.querySelectorAll<HTMLElement>(`[${IDLE_FX_ATTR}]`));
+    expect(scrap.getAttribute(IDLE_FX_ATTR)).toBe("scrap");
+    expect(scrap.textContent).toBe("");
     expect(firefly.getAttribute(IDLE_FX_ATTR)).toBe("firefly");
     expect(firefly.textContent).toBe("");
     expect(FIREFLY_COLORS.some((c) => firefly.style.cssText.toLowerCase().includes(c.toLowerCase()))).toBe(true);
-    for (const el of [star, firefly]) expect(el.getAttribute("aria-hidden")).toBe("true");
+    for (const el of [scrap, firefly]) expect(el.getAttribute("aria-hidden")).toBe("true");
   });
 
   it("never keeps more than the cap on screen", () => {
-    for (let i = 0; i < MAX_IDLE_PARTICLES + 8; i++) spawnIdleParticle("dark");
+    for (let i = 0; i < MAX_IDLE_PARTICLES + 8; i++) spawnIdleParticle();
     expect(document.querySelectorAll(`[${IDLE_FX_ATTR}]`)).toHaveLength(MAX_IDLE_PARTICLES);
   });
 
   it("removes idle particles after their lifetime", () => {
-    spawnIdleParticle("light");
+    spawnIdleParticle("/scraps.webp");
     vi.advanceTimersByTime(6000);
     expect(document.querySelectorAll(`[${IDLE_FX_ATTR}]`)).toHaveLength(0);
   });
 
-  it("hovering a particle pops it into non-interactive burst pieces that also clean up", () => {
-    spawnIdleParticle("dark");
-    const firefly = document.querySelector(`[${IDLE_FX_ATTR}]`) as HTMLElement;
-    firefly.dispatchEvent(new MouseEvent("mouseenter"));
+  it.each([undefined, "/scraps.webp"])("hovering a particle pops it into non-interactive burst pieces that also clean up (%s)", (sprite) => {
+    spawnIdleParticle(sprite);
+    const particle = document.querySelector(`[${IDLE_FX_ATTR}]`) as HTMLElement;
+    particle.dispatchEvent(new MouseEvent("mouseenter"));
     expect(document.querySelector(`[${IDLE_FX_ATTR}]`)).toBeNull();
     const pieces = Array.from(document.body.querySelectorAll<HTMLElement>("span"));
     expect(pieces.length).toBeGreaterThan(0);

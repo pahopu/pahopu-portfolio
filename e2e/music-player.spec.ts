@@ -189,20 +189,24 @@ test.describe("Spotify embed loading state", () => {
 test.describe("Spotify launcher on phones", () => {
   const NAMES = { en: /pahopu's picks/, vi: /nhạc của pahopu/ };
 
-  /** Every control of the hero and the header that the launcher's rectangle touches. */
+  /** Every line of text and control of the hero and the header that the launcher's rectangle touches. */
   const covered = (page: Page, name: RegExp) =>
     page.getByRole("button", { name }).evaluate((launcher) => {
       const a = launcher.getBoundingClientRect();
-      return [...document.querySelectorAll("#home a, #home button, header a, header button")]
-        .filter((el) => {
-          const b = el.getBoundingClientRect();
-          return b.width && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
-        })
-        .map((el) => el.getAttribute("aria-label") ?? el.textContent);
+      const touches = (b: DOMRect) => b.width > 1 && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+      const controls = [...document.querySelectorAll("#home a, #home button, #home h1 svg, header a, header button")]
+        .filter((el) => touches(el.getBoundingClientRect()))
+        .map((el) => el.getAttribute("aria-label") ?? (el.textContent || el.tagName));
+      const lines = [...document.querySelectorAll("#home h1 span:not(.sr-only), #home p")].filter((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return [...range.getClientRects()].some(touches);
+      });
+      return [...controls, ...lines.map((el) => el.textContent)];
     });
 
   for (const locale of ["en", "vi"] as const) {
-    for (const [width, height] of [[320, 568], [360, 640], [360, 740], [390, 844], [639, 800]]) {
+    for (const [width, height] of [[320, 568], [360, 640], [360, 740], [390, 844], [639, 800], [568, 320], [667, 375], [844, 390], [932, 430]]) {
       test(`covers no control on first load, and opens on screen (${locale} ${width}x${height})`, async ({ page }) => {
         await stubSpotify(page);
         await page.setViewportSize({ width, height });
@@ -221,6 +225,7 @@ test.describe("Spotify launcher on phones", () => {
           expect(open.x).toBeGreaterThanOrEqual(0);
           expect(open.x + open.width).toBeLessThanOrEqual(width);
           expect(open.y).toBeGreaterThanOrEqual(box.y + box.height);
+          expect(open.y + open.height).toBeLessThanOrEqual(height);
         }).toPass();
         await launcher.click();
         await expect(panel).toBeHidden();
@@ -246,6 +251,52 @@ test.describe("Spotify launcher on phones", () => {
     });
     expect(onTop).toBe(false);
   });
+
+  test("turning the phone keeps the same player going, and the button beside the theme toggle", async ({ page }) => {
+    const requests = await stubSpotify(page);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/en");
+    const launcher = page.getByRole("button", { name: NAMES.en });
+    await launcher.focus();
+    await page.keyboard.press("Enter");
+    const frame = (await page.locator("iframe").elementHandle())!;
+    await expect.poll(() => requests.length).toBe(1);
+
+    for (const [width, height] of [[844, 390], [390, 844], [667, 375]]) {
+      await page.setViewportSize({ width, height });
+      await expect(async () => {
+        const [button, toggle] = await Promise.all([launcher, page.locator("header [data-keep-player-open]:visible")].map((l) => l.boundingBox()));
+        expect(button!.width).toBe(44);
+        expect(Math.round(toggle!.x - button!.x - button!.width)).toBe(8);
+      }).toPass();
+      await expect(page.getByRole("region", { name: NAMES.en })).toBeVisible();
+      expect(await frame.evaluate((el) => el.isConnected)).toBe(true);
+    }
+    expect(requests).toHaveLength(1);
+    await page.keyboard.press("Escape");
+    await expect(launcher).toBeFocused();
+  });
+
+  test("stays reachable over the contact form on a phone held sideways", async ({ page }) => {
+    await page.setViewportSize({ width: 667, height: 375 });
+    await page.goto("/en");
+    const launcher = page.getByRole("button", { name: NAMES.en });
+    await page.locator("#contact form").scrollIntoViewIfNeeded();
+    await expect(launcher).toBeInViewport();
+    await expect(launcher.locator("..")).not.toHaveAttribute("data-over-form");
+    await expect(launcher.locator("..")).toHaveCSS("opacity", "1");
+  });
+
+  for (const [width, height] of [[820, 1180], [1024, 768]]) {
+    test(`tablets keep the labelled pill (${width}x${height})`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto("/en");
+      const launcher = page.getByRole("button", { name: NAMES.en });
+      await expect(launcher.getByText("pahopu's picks")).toBeVisible();
+      const box = (await launcher.boundingBox())!;
+      expect([Math.round(width - box.x - box.width), Math.round(height - box.y - box.height), box.height]).toEqual([24, 24, 36]);
+    });
+  }
 
   test("desktop keeps the labelled pill in the bottom-right corner", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });

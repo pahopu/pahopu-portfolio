@@ -1,5 +1,5 @@
 import { prefersReducedMotion } from "@/lib/utils";
-import confetti from "canvas-confetti";
+import type confetti from "canvas-confetti";
 
 /* Theme-aware easter-egg effects. Light = CONGBDAY (album palette), dark = CONGB812 (sunflower,
    pale blue and paper). Callers pass the theme read at trigger time, so switching theme is
@@ -21,14 +21,31 @@ export const MAX_IDLE_PARTICLES = 10;
 export const toEffectTheme = (resolvedTheme: string | undefined): EffectTheme =>
   resolvedTheme === "dark" ? "dark" : "light";
 
+/** Loads and decodes a picture, so that it appears whole. Rejects if it can't be had; the next call tries again. */
+const pictures = new Map<string, Promise<void>>();
+export function loadPicture(src: string): Promise<void> {
+  let loading = pictures.get(src);
+  if (!loading) {
+    const img = new Image();
+    img.src = src;
+    loading = img.decode();
+    loading.catch(() => pictures.delete(src));
+    pictures.set(src, loading);
+  }
+  return loading;
+}
+
 const pick = <T,>(items: readonly T[]): T => items[Math.floor(Math.random() * items.length)];
 
 /* ───── Confetti ───── */
 
-export function fireConfetti(theme: EffectTheme) {
+/** The library loads here, the first time it is wanted, and not with the page. */
+export async function fireConfetti(theme: EffectTheme) {
   if (prefersReducedMotion()) return;
+  const confetti = await import("canvas-confetti").then((m) => m.default, () => null);
+  if (!confetti) return;
   if (theme === "dark") {
-    fireSparkles();
+    fireSparkles(confetti);
     return;
   }
   const colors = [...PALETTES.light];
@@ -41,7 +58,7 @@ export function fireConfetti(theme: EffectTheme) {
 }
 
 /** CONGB812: small, slow, floaty stardust instead of big falling paper. */
-function fireSparkles() {
+function fireSparkles(fire: typeof confetti) {
   const base = {
     colors: [...PALETTES.dark],
     shapes: ["star", "circle"] as confetti.Shape[],
@@ -52,10 +69,10 @@ function fireSparkles() {
     startVelocity: 22,
     disableForReducedMotion: true,
   };
-  confetti({ ...base, particleCount: 70, spread: 360, origin: { x: 0.5, y: 0.45 } });
+  fire({ ...base, particleCount: 70, spread: 360, origin: { x: 0.5, y: 0.45 } });
   setTimeout(() => {
-    confetti({ ...base, particleCount: 30, angle: 60, spread: 70, origin: { x: 0, y: 0.7 } });
-    confetti({ ...base, particleCount: 30, angle: 120, spread: 70, origin: { x: 1, y: 0.7 } });
+    fire({ ...base, particleCount: 30, angle: 60, spread: 70, origin: { x: 0, y: 0.7 } });
+    fire({ ...base, particleCount: 30, angle: 120, spread: 70, origin: { x: 1, y: 0.7 } });
   }, 300);
 }
 
@@ -89,20 +106,23 @@ export function spawnDecoStar({ x, y, size, color, animation, ttl, zIndex = 40 }
 
 /* ───── Hover burst ───── */
 
-/** Light: a ring of mini stars. Dark: a small sparkle puff of glowing dots. */
-function burstAt(cx: number, cy: number, theme: EffectTheme) {
-  const dark = theme === "dark";
+/** One of the six painted paper scraps of the light hero, `sprite`, on a square of `size` px. */
+const scrap = (sprite: string, size: number) =>
+  `width:${size}px;height:${size}px;background:url("${sprite}") ${Math.floor(Math.random() * 6) * 20}% 0 / 600% 100%;`;
+
+/** With the sprite (light): a ring of small paper scraps. Without (dark): a small sparkle puff of glowing dots. */
+function burstAt(cx: number, cy: number, sprite?: string) {
+  const dark = !sprite;
   const count = dark ? 7 : 12;
-  const colors = dark ? FIREFLY_COLORS : PALETTES.light;
   for (let i = 0; i < count; i++) {
     const mini = document.createElement("span");
-    const color = pick(colors);
     const angle = (i / count) * Math.PI * 2 + Math.random() * 0.3;
     const distance = dark ? 14 + Math.random() * 16 : 28 + Math.random() * 32;
     const tx = Math.cos(angle) * distance;
     const ty = Math.sin(angle) * distance;
     mini.setAttribute("aria-hidden", "true");
     if (dark) {
+      const color = pick(FIREFLY_COLORS);
       const dot = 3 + Math.random() * 3;
       mini.style.cssText = `
         position:fixed;left:${cx}px;top:${cy}px;width:${dot}px;height:${dot}px;border-radius:50%;
@@ -110,12 +130,9 @@ function burstAt(cx: number, cy: number, theme: EffectTheme) {
         pointer-events:none;z-index:41;transform:translate(-50%,-50%);
       `;
     } else {
-      mini.textContent = "★";
       mini.style.cssText = `
-        position:fixed;left:${cx}px;top:${cy}px;
-        font-size:${9 + Math.random() * 10}px;color:${color};
-        pointer-events:none;z-index:41;user-select:none;
-        transform:translate(-50%,-50%);
+        position:fixed;left:${cx}px;top:${cy}px;${scrap(sprite, 11 + Math.random() * 9)}
+        pointer-events:none;z-index:41;transform:translate(-50%,-50%);
       `;
     }
     document.body.appendChild(mini);
@@ -137,14 +154,15 @@ export function clearIdleParticles() {
   document.querySelectorAll(`[${IDLE_FX_ATTR}]`).forEach((node) => node.remove());
 }
 
-/** Light: a drifting ★. Dark: a firefly rising slowly. Skips when the cap is already reached. */
-export function spawnIdleParticle(theme: EffectTheme) {
+/** With the light hero's sprite of paper scraps: a drifting scrap. Without (dark): a firefly rising slowly.
+    Skips when the cap is already reached. */
+export function spawnIdleParticle(sprite?: string) {
   if (document.querySelectorAll(`[${IDLE_FX_ATTR}]`).length >= MAX_IDLE_PARTICLES) return;
 
-  const dark = theme === "dark";
+  const dark = !sprite;
   const el = document.createElement("span");
-  el.setAttribute(IDLE_FX_ATTR, dark ? "firefly" : "star");
-  el.className = dark ? "idle-firefly" : "idle-star";
+  el.setAttribute(IDLE_FX_ATTR, dark ? "firefly" : "scrap");
+  el.className = dark ? "idle-firefly" : "idle-scrap";
   el.setAttribute("aria-hidden", "true");
   const x = Math.random() * window.innerWidth;
   let duration: number;
@@ -163,13 +181,12 @@ export function spawnIdleParticle(theme: EffectTheme) {
       animation:firefly-rise ${duration}s ease-in-out forwards;
     `;
   } else {
-    el.textContent = "★";
     duration = 3 + Math.random() * 1.5;
     const startR = Math.round(Math.random() * 120 - 60);
     const endR = startR + Math.round((Math.random() < 0.5 ? 1 : -1) * (90 + Math.random() * 270));
     el.style.cssText = `
-      position:fixed;left:${x}px;bottom:-20px;font-size:${12 + Math.random() * 16}px;
-      color:${pick(PALETTES.light)};z-index:40;user-select:none;cursor:default;
+      position:fixed;left:${x}px;bottom:-28px;${scrap(sprite, 16 + Math.random() * 12)}
+      z-index:40;cursor:default;
       --start-r:${startR}deg;--end-r:${endR}deg;
       animation:star-drift-up ${duration}s ease-out forwards;
     `;
@@ -182,7 +199,7 @@ export function spawnIdleParticle(theme: EffectTheme) {
     burst = true;
     const rect = el.getBoundingClientRect();
     el.remove();
-    burstAt(rect.left + rect.width / 2, rect.top + rect.height / 2, theme);
+    burstAt(rect.left + rect.width / 2, rect.top + rect.height / 2, sprite);
   };
   el.addEventListener("mouseenter", triggerBurst, { once: true });
   el.addEventListener("touchstart", triggerBurst, { once: true, passive: true });

@@ -18,13 +18,13 @@ Personal portfolio of **Pham Hoang Phuc**, built with **Next.js 16**, **TypeScri
 
 - **Theme switch** — the sun/moon toggle swaps **CONGBDAY** (light: lime / yellow / blue / pink / orange) and **CONGB812** (dark: cover-inspired navy, sky, paper-white and sunflower-yellow). **CONGB812 is the default** whatever the OS colour scheme is, a choice of CONGBDAY persists (`next-themes`), and the toggle's label and tooltip name the theme you switch to (EN/VI). Both are plain CSS token sets in `src/app/globals.css` (`:root` and `.dark`), AA-checked
 - **CONGB812 night hero** — a painted bay at night: islands in mist, a thin moon and a paper boat with a lamp inside it, drifting slowly. Painted in code by `node scripts/paint-hero.mjs night` (at most about 115 KB, loaded only in this theme); it stands still under `prefers-reduced-motion`
-- **Spotify launcher** — the floating "pahopu's picks" pill (draggable, dockable to any corner) opens the official Spotify embed on click: nothing third-party loads before that, no autoplay, no audio files in the repo. Light plays *Nhớ Em 8 Lần* (CONGBDAY EP), dark plays *mặt trăng và hoa hướng dương* (CONGB812 EP); toggling the theme while it is open swaps the track. `Esc` or the close button dismisses it, and a credit line links to the track on Spotify
+- **Spotify launcher** — the floating "pahopu's picks" pill (draggable, dockable to any corner; a round button in the header on phones, upright or sideways) opens the official Spotify embed on click: nothing third-party loads before that, no autoplay, no audio files in the repo. Light plays *Nhớ Em 8 Lần* (CONGBDAY EP), dark plays *mặt trăng và hoa hướng dương* (CONGB812 EP); toggling the theme while it is open swaps the track. `Esc` or the close button dismisses it, and a credit line links to the track on Spotify
 - **CONGBDAY day hero** — the same bay by day, with a sun, balloons and a paper plane. Painted by `node scripts/paint-hero.mjs day` (at most 107 KB, 91 KB on phones, loaded only in this theme), and as still under `prefers-reduced-motion`
 - **Gyroscope parallax** — the hero's sky drifts with the phone
 - **Per-theme touches** — footer caption, scroll-progress bar whose head is a star (light) or a tiny paper boat (dark), and a 404 page with the night's lantern boat or the day's paper plane
 - **Share image** — `/[locale]/opengraph-image` writes the name and role over the painted night bay (`node scripts/paint-hero.mjs night share`) as a JPEG of about 130 KB. Raise `v` in `src/lib/og-image.ts` whenever the picture changes: chat apps keep the old one by its address
 - **Star cursor trail** — stars follow mouse/touch across the whole page; click burst effect
-- **Idle star screensaver** — animated stars drift across the screen when idle
+- **Idle screensaver** — painted paper scraps (CONGBDAY) or fireflies and the lantern boat (CONGB812) drift across the screen when idle
 - **Custom SVG project illustrations** — each project has a hand-crafted illustration instead of a screenshot
 - **Interactive case study modal** — per-project deep dive with STAR-format modules and architecture diagrams
 - **i18n** — English / Vietnamese via `next-intl`, with `sitemap.xml`/`robots.txt` covering both locales
@@ -130,7 +130,7 @@ CI (`.github/workflows/ci.yml`) runs lint, unit tests, build, and the E2E suite 
 Beyond page-load smoke checks, the suite locks in the accessibility/UX fixes from the last review pass — regressions here would otherwise only be caught by eyeballing the site:
 
 - **`reduced-motion.spec.ts` / `idle-screensaver.spec.ts`** — decorative star effects (cursor trail, click sparkle, idle screensaver) are disabled under `prefers-reduced-motion: reduce`, and still fire normally otherwise. Idle timers are advanced with Playwright's clock API (`page.clock.runFor`) instead of real waits.
-- **`idle-screensaver.spec.ts`** — the idle-star's `z-index` stays below an open case-study dialog's, so it can't visually overlap a modal.
+- **`idle-screensaver.spec.ts`** — a particle's `z-index` stays below an open case-study dialog's, so it can't visually overlap a modal.
 - **`focus-visible.spec.ts`** — the logo button shows a visible focus ring on keyboard `Tab`.
 - **`theme.spec.ts`** — CONGB812 by default on every route from the first paint (light OS, no saved choice, and without JavaScript), a CONGBDAY choice persists across reloads and navigation, the toggle's label/tooltip names the target theme (EN/VI), per-theme caption and scroll-progress head, and boat/stars stop moving under `prefers-reduced-motion`.
 - **`music-player.spec.ts`** — no Spotify request before the click, no autoplay, the right track per theme and a swap on theme change, `Esc`/close dismissal with focus returned, credit link, strict CSP (`frame-src https://open.spotify.com`), no audio files shipped.

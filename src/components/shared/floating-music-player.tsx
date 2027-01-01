@@ -23,11 +23,12 @@ const CORNER_CLASS: Record<Corner, string> = {
   tl: "top-20 left-6 flex-col items-start",
 };
 
-/* Phones have no free corner over the hero, so there the launcher is a round button docked in the header,
-   left of the theme toggle and menu (above the header, under the menu sheet, which comes later in the DOM).
-   The panel hangs below it, shifted back to the screen's right margin. */
-const PHONE_QUERY = "(max-width: 639px)";
-const PHONE_CLASS = "top-2.5 right-[120px] z-50";
+/* Phones, upright or sideways, have no free corner over the hero, so there the launcher is a round button docked
+   in the header, left of the theme toggle and menu (above the header, under the menu sheet, which comes later in
+   the DOM). From 640px the header's content is a centred 40rem column, from 768px a 48rem one with smaller icons;
+   the button stays 8px from them. The panel hangs below it, shifted back to the screen's right margin. */
+const PHONE_QUERY = "(max-width: 639px), (max-width: 1023px) and (max-height: 500px)";
+const PHONE_CLASS = "top-2.5 right-[120px] sm:right-[calc(50%-12.5rem)] md:right-[calc(50%-17.5rem)] z-50";
 
 /* Lightweight Spotify embed launcher. Nothing third-party is requested until the first click;
    after that the iframe stays mounted (hidden when collapsed) so a playing track keeps playing. */
@@ -60,14 +61,16 @@ export const FloatingMusicPlayer = () => {
   const close = useCallback(() => setIsExpanded(false), []);
 
   // On narrow screens the floating pill would sit on top of the contact fields (the form is as wide as the
-  // screen), so it steps aside while the form is on screen. Still reachable: it returns on focus.
-  const [overForm, setOverForm] = useState(false);
+  // screen), so it steps aside while the form is on screen. Still reachable: it returns on focus. The button
+  // in the header covers nothing, so it stays.
+  const [formInView, setFormInView] = useState(false);
+  const overForm = formInView && !isPhone && !isExpanded;
   useEffect(() => {
     const form = document.querySelector("#contact form");
     if (!form || typeof IntersectionObserver === "undefined") return;
     const small = window.matchMedia("(min-width: 640px) and (max-width: 767px)");
     let visible = false;
-    const sync = () => setOverForm(visible && small.matches);
+    const sync = () => setFormInView(visible && small.matches);
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       sync();
@@ -147,11 +150,11 @@ export const FloatingMusicPlayer = () => {
       style={{ x: dragX, y: dragY }}
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
-      data-over-form={overForm && !isExpanded ? "" : undefined}
+      data-over-form={overForm ? "" : undefined}
       className={cn(
         "fixed flex gap-2.5 transition-opacity duration-200",
         isPhone ? PHONE_CLASS : ["z-40", CORNER_CLASS[corner]],
-        overForm && !isExpanded && "pointer-events-none opacity-0 focus-within:pointer-events-auto focus-within:opacity-100"
+        overForm && "pointer-events-none opacity-0 focus-within:pointer-events-auto focus-within:opacity-100"
       )}
     >
       {/* Pill — also the drag handle */}
@@ -203,7 +206,11 @@ export const FloatingMusicPlayer = () => {
           data-player-panel
           hidden={!isExpanded}
           aria-label={t("panel_label")}
-          className="max-sm:absolute max-sm:top-full max-sm:-right-24 max-sm:mt-4 w-[min(20rem,calc(100vw-3rem))] rounded-3xl bg-card/98 backdrop-blur-xl border border-border/50 shadow-2xl shadow-black/10 overflow-hidden cursor-default animate-in fade-in-0 zoom-in-95 duration-200"
+          className={cn(
+            // scrolls where a sideways phone is too short for it
+            isPhone ? "absolute top-full -right-24 mt-4 max-h-[calc(100dvh-4.75rem)] overflow-y-auto" : "overflow-hidden",
+            "w-[min(20rem,calc(100vw-3rem))] rounded-3xl bg-card/98 backdrop-blur-xl border border-border/50 shadow-2xl shadow-black/10 cursor-default animate-in fade-in-0 zoom-in-95 duration-200"
+          )}
         >
           <div className="flex items-center justify-between px-4 pt-3 pb-1">
             <span className="text-xs font-bold uppercase tracking-widest text-primary-ink">♪ {track.ep}</span>

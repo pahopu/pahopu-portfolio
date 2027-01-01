@@ -30,6 +30,31 @@ test.describe("typing sequences", () => {
     await expect(page.locator('[data-easter-fx="boat"]')).toHaveCount(1);
   });
 
+  test("the painted boat loads only when it is wanted, and is whole by the time it shows", async ({ page }) => {
+    const loaded: string[] = [];
+    page.on("request", (r) => /\/boat\.[\w-]+\.webp/.test(r.url()) && loaded.push(r.url()));
+    let release = () => {};
+    const gate = new Promise<void>((resolve) => { release = resolve; });
+    await page.route(/\/boat\.[\w-]+\.webp/, async (route) => {
+      await gate;
+      await route.continue();
+    });
+    await open(page);
+    expect(loaded).toEqual([]);
+
+    // while it loads, the toast keeps its star and no boat sails
+    await page.keyboard.type("congb812");
+    await expect(status(page).locator("svg")).toHaveCount(1);
+    await expect.poll(() => loaded.length).toBeGreaterThan(0);
+    await expect(page.locator('[data-easter-fx="boat"]')).toHaveCount(0);
+
+    release();
+    for (const boat of [status(page).locator("img"), page.locator('[data-easter-fx="boat"] img')]) {
+      await expect(boat).toHaveCount(1);
+      expect(await boat.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBeGreaterThan(0);
+    }
+  });
+
   test("the toast is announced politely, English-only on /en and Vietnamese-only on /vi", async ({ page }) => {
     await open(page, "/en");
     await expect(status(page)).toHaveAttribute("aria-live", "polite");

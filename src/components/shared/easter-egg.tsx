@@ -1,6 +1,8 @@
 "use client";
+/* eslint-disable @next/next/no-img-element -- pictures already sized for it */
 
-import { PaperBoat } from "@/components/shared/paper-boat";
+import scraps from "@/assets/hero-day/day-scraps.webp";
+import boat from "@/assets/hero-night/boat.webp";
 import { StarDeco } from "@/components/shared/album-star";
 import { useKonamiCode } from "@/hooks/use-konami-code";
 import { useTypingSequence } from "@/hooks/use-typing-sequence";
@@ -8,10 +10,11 @@ import {
   type EffectTheme,
   clearIdleParticles,
   fireConfetti,
+  loadPicture,
   spawnIdleParticle,
   toEffectTheme,
 } from "@/lib/easter-egg-fx";
-import { prefersReducedMotion } from "@/lib/utils";
+import { cn, prefersReducedMotion } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -42,6 +45,11 @@ const BLOCKING_UI = '[role="dialog"], [data-player-panel]:not([hidden])';
 const isScreensaverPaused = () =>
   document.hidden || document.querySelector(BLOCKING_UI) !== null;
 
+/* The lantern boat of the night hero. Only rendered once loadPicture() has it, so it never flashes blank. */
+const PaintedBoat = ({ className }: { className: string }) => (
+  <img src={boat.src} width={boat.width} height={boat.height} alt="" decoding="sync" className={cn("h-auto select-none", className)} />
+);
+
 type EggKind = "konami" | "congbday" | "congb812";
 
 export const EasterEgg = () => {
@@ -49,6 +57,7 @@ export const EasterEgg = () => {
   const { resolvedTheme, setTheme } = useTheme();
   const [boatKey, setBoatKey] = useState<number | null>(null);
   const [shootKey, setShootKey] = useState<number | null>(null);
+  const [boatLoaded, setBoatLoaded] = useState(false);
 
   // Effects read the theme when they fire, not when they were scheduled
   const themeRef = useRef<EffectTheme>("light");
@@ -65,14 +74,19 @@ export const EasterEgg = () => {
     setBoatKey(now);
   }, []);
 
-  /** Confetti for every theme; the dark one adds a shooting star and a boat. */
+  /** Confetti for every theme; the dark one adds a shooting star and a boat, which the toast shows too. */
   const play = useCallback(
     (theme: EffectTheme) => {
       fireConfetti(theme);
-      if (theme === "dark" && !prefersReducedMotion()) {
-        setShootKey(Date.now());
-        sailBoat(true);
-      }
+      if (theme !== "dark") return;
+      if (!prefersReducedMotion()) setShootKey(Date.now());
+      loadPicture(boat.src).then(
+        () => {
+          setBoatLoaded(true);
+          sailBoat(true);
+        },
+        () => {},
+      );
     },
     [sailBoat],
   );
@@ -95,9 +109,15 @@ export const EasterEgg = () => {
 
     const tick = () => {
       if (prefersReducedMotion() || isScreensaverPaused()) return;
-      const theme = themeRef.current;
-      spawnIdleParticle(theme);
-      if (theme === "dark" && ticks % BOAT_EVERY_TICKS === 0) sailBoat();
+      // A picture that arrives after the screensaver has stopped stays away
+      const show = (src: string, appear: () => void) =>
+        loadPicture(src).then(() => spawnTimer !== undefined && appear(), () => {});
+      if (themeRef.current === "dark") {
+        spawnIdleParticle();
+        if (ticks % BOAT_EVERY_TICKS === 0) show(boat.src, sailBoat);
+      } else {
+        show(scraps.src, () => spawnIdleParticle(scraps.src));
+      }
       ticks++;
     };
 
@@ -160,7 +180,7 @@ export const EasterEgg = () => {
           }}
         >
           <div className="fx-boat-bob">
-            <PaperBoat glow={false} className="w-14 sm:w-20 h-auto" />
+            <PaintedBoat className="w-20 sm:w-28" />
           </div>
         </div>
       )}
@@ -184,10 +204,10 @@ export const EasterEgg = () => {
             key={active}
             className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-300 px-5 py-3 rounded-2xl bg-card border border-primary/30 shadow-lg text-sm font-semibold text-card-foreground flex items-center gap-2.5"
           >
-            {active === "congb812" ? (
-              <PaperBoat glow={false} className="w-7 h-auto shrink-0" />
+            {active === "congb812" && boatLoaded ? (
+              <PaintedBoat className="-my-1 w-7 shrink-0" />
             ) : (
-              <StarDeco className="w-4 h-4 shrink-0 text-primary-ink" />
+              <StarDeco className={cn("h-4 shrink-0 text-primary-ink", active === "congb812" ? "w-7" : "w-4")} />
             )}
             <span>{t(active)}</span>
           </div>

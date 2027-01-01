@@ -44,16 +44,17 @@ test.describe("idle screensaver", () => {
     await expect(particles(page)).toHaveCount(0);
   });
 
-  test("stays quiet until 13 s of idling, then spawns stars", async ({ page }) => {
+  test("stays quiet until 13 s of idling, then spawns painted paper scraps", async ({ page }) => {
     await open(page);
     await freeze(page);
     await page.clock.runFor(IDLE_MS - 1_000);
     await expect(particles(page)).toHaveCount(0);
     await page.clock.runFor(2_000);
-    await expect(particles(page).first()).toHaveAttribute("data-idle-fx", "star");
+    await expect(particles(page).first()).toHaveAttribute("data-idle-fx", "scrap");
+    await expect(particles(page).first()).toHaveCSS("background-image", /day-scraps\.[\w-]+\.webp/);
   });
 
-  test("spawns about one star a second and never more than 10 at once", async ({ page }) => {
+  test("spawns about one scrap a second and never more than 10 at once", async ({ page }) => {
     await open(page);
     await freeze(page);
     await page.evaluate(() => {
@@ -66,7 +67,10 @@ test.describe("idle screensaver", () => {
           });
       }).observe(document.body, { childList: true });
     });
-    await page.clock.runFor(IDLE_MS + 10_000);
+    // the first scrap waits for its picture, in real time
+    await page.clock.runFor(IDLE_MS);
+    await expect(particles(page)).toHaveCount(1);
+    await page.clock.runFor(10_000);
     const spawned = await page.evaluate(() => (window as unknown as { __spawned: number }).__spawned);
     expect(spawned).toBeGreaterThanOrEqual(8);
     expect(spawned).toBeLessThanOrEqual(13);
@@ -80,17 +84,17 @@ test.describe("idle screensaver", () => {
   test("particles are decorative: aria-hidden, below dialogs and below the navbar", async ({ page }) => {
     await open(page);
     await page.clock.runFor(IDLE_MS + 1_000);
-    const star = particles(page).first();
-    await expect(star).toHaveCount(1);
-    await expect(star).toHaveAttribute("aria-hidden", "true");
-    const starZ = await star.evaluate((el) => Number(getComputedStyle(el).zIndex));
-    expect(starZ).toBeLessThan(50);
+    const scrap = particles(page).first();
+    await expect(scrap).toHaveCount(1);
+    await expect(scrap).toHaveAttribute("aria-hidden", "true");
+    const scrapZ = await scrap.evaluate((el) => Number(getComputedStyle(el).zIndex));
+    expect(scrapZ).toBeLessThan(50);
 
     await page.getByRole("button", { name: "Read Case Study" }).first().click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
     const dialogZ = await dialog.evaluate((el) => Number(getComputedStyle(el).zIndex));
-    expect(starZ).toBeLessThan(dialogZ);
+    expect(scrapZ).toBeLessThan(dialogZ);
   });
 
   const inputs: [string, (page: Page) => Promise<unknown>][] = [
@@ -172,18 +176,18 @@ test.describe("idle screensaver", () => {
 test.describe("idle screensaver, CONGB812 (dark)", () => {
   test.use({ colorScheme: "dark" });
 
-  test("rises as fireflies in sunflower / pale blue instead of big stars, and a paper boat sails", async ({
+  test("rises as fireflies in sunflower / pale blue instead of paper scraps, and the painted boat sails", async ({
     page,
   }) => {
     await open(page);
     await page.clock.runFor(IDLE_MS + 3_000);
     const fireflies = particles(page);
     expect(await fireflies.count()).toBeGreaterThan(0);
-    await expect(page.locator('[data-idle-fx="star"]')).toHaveCount(0);
+    await expect(page.locator('[data-idle-fx="scrap"]')).toHaveCount(0);
     await expect(fireflies.first()).toHaveAttribute("data-idle-fx", "firefly");
     await expect(fireflies.first()).toHaveAttribute("aria-hidden", "true");
     await expect(page.locator('[data-easter-fx="boat"]')).toHaveCount(1);
-    await expect(page.locator('[data-easter-fx="boat"] svg')).toHaveCount(1);
+    await expect(page.locator('[data-easter-fx="boat"] img')).toHaveAttribute("src", /\/boat\.[\w-]+\.webp/);
   });
 
   test("never more than 10 fireflies at once", async ({ page }) => {
@@ -195,12 +199,12 @@ test.describe("idle screensaver, CONGB812 (dark)", () => {
     }
   });
 
-  test("follows the theme at spawn time: switching to light brings the stars back", async ({ page }) => {
+  test("follows the theme at spawn time: switching to light brings the scraps back", async ({ page }) => {
     await open(page);
     await page.getByRole("button", { name: "Switch to CONGBDAY (light)" }).click();
     await expect(page.locator("html")).not.toHaveClass(/dark/);
     await page.clock.runFor(IDLE_MS + 2_000);
-    await expect(particles(page).first()).toHaveAttribute("data-idle-fx", "star");
+    await expect(particles(page).first()).toHaveAttribute("data-idle-fx", "scrap");
     await expect(page.locator('[data-idle-fx="firefly"]')).toHaveCount(0);
   });
 

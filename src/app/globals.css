@@ -150,7 +150,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .boat-drift, .plane-drift, .balloon-sway, .skeleton, .star-twinkle, .cloud-drift, .mist-drift,
-  .ill-float, .ill-dash, .ill-draw, .ill-wave, .ill-ripple, .fx-boat, .fx-boat-bob, .fx-shooting-star { animation: none; }
+  .ill-float, .ill-dash, .ill-draw, .ill-wave, .ill-ripple { animation: none; }
+  .fx-boat, .fx-shooting-star { display: none; }
   .ill-dash { stroke-dasharray: 3 5; }
   .ill-hover, .group:hover .ill-hover { transform: none; }
 }
