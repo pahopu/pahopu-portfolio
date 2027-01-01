@@ -39,11 +39,16 @@ const pick = <T,>(items: readonly T[]): T => items[Math.floor(Math.random() * it
 
 /* ───── Confetti ───── */
 
+/** One layer for every burst. It draws on the page: by default the library draws in a worker made from a blob,
+    which our Content Security Policy blocks, and then the layer stays blank. */
+let cannon: confetti.CreateTypes | undefined;
+
 /** The library loads here, the first time it is wanted, and not with the page. */
 export async function fireConfetti(theme: EffectTheme) {
   if (prefersReducedMotion()) return;
-  const confetti = await import("canvas-confetti").then((m) => m.default, () => null);
-  if (!confetti) return;
+  const library = await import("canvas-confetti").then((m) => m.default, () => null);
+  if (!library) return;
+  const confetti = (cannon ??= library.create(undefined, { resize: true, useWorker: false }));
   if (theme === "dark") {
     fireSparkles(confetti);
     return;
@@ -58,7 +63,7 @@ export async function fireConfetti(theme: EffectTheme) {
 }
 
 /** CONGB812: small, slow, floaty stardust instead of big falling paper. */
-function fireSparkles(fire: typeof confetti) {
+function fireSparkles(fire: confetti.CreateTypes) {
   const base = {
     colors: [...PALETTES.dark],
     shapes: ["star", "circle"] as confetti.Shape[],

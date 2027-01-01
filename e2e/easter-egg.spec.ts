@@ -145,11 +145,36 @@ test.describe("reduced motion", () => {
 test.describe("confetti without reduced motion", () => {
   test.use({ colorScheme: "light", ...savedTheme("light"), contextOptions: { reducedMotion: "no-preference" } });
 
-  test("typing draws a confetti canvas", async ({ page }) => {
-    await open(page);
-    await page.keyboard.type("congbday");
-    await expect(page.locator("canvas").first()).toBeAttached();
-  });
+  /** How many pixels the confetti layer has drawn. A canvas that is there but blank counts as 0. */
+  const paintedPixels = (page: Page) =>
+    page.evaluate(() => {
+      const layer = document.querySelector("canvas");
+      if (!layer?.width || !layer.height) return 0;
+      const copy = document.createElement("canvas");
+      copy.width = layer.width;
+      copy.height = layer.height;
+      const context = copy.getContext("2d")!;
+      context.drawImage(layer, 0, 0);
+      return context.getImageData(0, 0, copy.width, copy.height).data.filter((v, i) => i % 4 === 3 && v > 0).length;
+    });
+
+  for (const word of ["congbday", "congb812"]) {
+    test(`"${word}" draws confetti under the site's security headers, then takes the layer away`, async ({ page }) => {
+      const blocked: string[] = [];
+      page.on("console", (m) => m.text().includes("Content Security Policy") && blocked.push(m.text()));
+      const response = await page.goto("/en");
+      const csp = response?.headers()["content-security-policy"];
+      expect(csp).toContain("script-src 'self' 'unsafe-inline';");
+      expect(csp).not.toMatch(/blob:|worker-src/);
+      await page.waitForLoadState("networkidle");
+      await expect(status(page)).toBeAttached();
+
+      await page.keyboard.type(word);
+      await expect.poll(() => paintedPixels(page), { intervals: [100] }).toBeGreaterThan(500);
+      await expect(page.locator("canvas")).toHaveCount(0, { timeout: 15_000 });
+      expect(blocked).toEqual([]);
+    });
+  }
 });
 
 test.describe("logo click", () => {

@@ -1,4 +1,3 @@
-import confetti from "canvas-confetti";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   FIREFLY_COLORS,
@@ -13,14 +12,18 @@ import {
   toEffectTheme,
 } from "./easter-egg-fx";
 
-vi.mock("canvas-confetti", () => ({ default: vi.fn() }));
+const { confetti, create } = vi.hoisted(() => {
+  const confetti = vi.fn();
+  return { confetti, create: vi.fn(() => confetti) };
+});
+vi.mock("canvas-confetti", () => ({ default: { create } }));
 
 const stubMotion = (reduce: boolean) =>
   vi.stubGlobal("matchMedia", (query: string) => ({ media: query, matches: reduce }));
 
 beforeEach(() => {
   vi.useFakeTimers();
-  vi.mocked(confetti).mockClear();
+  confetti.mockClear();
   stubMotion(false);
 });
 
@@ -49,12 +52,18 @@ describe("fireConfetti", () => {
   it.each(["light", "dark"] as const)("uses the %s palette and opts into reduced-motion handling", async (theme) => {
     await fireConfetti(theme);
     vi.runAllTimers();
-    const calls = vi.mocked(confetti).mock.calls;
+    const calls = confetti.mock.calls;
     expect(calls.length).toBeGreaterThanOrEqual(3);
     for (const [options] of calls) {
       expect(options?.disableForReducedMotion).toBe(true);
       expect(options?.colors).toEqual(PALETTES[theme]);
     }
+  });
+
+  it("draws every burst on one layer, without the blob worker that the Content Security Policy blocks", async () => {
+    await fireConfetti("light");
+    await fireConfetti("dark");
+    expect(create).toHaveBeenCalledExactlyOnceWith(undefined, { resize: true, useWorker: false });
   });
 
   it("does nothing at all when the user prefers reduced motion", async () => {
