@@ -25,6 +25,10 @@ const make = (over: Partial<Article>): Article => ({
   ...over,
 });
 
+it("dates things by the year, not by words that go stale in January", () => {
+  expect(JSON.stringify(ARTICLES)).not.toMatch(/(this|last) year|năm (nay|ngoái)/i);
+});
+
 describe("draft gating", () => {
   const draft = make({ slug: "draft", published: false });
   const live = make({ slug: "live", published: true, date: "2026-02-01" });

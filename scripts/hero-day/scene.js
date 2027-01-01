@@ -2,7 +2,8 @@
 // boat floats. The backdrop is painted three times, for wide screens, tablets and phones; the sun, the loose
 // cloud, the plane and the balloons are pieces of their own, so that they can move.
 import { between, rnd, seed } from '../hero-night/brush.js';
-import { mist, mix, sky, swell } from '../hero-night/kit.js';
+import { mist, mix, ramp, sky, swell } from '../hero-night/kit.js';
+import { shade } from '../hero-night/paint.js';
 import { bunch, cloud, INK, plane, scraps, sun } from './kit.js';
 
 const WHITE = ['#86abe4', '#a8c7f3', '#cfe1fb', '#eef5ff', '#ffffff'];
@@ -64,6 +65,16 @@ function bay(p, { size: [W, H], horizon, haze, road: [rx, strokes, spread], isle
 
 const PAPER = { wing: '#f6faff', near: '#dbe8fb', fold: '#b9cdf0', foldDark: '#8fabdd', light: '#ffffff', tint: '#c3d6f5', line: '#87a3d6', edge: '#ffffff', star: '#ffd83d', shadow: '#14509c' };
 
+// Brushed from the middle out, so its edge is the ends of the strokes.
+function patch(p) {
+  seed(17);
+  const at = ramp([[0, '#2760c6'], [0.45, '#3f86dd'], [0.7, '#a9d4fb'], [0.71, '#2a73ce'], [1, '#3f9fe2']]);
+  for (let i = 0; i < 700; i++) {
+    const a = between(0, 6.283), r = Math.sqrt(rnd()), x = 500 + Math.cos(a) * r * 370, y = 400 + Math.sin(a) * r * 330;
+    p.dab(x, y, between(90, 200), between(22, 44), (y < 540 ? -0.16 : 0) + between(-0.1, 0.1), shade(at((y - 70) / 660), between(-0.06, 0.06)), 0.7);
+  }
+}
+
 // size painted, width saved, most KB. Backdrops get no tooth of their own: day-grain.webp lies over them.
 const backdrop = (view, out, kb) => ({ size: VIEWS[view].size, out, kb, tooth: false, paint: (p) => bay(p, VIEWS[view]) });
 /* Named apart from the night's pictures, so that a request shows which hero it is for. */
@@ -73,6 +84,8 @@ export const pictures = {
   'day-phone': backdrop('phone', 780, 40),
   'day-plane': { size: [1000, 860], out: 560, kb: 14, tooth: true, paint(p) { seed(21); p.g.translate(1000, 0); p.g.scale(-1, 1); plane(p, PAPER); p.g.setTransform(1, 0, 0, 1, 0, 0); } },
   'day-balloons': { size: [420, 760], out: 260, kb: 10, tooth: true, paint(p) { seed(31); bunch(p, [[120, 200, 92, INK.pink, -0.16], [306, 176, 88, INK.orange, 0.16], [212, 120, 96, INK.yellow, 0], [214, 300, 84, INK.lime, 0.03]], [212, 620], 120); } },
+  // a loose patch of the same sky and sea, for the plane where there is no hero behind it: the 404 page
+  'day-patch': { size: [1000, 800], out: 520, kb: 20, tooth: true, paint: patch },
   'day-cloud': { size: [900, 460], out: 420, kb: 7, tooth: true, paint(p) { seed(41); cloud(p, put(TALL, 450, 420, 1.08), WHITE); } },
   'day-sun': { size: [500, 500], out: 260, kb: 7, tooth: true, paint(p) { seed(6); sun(p); } },
   'day-scraps': { size: [600, 100], out: 240, kb: 3, tooth: true, paint(p) { seed(3); scraps(p); } },

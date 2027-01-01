@@ -3,6 +3,7 @@
 // and the mist are pieces of their own, so that they can move.
 import { between, oval, rnd, seed } from './brush.js';
 import { afloat, boat, crescent, mist, sky, star, swell } from './kit.js';
+import { createPainter } from './paint.js';
 
 // An island of the bay, steep and round-shouldered, its foot lost in mist.
 function island(p, x, y, w, h, color) {
@@ -33,6 +34,14 @@ const VIEWS = {
     banks: [[40, 250], [860, 250]],
     swells: [[10, 3, 480], [80, 7, 420], [180, 10, 470], [290, 12, 520]],
     calm: (x, i) => i < 3 && x > 144 && x < 702,
+  },
+  // the picture chat apps show: the words stand on the sky at the left, so the land keeps low there
+  share: {
+    size: [1600, 840], horizon: 668, moon: [1440, 176], lamp: [1262, 742], pool: 1.05, halo: [470, 400],
+    isles: [[150, 220, 50, '#235680'], [20, 240, 84, '#1c4a73'], [905, 190, 62, '#265a85'], [1570, 290, 176, '#1d4c76']],
+    banks: [[60, 300], [1540, 340]],
+    swells: [[8, 3, 520], [52, 6, 460], [112, 9, 540]],
+    calm: () => false,
   },
 };
 const WATER_COLORS = ['#1b4a73', '#153f66', '#103558', '#0d2e4f'];
@@ -76,14 +85,38 @@ function lanternBoat(p) {
   afloat(p, '#143a5f', '#ffd890', ['#f0a848', '#ffcf78', '#d98f3c']);
 }
 
+const MOON = { size: [400, 400], out: 240, kb: 8, tooth: true, paint(p) { seed(6); crescent(p); } };
+const BOAT = { size: [1000, 900], out: 600, kb: 25, tooth: true, paint: lanternBoat };
+
+/* The same bay, moon and boat in one still picture. src/app/[locale]/opengraph-image writes the words on it. */
+function sharePicture(p) {
+  bay(p, VIEWS.share);
+  const place = ({ size: [w, h], paint }, x, y, width, turn = 0) => {
+    const canvas = document.createElement('canvas');
+    paint(createPainter(canvas, w, h));
+    p.g.save();
+    p.g.translate(x, y);
+    p.g.rotate(turn);
+    p.g.imageSmoothingQuality = 'high';
+    p.g.drawImage(canvas, -width / 2, (-width * h) / w / 2, width, (width * h) / w);
+    p.g.restore();
+  };
+  place(MOON, 1440, 176, 170);
+  seed(5);
+  for (const [x, y, r, color] of [[1236, 118, 17, '#cfe2f8'], [1046, 262, 12], [1530, 352, 12], [874, 92, 11], [420, 66, 9, '#cfe2f8']]) star(p, x, y, r, color);
+  for (const [x, y] of [[90, 72], [250, 108], [610, 84], [742, 50], [980, 158], [1120, 60], [1330, 66], [1386, 300], [1562, 66], [1092, 372], [1500, 440]]) p.painted(oval(x, y, 3.6, 3.4, 10, 0.08), '#e6f0fb', { rough: 0.4, size: 8, light: false });
+  place(BOAT, 1262, 604, 620, -0.025);
+}
+
 // size painted, width saved, most KB. Backdrops get no tooth of their own: grain.webp lies over them.
 const backdrop = (view, out, kb) => ({ size: VIEWS[view].size, out, kb, tooth: false, paint: (p) => bay(p, VIEWS[view]) });
 export const pictures = {
   wide: backdrop('wide', 1600, 69),
   tablet: backdrop('tablet', 1200, 69),
   phone: backdrop('phone', 780, 44),
-  boat: { size: [1000, 900], out: 600, kb: 25, tooth: true, paint: lanternBoat },
-  moon: { size: [400, 400], out: 240, kb: 8, tooth: true, paint(p) { seed(6); crescent(p); } },
+  boat: BOAT,
+  moon: MOON,
   mist: { size: [1200, 260], out: 560, kb: 7.7, paint(p) { seed(10); mist(p, 600, 130, 520, 76, '#7fabd2', { n: 170, alpha: 0.13 }); } },
   stars: { size: [300, 100], out: 150, kb: 4, tooth: true, paint(p) { seed(3); star(p, 50, 50, 42); star(p, 150, 50, 42, '#cfe2f8'); p.painted(oval(250, 50, 26, 25, 12, 0.08), '#e6f0fb', { rough: 1, size: 12, light: false }); } },
+  share: { size: VIEWS.share.size, out: 1200, kb: 180, tooth: true, paint: sharePicture },
 };

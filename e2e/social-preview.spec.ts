@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import sharp from "sharp";
 import { savedTheme } from "./theme-choice";
 
 const LOCALES = ["en", "vi"] as const;
@@ -6,17 +7,17 @@ const LOCALES = ["en", "vi"] as const;
 test.describe("social preview image and favicon wiring", () => {
   // `next build` only compiles the image route, it doesn't execute it. A Satori render that
   // fails (e.g. `width: "fit-content"`) still builds cleanly but serves an empty image in
-  // production, so fetch it for real and check the PNG header and dimensions.
+  // production, so fetch it for real and check what it holds. Chat apps skip a heavy picture.
   for (const locale of LOCALES) {
-    test(`/${locale}/opengraph-image is a real 1200x630 PNG`, async ({ request }) => {
+    test(`/${locale}/opengraph-image is a real 1200x630 JPEG a chat app will load`, async ({ request }) => {
       const res = await request.get(`/${locale}/opengraph-image`);
       expect(res.status()).toBe(200);
-      expect(res.headers()["content-type"]).toBe("image/png");
+      expect(res.headers()["content-type"]).toBe("image/jpeg");
       const body = await res.body();
-      expect(body.length).toBeGreaterThan(20_000);
-      expect(body.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
-      expect(body.readUInt32BE(16)).toBe(1200);
-      expect(body.readUInt32BE(20)).toBe(630);
+      expect(body.length).toBeGreaterThan(50_000);
+      expect(body.length).toBeLessThan(600_000);
+      const { format, width, height } = await sharp(body).metadata();
+      expect({ format, width, height }).toEqual({ format: "jpeg", width: 1200, height: 630 });
     });
 
     test(`/${locale} advertises og:image and twitter:image with size and alt`, async ({ page }) => {

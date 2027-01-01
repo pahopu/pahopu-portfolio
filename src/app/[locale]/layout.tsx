@@ -5,6 +5,7 @@ import { Navbar } from "@/components/shared/navbar";
 import { ScrollProgress } from "@/components/shared/scroll-progress";
 import { showWritingInNav } from "@/content/writing";
 import { routing } from "@/i18n/routing";
+import { ogImage } from "@/lib/og-image";
 import { buildStructuredData, fullName, SITE_URL, serializeJsonLd } from "@/lib/structured-data";
 import { cn } from "@/lib/utils";
 import type { Metadata, Viewport } from "next";
@@ -41,7 +42,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "seo" });
-  const ogImage = `/${locale}/opengraph-image`;
+  const images = [ogImage(locale, t("og_image_alt"))];
   const ogLocale = OG_LOCALE[locale] ?? OG_LOCALE.en;
   const alternateLocales = routing.locales
     .filter((l) => l !== locale)
@@ -82,14 +83,14 @@ export async function generateMetadata({
       title: t("og_title"),
       description: t("og_description"),
       siteName: "pahopu",
-      images: [{ url: ogImage, width: 1200, height: 630, alt: t("og_image_alt") }],
+      images,
     },
 
     twitter: {
       card: "summary_large_image",
       title: t("title"),
       description: t("twitter_description"),
-      images: [{ url: ogImage, width: 1200, height: 630, alt: t("og_image_alt") }],
+      images,
     },
 
     // The .ico (sizes "any") comes first so browsers that handle SVG prefer the SVG below it. The SVG

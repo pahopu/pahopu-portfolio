@@ -11,7 +11,7 @@ export const carPricePredictionRealListings: Article = {
   published: true,
   vi: carPricePredictionRealListingsVi,
   blocks: [
-    { type: "paragraph", content: ["Early this year a paper I co-authored was published: \"Car Price Analysis Using Data Collected from an Online Sales Platform\" (International Journal of Information Technology and Computer Science, 2026, DOI 10.5815/ijitcs.2026.01.07, open access). I am the second author. My part was supporting the data crawling, choosing and tuning the models, and drawing the evaluation charts."] },
+    { type: "paragraph", content: ["In early 2026 a paper I co-authored was published: \"Car Price Analysis Using Data Collected from an Online Sales Platform\" (International Journal of Information Technology and Computer Science, 2026, DOI 10.5815/ijitcs.2026.01.07, open access). I am the second author. My part was supporting the data crawling, choosing and tuning the models, and drawing the evaluation charts."] },
     { type: "paragraph", content: ["This post is the short, plain version: what we did, what the numbers say, and what I would not over-claim."] },
     { type: "heading", level: 2, text: "The question" },
     { type: "paragraph", content: ["Can we predict the asking price of a used car in Vietnam from the data on its listing page? Most earlier work we read used ready-made datasets. We wanted to build one ourselves from a real marketplace, because real listings are messy in ways a clean dataset hides."] },

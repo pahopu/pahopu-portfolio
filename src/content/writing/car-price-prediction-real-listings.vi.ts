@@ -3,9 +3,9 @@ import { b, type ArticleText } from "./types";
 export const carPricePredictionRealListingsVi: ArticleText = {
   title: "Những gì mình học được khi dự đoán giá xe cũ từ một sàn rao bán thật",
   description:
-    "Đầu năm nay, một bài báo mình đồng tác giả đã được đăng. Bài này là phiên bản ngắn và dễ hiểu: nhóm đã làm gì, các con số nói gì, và những gì mình không muốn nói quá.",
+    "Đầu năm 2026, một bài báo mình đồng tác giả đã được đăng. Bài này là phiên bản ngắn và dễ hiểu: nhóm đã làm gì, các con số nói gì, và những gì mình không muốn nói quá.",
   blocks: [
-    { type: "paragraph", content: ["Đầu năm nay, một bài báo mình đồng tác giả đã được đăng: \"Car Price Analysis Using Data Collected from an Online Sales Platform\" (International Journal of Information Technology and Computer Science, 2026, DOI 10.5815/ijitcs.2026.01.07, truy cập mở). Mình là tác giả thứ hai. Phần của mình là hỗ trợ thu thập dữ liệu, chọn và tinh chỉnh mô hình, và vẽ các biểu đồ đánh giá."] },
+    { type: "paragraph", content: ["Đầu năm 2026, một bài báo mình đồng tác giả đã được đăng: \"Car Price Analysis Using Data Collected from an Online Sales Platform\" (International Journal of Information Technology and Computer Science, 2026, DOI 10.5815/ijitcs.2026.01.07, truy cập mở). Mình là tác giả thứ hai. Phần của mình là hỗ trợ thu thập dữ liệu, chọn và tinh chỉnh mô hình, và vẽ các biểu đồ đánh giá."] },
     { type: "paragraph", content: ["Bài này là phiên bản ngắn và dễ hiểu: nhóm đã làm gì, các con số nói gì, và những gì mình không muốn nói quá."] },
     { type: "heading", level: 2, text: "Câu hỏi đặt ra" },
     { type: "paragraph", content: ["Liệu có thể dự đoán giá rao bán của một chiếc xe cũ ở Việt Nam từ dữ liệu trên trang rao bán không? Phần lớn các nghiên cứu trước mà nhóm đọc dùng bộ dữ liệu có sẵn. Nhóm muốn tự xây bộ dữ liệu từ một sàn thật, vì tin rao thật lộn xộn theo những kiểu mà một bộ dữ liệu sạch không cho thấy."] },

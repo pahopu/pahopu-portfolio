@@ -21,7 +21,8 @@ Personal portfolio of **Pham Hoang Phuc**, built with **Next.js 16**, **TypeScri
 - **Spotify launcher** — the floating "pahopu's picks" pill (draggable, dockable to any corner) opens the official Spotify embed on click: nothing third-party loads before that, no autoplay, no audio files in the repo. Light plays *Nhớ Em 8 Lần* (CONGBDAY EP), dark plays *mặt trăng và hoa hướng dương* (CONGB812 EP); toggling the theme while it is open swaps the track. `Esc` or the close button dismisses it, and a credit line links to the track on Spotify
 - **CONGBDAY day hero** — the same bay by day, with a sun, balloons and a paper plane. Painted by `node scripts/paint-hero.mjs day` (at most 107 KB, 91 KB on phones, loaded only in this theme), and as still under `prefers-reduced-motion`
 - **Gyroscope parallax** — the hero's sky drifts with the phone
-- **Per-theme touches** — footer caption, scroll-progress bar whose head is a star (light) or a tiny paper boat (dark), and a themed 404 page
+- **Per-theme touches** — footer caption, scroll-progress bar whose head is a star (light) or a tiny paper boat (dark), and a 404 page with the night's lantern boat or the day's paper plane
+- **Share image** — `/[locale]/opengraph-image` writes the name and role over the painted night bay (`node scripts/paint-hero.mjs night share`) as a JPEG of about 130 KB. Raise `v` in `src/lib/og-image.ts` whenever the picture changes: chat apps keep the old one by its address
 - **Star cursor trail** — stars follow mouse/touch across the whole page; click burst effect
 - **Idle star screensaver** — animated stars drift across the screen when idle
 - **Custom SVG project illustrations** — each project has a hand-crafted illustration instead of a screenshot

@@ -14,8 +14,7 @@ const facet = (d: string, fill: string) => (
   <path key={d} d={d} fill={fill} stroke={fill} strokeWidth="3" strokeLinejoin="round" />
 );
 
-/* Returns plain SVG elements (no components or fragments) so the same drawing also works inside the
-   OG image renderer, which serialises <svg> children itself. Place inside a 200x140 viewBox. */
+/* Place inside a 200x140 viewBox. */
 export const boatArt = (colors: typeof BOAT_COLORS = BOAT_COLORS, water = true) => [
   water && <ellipse key="reflection" cx="104" cy="130" rx="78" ry="5" fill={colors.water} opacity="0.28" />,
   <g key="boat" transform="rotate(-3 100 100)">

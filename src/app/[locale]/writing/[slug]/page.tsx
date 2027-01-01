@@ -6,6 +6,7 @@ import { Footer } from "@/components/shared/footer";
 import { findVisibleArticle, localizeArticle, ARTICLES, draftsAllowed, showWritingInNav, visibleNow } from "@/content/writing";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { ogImage } from "@/lib/og-image";
 import { buildArticleJsonLd, SITE_URL, serializeJsonLd } from "@/lib/structured-data";
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!article) return {};
   const seo = await getTranslations({ locale, namespace: "seo" });
   const url = `${SITE_URL}/${locale}/writing/${article.slug}`;
-  const images = [{ url: `/${locale}/opengraph-image`, width: 1200, height: 630, alt: seo("og_image_alt") }];
+  const images = [ogImage(locale, seo("og_image_alt"))];
   return {
     title: article.title,
     description: article.description,

@@ -7,6 +7,7 @@ import { Reveal } from "@/components/shared/reveal";
 import { localizeArticle, publishedSlugs, showWritingInNav, visibleNow } from "@/content/writing";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { ogImage } from "@/lib/og-image";
 import { SITE_URL } from "@/lib/structured-data";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -22,6 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const hasPublished = articles.some((a) => a.published);
   const seo = await getTranslations({ locale, namespace: "seo" });
   const url = `${SITE_URL}/${locale}/writing`;
+  const images = [ogImage(locale, seo("og_image_alt"))];
   return {
     title: t("seo_title"),
     description: t("seo_description"),
@@ -38,13 +40,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: t("seo_description"),
       siteName: "pahopu",
       locale: locale === "vi" ? "vi_VN" : "en_US",
-      images: [{ url: `/${locale}/opengraph-image`, width: 1200, height: 630, alt: seo("og_image_alt") }],
+      images,
     },
     twitter: {
       card: "summary_large_image",
       title: t("seo_title"),
       description: t("seo_description"),
-      images: [{ url: `/${locale}/opengraph-image`, width: 1200, height: 630, alt: seo("og_image_alt") }],
+      images,
     },
   };
 }

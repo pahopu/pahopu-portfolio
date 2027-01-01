@@ -2,138 +2,51 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { getTranslations } from "next-intl/server";
+import sharp from "sharp";
 import { routing } from "@/i18n/routing";
-import { boatArt } from "@/components/shared/paper-boat";
+import { OG_IMAGE_SIZE } from "@/lib/og-image";
 
 // A route handler rather than the `opengraph-image` file convention, which allows only one static alt:
-// the alt comes from the layout's metadata, per language. `next build` renders each PNG once.
+// the alt comes from the layout's metadata, per language. `next build` renders each picture once.
 export const dynamic = "force-static";
-const size = { width: 1200, height: 630 };
-
-// CONGB812 palette (see globals.css). Flat colours only; Satori has no CSS variables.
-const C = {
-  deep: "#071B33",
-  navy: "#0E3458",
-  navySoft: "#25527B",
-  blue: "#5797CF",
-  paper: "#E3EDF7",
-  shade: "#BFCDE0",
-  fold: "#8CA6C6",
-  sunflower: "#F2C14E",
-};
-
-// Deterministic stardust so the render is reproducible. x/y are percentages of the canvas; the
-// left text column is kept sparse and dim so the copy stays high-contrast.
-const dust = (() => {
-  let seed = 812;
-  const next = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
-  return Array.from({ length: 70 }, () => {
-    const x = next() * 100;
-    const y = next() * 100;
-    const r = 1 + next() * 2.2;
-    const textZone = x < 66 && y > 14 && y < 88;
-    return { x, y, r, o: (textZone ? 0.18 : 0.35) + next() * (textZone ? 0.2 : 0.5) };
-  });
-})();
-
-const sparkle = (cx: number, cy: number, r: number) =>
-  `M${cx} ${cy - r} L${cx + r * 0.28} ${cy - r * 0.28} L${cx + r} ${cy} L${cx + r * 0.28} ${cy + r * 0.28} L${cx} ${cy + r} L${cx - r * 0.28} ${cy + r * 0.28} L${cx - r} ${cy} L${cx - r * 0.28} ${cy - r * 0.28} Z`;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
+const file = (name: string) => readFile(path.join(process.cwd(), name));
+
 export async function GET(_request: Request, { params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "seo" });
-  const font = await readFile(path.join(process.cwd(), "public/fonts/DVN-Fredoka-Bold.ttf"));
+  const [painting, font] = await Promise.all([
+    file("src/assets/hero-night/share.webp"),
+    file("public/fonts/DVN-Fredoka-Bold.ttf"),
+  ]);
 
-  return new ImageResponse(
+  // Only the words: they stay on the sky, inside x 80..760, y 100..480 of the painting.
+  const words = new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          position: "relative",
-          background: `linear-gradient(160deg, ${C.deep} 0%, ${C.navy} 55%, ${C.navySoft} 100%)`,
-          fontFamily: "Fredoka",
-        }}
-      >
-        {/* Moonlit glow behind the boat */}
-        <div
-          style={{
-            position: "absolute",
-            left: 700,
-            top: 120,
-            width: 520,
-            height: 520,
-            borderRadius: 260,
-            background: "radial-gradient(circle, rgba(87,151,207,0.38) 0%, rgba(87,151,207,0) 68%)",
-            display: "flex",
-          }}
-        />
-
-        {/* Stardust */}
-        {dust.map((d, i) => (
-          <div
-            key={i}
-            style={{
-              position: "absolute",
-              left: `${d.x}%`,
-              top: `${d.y}%`,
-              width: d.r * 2,
-              height: d.r * 2,
-              borderRadius: d.r,
-              background: i % 9 === 0 ? C.sunflower : C.paper,
-              opacity: d.o,
-              display: "flex",
-            }}
-          />
-        ))}
-
-        {/* Crescent moon + a few four-point sparkles */}
-        <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: "absolute", left: 0, top: 0 }}>
-          <path d="M1062 84 A56 56 0 1 0 1114 142 A46 46 0 1 1 1062 84 Z" fill={C.sunflower} />
-          <path d={sparkle(930, 110, 13)} fill={C.paper} opacity="0.85" />
-          <path d={sparkle(1136, 268, 9)} fill={C.sunflower} opacity="0.8" />
-          <path d={sparkle(742, 196, 8)} fill={C.paper} opacity="0.6" />
-        </svg>
-
-        {/* Paper boat (same drawing as the site's PaperBoat) with a soft waterline */}
-        <svg
-          width="400"
-          height="280"
-          viewBox="0 0 200 140"
-          style={{ position: "absolute", left: 760, top: 290 }}
-        >
-          {boatArt({ paper: C.paper, shade: C.shade, fold: C.fold, water: C.blue, star: C.sunflower })}
-        </svg>
-
-        {/* Copy: stays inside x 80..740, y 150..480 */}
-        <div
-          style={{
-            position: "absolute",
-            left: 80,
-            top: 150,
-            width: 680,
-            display: "flex",
-            flexDirection: "column",
-          }}
-        >
-          <div style={{ display: "flex", fontSize: 92, lineHeight: 1.05, color: C.paper, letterSpacing: -1 }}>
-            {t("og_image_name")}
-          </div>
-          <div style={{ display: "flex", fontSize: 50, lineHeight: 1.2, color: C.sunflower, marginTop: 14 }}>
-            {t("og_image_role")}
-          </div>
-          <div style={{ display: "flex", height: 4, width: 96, background: C.blue, borderRadius: 2, marginTop: 34 }} />
-          <div style={{ display: "flex", fontSize: 30, lineHeight: 1.3, color: C.shade, marginTop: 30 }}>
-            {t("og_image_proof")}
-          </div>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", padding: "100px 440px 0 80px", fontFamily: "Fredoka" }}>
+        <div style={{ display: "flex", fontSize: 92, lineHeight: 1.05, color: "#E3EDF7", letterSpacing: -1 }}>
+          {t("og_image_name")}
+        </div>
+        <div style={{ display: "flex", fontSize: 56, lineHeight: 1.2, color: "#F2C14E", marginTop: 12 }}>
+          {t("og_image_role")}
+        </div>
+        <div style={{ display: "flex", height: 4, width: 96, background: "#5797CF", borderRadius: 2, marginTop: 24 }} />
+        <div style={{ display: "flex", fontSize: 36, lineHeight: 1.3, color: "#E3EDF7", marginTop: 20 }}>
+          {t("og_image_proof")}
         </div>
       </div>
     ),
-    { ...size, fonts: [{ name: "Fredoka", data: font, weight: 700, style: "normal" }] }
+    { ...OG_IMAGE_SIZE, fonts: [{ name: "Fredoka", data: font, weight: 700, style: "normal" }] }
   );
+
+  // JPEG: brushwork as a PNG is over 1 MB, and chat apps skip heavy pictures. Full chroma keeps the letters sharp.
+  const jpeg = await sharp(painting)
+    .composite([{ input: Buffer.from(await words.arrayBuffer()) }])
+    .jpeg({ quality: 88, chromaSubsampling: "4:4:4", mozjpeg: true })
+    .toBuffer();
+  return new Response(new Uint8Array(jpeg), { headers: { "Content-Type": "image/jpeg" } });
 }
