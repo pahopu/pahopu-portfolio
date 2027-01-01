@@ -21,10 +21,6 @@ export const IllustrationDefs = () => (
         {stop("0.65", "var(--ill-paper)")}
         {stop("1", "var(--ill-paper-shade)")}
       </linearGradient>
-      <radialGradient id="ill-mist" cx="50%" cy="50%" r="50%">
-        {stop("0", "var(--ill-dust)", 0.28)}
-        {stop("1", "var(--ill-dust)", 0)}
-      </radialGradient>
       {/* tiny stardust, tiled */}
       <pattern id="ill-dust" width="97" height="83" patternUnits="userSpaceOnUse">
         <g style={{ fill: "var(--ill-dust)" }}>

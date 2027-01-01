@@ -1,6 +1,6 @@
 "use client";
 
-import { HeroNightSky, NightMoon } from "@/components/sections/hero-night-sky";
+import { HeroNightSky } from "@/components/sections/hero-night-sky";
 import { HeroDaySky } from "@/components/sections/hero-day-sky";
 import { buttonVariants } from "@/components/ui/button";
 import { HERO_SOCIALS } from "@/constants";
@@ -67,11 +67,14 @@ export const Hero = () => {
       const x = Math.max(-20, Math.min(20, (e.gamma ?? 0) * 0.18));
       const y = Math.max(-15, Math.min(15, ((e.beta ?? 45) - 45) * 0.12));
       skyRef.current.style.transform = `translate(${x}px, ${y}px)`;
+      skyRef.current.style.setProperty("--tilt", `${-x}px ${-y}px`);
     };
     window.addEventListener("deviceorientation", handler);
     return () => {
       window.removeEventListener("deviceorientation", handler);
-      if (sky) sky.style.transform = "";
+      if (!sky) return;
+      sky.style.transform = "";
+      sky.style.removeProperty("--tilt");
     };
   }, [reduceMotion]);
 
@@ -96,27 +99,11 @@ export const Hero = () => {
         )}
       </AnimatePresence>
 
-      {/* ── Night sky (CONGB812): stardust, sparkles, drifting paper boat ─── */}
+      {/* ── Night sky (CONGB812): the painted bay, thin moon, drifting lantern boat ── */}
       <AnimatePresence>
         {mounted && isDark && (
           <motion.div key="night" className="absolute inset-0 pointer-events-none select-none" {...skyFade}>
             <HeroNightSky />
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* ── Moon — own AnimatePresence for independent rise/set ─────── */}
-      <AnimatePresence>
-        {mounted && isDark && (
-          <motion.div
-            key="moon"
-            className="absolute top-3 right-4 xl:top-[6%] xl:right-[7%] pointer-events-none select-none"
-            initial={reduceMotion ? false : { y: -60, opacity: 0, scale: 0.7 }}
-            animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={reduceMotion ? { opacity: 0 } : { y: -50, opacity: 0, scale: 0.8, transition: { duration: 0.45 } }}
-            transition={{ type: "spring", stiffness: 80, damping: 18, delay: 0.15 }}
-          >
-            <NightMoon className="w-14 h-14 xl:w-24 xl:h-24 drop-shadow-[0_0_22px_rgba(255,241,201,0.35)]" />
           </motion.div>
         )}
       </AnimatePresence>

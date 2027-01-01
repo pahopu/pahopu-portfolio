@@ -93,10 +93,3 @@ export const Cloud = ({ className, variant = "cumulus", flip = false, satellite 
     </svg>
   );
 };
-
-/* Dark theme: a soft band of drifting mist instead of daytime clouds */
-export const MistBand = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 400 120" preserveAspectRatio="none" className={cn("pointer-events-none select-none", className)} aria-hidden focusable="false">
-    <ellipse cx="200" cy="60" rx="200" ry="60" fill="url(#ill-mist)" />
-  </svg>
-);
