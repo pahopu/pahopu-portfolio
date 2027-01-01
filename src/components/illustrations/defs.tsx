@@ -1,4 +1,4 @@
-/* Shared SVG defs for every paper-craft illustration (project art, clouds, mist).
+/* Shared SVG defs for every paper-craft illustration (project art).
    Rendered once per page; illustrations reference these by id. Colours come from the
    --ill-* CSS tokens, so one set of defs serves both themes. */
 const stop = (offset: string, color: string, opacity = 1) => (
@@ -41,9 +41,6 @@ export const IllustrationDefs = () => (
       </pattern>
       <filter id="ill-shadow" x="-20%" y="-20%" width="140%" height="150%">
         <feDropShadow dx="0" dy="3" stdDeviation="3" style={{ floodColor: "var(--ill-shadow)" }} floodOpacity="0.32" />
-      </filter>
-      <filter id="ill-soft" x="-10%" y="-10%" width="120%" height="120%">
-        <feGaussianBlur stdDeviation="1.4" />
       </filter>
       <filter id="ill-grain" x="0" y="0" width="100%" height="100%">
         <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" />

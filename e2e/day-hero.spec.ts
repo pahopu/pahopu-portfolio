@@ -1,68 +1,129 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { savedTheme } from "./theme-choice";
+
+// The painted CONGBDAY hero (scripts/hero-day). Next names the files day-<name>.<hash>.webp.
+const ART = /\/day-(wide|tablet|phone|sun|cloud|balloons|plane|scraps|grain)\.[\w-]+\.webp/;
+
+const SIZES = [
+  [320, 568], [390, 844], [430, 932], [667, 375], [844, 390], [768, 1024], [820, 1180], [1024, 768], [1024, 1366], [1180, 820],
+  [1280, 720], [1366, 768], [1440, 900], [1920, 1080], [2560, 1080],
+] as const;
+
+const scene = (page: Page) => page.locator("#home [aria-hidden]:has(picture)");
+
+/** Every painted piece that is cut off, or touches the copy, a button, an icon or (at rest) the music pill. */
+const touching = (page: Page, drift?: { plane: string; balloons: string }) =>
+  page.evaluate((drift) => {
+    const home = document.querySelector("#home")!;
+    const keepClear: [string, DOMRect][] = [...home.querySelectorAll(".container a")].map((a) => [a.textContent || a.getAttribute("aria-label")!, a.getBoundingClientRect()]);
+    const walker = document.createTreeWalker(home.querySelector(".container")!, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (!node.textContent?.trim() || node.parentElement?.closest(".sr-only")) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      for (const r of range.getClientRects()) keepClear.push([node.textContent, r]);
+    }
+    const pill = [...document.querySelectorAll("button")].find((b) => /pahopu's picks|nhạc của pahopu/.test(b.getAttribute("aria-label") ?? b.textContent ?? ""));
+    if (!drift && pill) keepClear.push(["music pill", pill.getBoundingClientRect()]);
+    const sky = home.querySelector("[aria-hidden]:has(picture)")!;
+    sky.querySelector<HTMLElement>(".plane-drift")!.style.transform = drift?.plane ?? "";
+    sky.querySelector<HTMLElement>(".balloon-sway")!.style.transform = drift?.balloons ?? "";
+    // the painted part of each picture, without its empty margin: [left, top, right, bottom]
+    const painted: Record<string, number[]> = { sun: [0.02, 0.02, 0.98, 0.98], cloud: [0.14, 0.16, 0.86, 0.96], balloons: [0.05, 0.02, 0.95, 0.98], plane: [0.03, 0.12, 0.97, 0.8] };
+    const pieces: [string, DOMRect][] = [...sky.querySelectorAll(".ill-float")].map((s) => ["scrap", s.getBoundingClientRect()]);
+    for (const img of sky.querySelectorAll<HTMLImageElement>("img:not(picture img)")) {
+      const name = img.src.match(/day-(\w+)/)![1], [l, t, r, b] = painted[name], box = img.getBoundingClientRect();
+      pieces.push([name, new DOMRect(box.x + box.width * l, box.y + box.height * t, box.width * (r - l), box.height * (b - t))]);
+    }
+    const bad: string[] = [], frame = home.getBoundingClientRect();
+    for (const [piece, p] of pieces) {
+      if (!p.width) continue;
+      for (const [what, t] of keepClear) if (t.width > 2 && p.left < t.right && p.right > t.left && p.top < t.bottom && p.bottom > t.top) bad.push(`${piece} on "${what}"`);
+      if (p.left < 0 || p.right > innerWidth || p.top < frame.top || p.bottom > frame.bottom) bad.push(`${piece} is cut off`);
+    }
+    return bad;
+  }, drift);
 
 test.describe("CONGBDAY hero", () => {
   test.use({ colorScheme: "light", ...savedTheme("light") });
 
-  test("draws a sun, a paper plane and confetti, and the plane drifts", async ({ page }) => {
+  test("paints the bay, and the plane, balloons and cloud drift", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/en");
-    const plane = page.locator("#home .plane-drift");
-    await expect(plane).toBeVisible();
-    expect(await plane.evaluate((el) => getComputedStyle(el).animationName)).toBe("plane-drift");
-    await expect(page.locator("#home .balloon-sway")).toBeAttached();
-    // the sky is a vertical gradient from the stylesheet, not a flat colour
-    const bg = await page.locator("#home").evaluate((el) => getComputedStyle(el).backgroundImage);
-    expect(bg).toContain("linear-gradient");
+    await expect(scene(page)).toHaveCSS("opacity", "1");
+    for (const name of ["plane-drift", "balloon-sway", "cloud-drift"]) await expect(page.locator(`#home .${name}`)).toHaveCSS("animation-name", name);
+    // until the pictures are in, the sky is a vertical gradient from the stylesheet
+    expect(await page.locator("#home").evaluate((el) => getComputedStyle(el).backgroundImage)).toContain("linear-gradient");
   });
 
-  test("prefers-reduced-motion freezes the plane, balloons, sun and sparkles", async ({ page }) => {
+  for (const locale of ["vi", "en"]) {
+    test(`every piece stays whole and off the copy, the buttons, the icons and the music pill (${locale})`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto(`/${locale}`);
+      await expect(scene(page)).toHaveCSS("opacity", "1");
+      await page.evaluate(() => document.fonts.ready);
+      const pill = page.getByRole("button", { name: /pahopu's picks|nhạc của pahopu/ });
+      for (const [width, height] of SIZES) {
+        await page.setViewportSize({ width, height });
+        await expect(pill).toBeVisible();
+        // the site's reduced-motion rule turns a resize into transitions of 0.01ms: let them end
+        await expect.poll(() => scene(page).evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
+        expect.soft(await touching(page), `${width}x${height} at rest`).toEqual([]);
+        // the far points of plane-drift and balloon-sway; the pill only has to be clear at rest
+        for (const drift of [
+          { plane: "translate(-2%, 2%) rotate(-2deg)", balloons: "rotate(-2.2deg)" },
+          { plane: "translate(1%, -4%) rotate(1.5deg)", balloons: "translateY(-2.5%) rotate(2.2deg)" },
+          { plane: "translate(3%, 1%) rotate(-1deg)", balloons: "rotate(-2.2deg)" },
+        ]) expect.soft(await touching(page, drift), `${width}x${height}, plane at ${drift.plane}`).toEqual([]);
+      }
+    });
+  }
+
+  for (const [width, height, backdrop, limit] of [[1440, 900, "wide", 107], [820, 1180, "tablet", 107], [1024, 768, "tablet", 107], [390, 844, "phone", 91]] as const) {
+    test(`loads one backdrop and at most ${limit} KB of pictures at ${width}x${height}`, async ({ page }) => {
+      const loaded = new Map<string, number>();
+      page.on("response", async (r) => {
+        const name = r.url().match(ART)?.[1];
+        if (name) loaded.set(name, (await r.body()).length);
+      });
+      await page.setViewportSize({ width, height });
+      await page.goto("/vi");
+      await expect.poll(() => [...loaded.keys()].sort()).toEqual([backdrop, "balloons", "cloud", "grain", "plane", "scraps", "sun"].sort());
+      expect([...loaded.values()].reduce((a, b) => a + b, 0) / 1024).toBeLessThanOrEqual(limit);
+    });
+  }
+
+  test("nothing in the scene moves under prefers-reduced-motion", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/en");
-    await expect(page.locator("#home .plane-drift")).toBeVisible();
-    for (const sel of [".plane-drift", ".balloon-sway", ".sun-spin", ".star-twinkle", ".cloud-near"]) {
-      expect(await page.locator(`#home ${sel}`).first().evaluate((el) => getComputedStyle(el).animationName), sel).toBe("none");
-    }
+    await expect(scene(page)).toHaveCSS("opacity", "1");
+    for (const name of ["plane-drift", "balloon-sway", "cloud-drift", "ill-float"]) await expect(page.locator(`#home .${name}`).first()).toHaveCSS("animation-name", "none");
+    await expect.poll(() => scene(page).evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
   });
 
-  test("keeps decoration out of the text column through the whole drift cycle", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "no-preference" });
-    for (const locale of ["en", "vi"]) {
-      for (const width of [1440, 1024, 390]) {
-        await page.setViewportSize({ width, height: 900 });
-        await page.goto(`/${locale}`);
-        await page.waitForTimeout(1500);
-        // sample the plane/balloon cycles at start, middle and end (paused, so the check is deterministic)
-        for (const at of [0, 9, 18]) {
-          await page.addStyleTag({
-            content: `#home .plane-drift, #home .balloon-sway { animation-play-state: paused !important; animation-delay: -${at}s !important; }`,
-          });
-          const overlaps = await page.evaluate(() => {
-            const home = document.querySelector("#home")!;
-            const texts: DOMRect[] = [];
-            const walker = document.createTreeWalker(home.querySelector(".container")!, NodeFilter.SHOW_TEXT);
-            while (walker.nextNode()) {
-              const n = walker.currentNode;
-              if (!n.textContent?.trim() || n.parentElement?.closest(".sr-only")) continue;
-              const r = document.createRange();
-              r.selectNodeContents(n);
-              texts.push(...[...r.getClientRects()].filter((x) => x.width > 2));
-            }
-            const bad: string[] = [];
-            home.querySelectorAll(":scope > div:first-child svg").forEach((svg) => {
-              const b = svg.getBoundingClientRect();
-              if (!b.width) return;
-              // clouds and the sun's halo are soft backdrop; hard-edged pieces must stay clear of the copy
-              const vb = svg.getAttribute("viewBox");
-              if (vb === "0 0 200 200" || vb === "0 0 220 120") return;
-              if (texts.some((t) => b.left < t.right + 3 && b.right > t.left - 3 && b.top < t.bottom + 3 && b.bottom > t.top - 3)) bad.push(`${vb}`);
-            });
-            return bad;
-          });
-          expect(overlaps, `${locale} @${width}px, t=${at}s`).toEqual([]);
-        }
-      }
-    }
+  test("the introduction stays the largest contentful paint", async ({ page }) => {
+    await page.addInitScript(() => {
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries() as (PerformanceEntry & { element?: Element })[]) (window as unknown as { __lcp: string }).__lcp = e.element?.tagName ?? "";
+      }).observe({ type: "largest-contentful-paint", buffered: true });
+    });
+    await page.goto("/vi");
+    await expect(scene(page)).toHaveCSS("opacity", "1");
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => (window as unknown as { __lcp: string }).__lcp)).toMatch(/^(P|SPAN|H1)$/);
+  });
+});
+
+test.describe("CONGB812", () => {
+  test.use(savedTheme("dark"));
+  test("never loads the day pictures", async ({ page }) => {
+    const loaded: string[] = [];
+    page.on("request", (r) => ART.test(r.url()) && loaded.push(r.url()));
+    await page.goto("/vi");
+    await expect(page.locator("#home .boat-drift")).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    expect(loaded).toEqual([]);
   });
 });
 

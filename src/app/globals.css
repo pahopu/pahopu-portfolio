@@ -68,14 +68,9 @@
 }
 
 /* Parallax drift: far layers are slower and smaller than near ones */
-@keyframes cloud-drift-near {
-  0%   { transform: translate3d(-12px, 0, 0); }
-  100% { transform: translate3d(36px, -6px, 0); }
-}
-
-@keyframes cloud-drift-far {
-  0%   { transform: translate3d(14px, 0, 0); }
-  100% { transform: translate3d(-22px, 3px, 0); }
+@keyframes cloud-drift {
+  0%   { transform: translate3d(-5%, 0, 0); }
+  100% { transform: translate3d(6%, 0, 0); }
 }
 
 @keyframes mist-drift {
@@ -108,8 +103,7 @@
   100% { transform: scale(1.5); opacity: 0; }
 }
 
-.cloud-near { animation: cloud-drift-near 60s ease-in-out infinite alternate; }
-.cloud-far  { animation: cloud-drift-far 90s ease-in-out infinite alternate; }
+.cloud-drift { animation: cloud-drift 40s ease-in-out infinite alternate; }
 .mist-drift { animation: mist-drift 45s ease-in-out infinite alternate; }
 
 .ill-float  { animation: ill-float 4.5s ease-in-out infinite; }
@@ -132,19 +126,16 @@
   50%      { opacity: var(--twinkle-max, 0.9); }
 }
 
+/* in parts of the piece's own size, so that no screen carries it into the text */
 @keyframes plane-drift {
-  0%   { transform: translate(0, 0) rotate(-3deg); }
-  50%  { transform: translate(12px, -14px) rotate(1.5deg); }
-  100% { transform: translate(22px, 4px) rotate(-1deg); }
+  0%   { transform: translate(-2%, 2%) rotate(-2deg); }
+  50%  { transform: translate(1%, -4%) rotate(1.5deg); }
+  100% { transform: translate(3%, 1%) rotate(-1deg); }
 }
 
 @keyframes balloon-sway {
-  0%, 100% { transform: translateY(0) rotate(-2.5deg); }
-  50%      { transform: translateY(-9px) rotate(2.5deg); }
-}
-
-@keyframes sun-spin {
-  to { transform: rotate(360deg); }
+  0%, 100% { transform: rotate(-2.2deg); }
+  50%      { transform: translateY(-2.5%) rotate(2.2deg); }
 }
 
 @keyframes skeleton-shimmer {
@@ -153,13 +144,12 @@
 }
 
 .boat-drift   { animation: boat-drift 16s ease-in-out infinite alternate; will-change: transform; }
-.plane-drift  { animation: plane-drift 18s ease-in-out infinite alternate; will-change: transform; }
-.balloon-sway { animation: balloon-sway 7s ease-in-out infinite; transform-origin: 50% 100%; }
-.sun-spin     { animation: sun-spin 140s linear infinite; transform-origin: 50% 50%; transform-box: fill-box; }
+.plane-drift  { animation: plane-drift 16s ease-in-out infinite alternate; will-change: transform; }
+.balloon-sway { animation: balloon-sway 8s ease-in-out infinite; transform-origin: 50% 100%; }
 .star-twinkle { animation: star-twinkle var(--twinkle-duration, 3.5s) ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .boat-drift, .plane-drift, .balloon-sway, .sun-spin, .skeleton, .star-twinkle, .cloud-near, .cloud-far, .mist-drift,
+  .boat-drift, .plane-drift, .balloon-sway, .skeleton, .star-twinkle, .cloud-drift, .mist-drift,
   .ill-float, .ill-dash, .ill-draw, .ill-wave, .ill-ripple, .fx-boat, .fx-boat-bob, .fx-shooting-star { animation: none; }
   .ill-dash { stroke-dasharray: 3 5; }
   .ill-hover, .group:hover .ill-hover { transform: none; }
@@ -273,13 +263,9 @@
   --blue-ink: #2d5bb8;
   --pink-ink: #b03e63;
   --orange-ink: #a04e0e;
-  /* CONGBDAY day sky: deeper blue overhead, lighter and warmer toward the horizon. The stops behind
-     the text stay at or darker than the old flat blue so white copy keeps AA contrast. */
-  --hero-bg:
-    radial-gradient(ellipse 34% 42% at 0% 100%, rgb(255 206 150 / 0.55), transparent 72%),
-    radial-gradient(ellipse 34% 42% at 100% 100%, rgb(255 206 150 / 0.55), transparent 72%),
-    linear-gradient(0deg, rgb(255 214 160 / 0.28) 0%, transparent 14%),
-    linear-gradient(180deg, #2a4fa8 0%, #3260c0 42%, #3866c8 68%, #5688e0 90%, #7fa8ec 100%);
+  /* CONGBDAY: the painted bay's own blues, sky then sea, so that it fades in over its likeness. Dark enough
+     for white copy to keep AA contrast. */
+  --hero-bg: linear-gradient(180deg, #1c4db0 0%, #2760c6 36%, #2c67cd 66%, #2a73ce 76%, #2a7ed2 100%);
   --hero-accent: #c8e645;
   --hero-pill: rgb(15 31 85 / 0.75);
   --cta: #c8e645;
@@ -305,8 +291,6 @@
   --ill-blue: #5b8fe8;
   --ill-dust: #ffffff;
   --ill-shadow: #12307f;
-  --ill-cloud-top: #ffffff;
-  --ill-cloud-bottom: #cfe0f8;
   --hero-role-gradient: linear-gradient(to right, #c8e645, #ffe566, #ffc9a3, #dce8fb, #fad0df, #c8e645);
   --secondary: oklch(0.81 0.07 245);
   --secondary-foreground: oklch(0.20 0.12 260);
@@ -377,8 +361,6 @@
   --ill-blue: var(--congb812-blue);
   --ill-dust: var(--congb812-sky-soft);
   --ill-shadow: #03101f;
-  --ill-cloud-top: #d2e4f9;
-  --ill-cloud-bottom: #5797cf;
   --hero-role-gradient: linear-gradient(to right, #f2c14e, #fbe3a1, #d2e4f9, #b4d0f5, #e3edf7, #f2c14e);
   --secondary: var(--congb812-blue);
   --secondary-foreground: #08233f;

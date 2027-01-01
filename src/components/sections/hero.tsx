@@ -90,7 +90,7 @@ export const Hero = () => {
         style={{ transition: "transform 0.15s ease-out", willChange: "transform" }}
       >
 
-      {/* ── Day sky (CONGBDAY): sun, clouds, paper plane, balloons, confetti ── */}
+      {/* ── Day sky (CONGBDAY): the painted bay, sun, balloons, drifting paper plane ── */}
       <AnimatePresence>
         {mounted && !isDark && (
           <motion.div key="day" className="absolute inset-0 pointer-events-none select-none" {...skyFade}>

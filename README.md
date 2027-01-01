@@ -17,9 +17,10 @@ Personal portfolio of **Pham Hoang Phuc**, built with **Next.js 16**, **TypeScri
 ## Features
 
 - **Theme switch** — the sun/moon toggle swaps **CONGBDAY** (light: lime / yellow / blue / pink / orange) and **CONGB812** (dark: cover-inspired navy, sky, paper-white and sunflower-yellow). **CONGB812 is the default** whatever the OS colour scheme is, a choice of CONGBDAY persists (`next-themes`), and the toggle's label and tooltip name the theme you switch to (EN/VI). Both are plain CSS token sets in `src/app/globals.css` (`:root` and `.dark`), AA-checked
-- **CONGB812 night hero** — a painted bay at night: islands in mist, a thin moon and a paper boat with a lamp inside it, drifting slowly. Painted in code by `node scripts/hero-night/build.mjs` (at most about 115 KB, loaded only in this theme); it stands still under `prefers-reduced-motion`
+- **CONGB812 night hero** — a painted bay at night: islands in mist, a thin moon and a paper boat with a lamp inside it, drifting slowly. Painted in code by `node scripts/paint-hero.mjs night` (at most about 115 KB, loaded only in this theme); it stands still under `prefers-reduced-motion`
 - **Spotify launcher** — the floating "pahopu's picks" pill (draggable, dockable to any corner) opens the official Spotify embed on click: nothing third-party loads before that, no autoplay, no audio files in the repo. Light plays *Nhớ Em 8 Lần* (CONGBDAY EP), dark plays *mặt trăng và hoa hướng dương* (CONGB812 EP); toggling the theme while it is open swaps the track. `Esc` or the close button dismisses it, and a credit line links to the track on Spotify
-- **Day / Night hero** — day sky has clouds + yellow stars; gyroscope parallax on mobile
+- **CONGBDAY day hero** — the same bay by day, with a sun, balloons and a paper plane. Painted by `node scripts/paint-hero.mjs day` (at most 107 KB, 91 KB on phones, loaded only in this theme), and as still under `prefers-reduced-motion`
+- **Gyroscope parallax** — the hero's sky drifts with the phone
 - **Per-theme touches** — footer caption, scroll-progress bar whose head is a star (light) or a tiny paper boat (dark), and a themed 404 page
 - **Star cursor trail** — stars follow mouse/touch across the whole page; click burst effect
 - **Idle star screensaver** — animated stars drift across the screen when idle
